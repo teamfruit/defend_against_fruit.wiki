@@ -50,3 +50,8 @@ Every build should have the potential to become a release artifact.
 * Although only 3 levels of promotion are shown, every significant milestone a build artifact successfully passes will typically correspond to a promotion level.
 * Builds that produce multiple artifacts should ensure all artifacts are published atomically.
 
+## Polyglot Build System with Build Artifact Repository Diagram
+![Polyglot Build System with Build Artifact Repository Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PolyglotBuildSystem.png)
+
+* [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PolyglotBuildSystem.vsd)
+* [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PolyglotBuildSystem.pdf)
