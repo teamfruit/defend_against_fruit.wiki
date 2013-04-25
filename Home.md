@@ -73,3 +73,6 @@ Having a single build system that worked perfectly in every ecosystem with zero 
 #### Terminology Definitions
 
 The PDF version of this diagram has a couple pages of terminology definitions that may help you better follow this diagram. 
+
+# See Also
+* [Apache Public License (V2)](https://github.com/teamfruit/defend_against_fruit/wiki/Apache-Public-License-V2)
