@@ -6,4 +6,4 @@ The vast majority of the Defend Against Fruit code base has been developed using
 _(The build system should never give a false sense of confidence in the production code being built.)_
 * The unit tests pass in TeamCity.
 * Python Garden build configurations pass in TeamCity.
-* Documented in SharePoint or other public location.
+* Documentation updated.
