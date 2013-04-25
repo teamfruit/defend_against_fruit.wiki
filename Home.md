@@ -68,4 +68,8 @@ Having a single build system that worked perfectly in every ecosystem with zero 
 
 #### Important Considerations
 
-* Try to use a single repository manager for all layouts to help minimize total cost of ownership. Artifactory and Nexus have some level of support for multiple layouts. 
+* Try to use a single repository manager for all layouts to help minimize total cost of ownership. Artifactory and Nexus have some level of support for multiple layouts.
+
+#### Terminology Definitions
+
+The PDF version of this diagram has a couple pages of terminology definitions that should help if your having trouble following this diagram. 
