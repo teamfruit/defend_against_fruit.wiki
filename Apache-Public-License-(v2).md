@@ -1,0 +1,3 @@
+Defend Against Fruit has been released under version 2 of the Apache Public License. For more details see the [APL2 LICENSE](https://raw.github.com/teamfruit/defend_against_fruit/master/LICENSE.txt).
+
+According to the [Python Software Foundation License FAQ](http://wiki.python.org/moin/PythonSoftwareFoundationLicenseFaq) the APL2 appears to be the best choice for having Defend Against Fruit absorbed by standard Python tooling in the future. 
