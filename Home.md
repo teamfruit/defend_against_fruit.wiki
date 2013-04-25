@@ -7,6 +7,11 @@ It is our hope the lessons we have learned, the code, and the design patterns de
 
 The documentation here is a work in progress. There are great number of documentation related stories high up on our backlog, so things should improve quickly. What we have so far mainly consists of a large number of diagrams with very little narrative. We felt it best to release the documentation we have now, and build on it rather than delay publishing any longer.
 
-# Motivation
+-----------
+# Motivation Related Diagrams
 
+## Simplified Continuous Integration Diagram
 ![Simplified CI Flow Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/SimplifiedCIFlow.png)
+[Visio](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/SimplifiedCIFlow.vsd)
+[PDF](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/SimplifiedCIFlow.pdf)
+
