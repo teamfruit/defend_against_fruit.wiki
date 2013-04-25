@@ -16,6 +16,13 @@ The documentation here is a work in progress. There are great number of document
 * [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/SimplifiedCIFlow.vsd)
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/SimplifiedCIFlow.pdf)
 
+#### Desired Binary Artifact Repository Attributes
+* simplifies sharing of libraries
+* maintains traceability
+* good usability
+* supported by tool-chain
+* minimizes maintenance costs
+
 ## Cascading Dependencies
 ![Cascading Dependencies Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/CascadingDependencies.png)
 
