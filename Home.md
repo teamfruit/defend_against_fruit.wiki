@@ -15,3 +15,9 @@ The documentation here is a work in progress. There are great number of document
 
 * [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/SimplifiedCIFlow.vsd)
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/SimplifiedCIFlow.pdf)
+
+## Cascading Dependencies
+![Cascading Dependencies Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/CascadingDependencies.png)
+
+* [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/CascadingDependencies.vsd)
+* [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/CascadingDependencies.pdf)
