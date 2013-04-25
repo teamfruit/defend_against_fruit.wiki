@@ -55,3 +55,17 @@ Every build should have the potential to become a release artifact.
 
 * [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PolyglotBuildSystem.vsd)
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PolyglotBuildSystem.pdf)
+
+#### When in Rome, do as the Romans do.
+Each development language/compiler choice tends to come with its own ecosystem. Rather than spend a lot of energy forcing everything into a single ecosystem it is frequently more practical to allow each tool-chain to be somewhat independent.
+
+Having a single build system that worked perfectly in every ecosystem with zero maintenance effort would be ideal, but that is not the world we live in. In practice one must balance the benefits of a limited number of ecosystems against the benefits of leveraging the pre-existing tooling native to each respective ecosystem.
+
+#### Good Repository Manager Candidates
+
+* Artifactory
+* Nexus
+
+#### Important Considerations
+
+* Try to use a single repository manager for all layouts to help minimize total cost of ownership. Artifactory and Nexus have some level of support for multiple layouts. 
