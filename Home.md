@@ -72,4 +72,4 @@ Having a single build system that worked perfectly in every ecosystem with zero 
 
 #### Terminology Definitions
 
-The PDF version of this diagram has a couple pages of terminology definitions that should help if your having trouble following this diagram. 
+The PDF version of this diagram has a couple pages of terminology definitions that may help you better follow this diagram. 
