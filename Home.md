@@ -86,6 +86,6 @@ The PDF version of this diagram has a couple pages of terminology definitions th
 * [Tooling Demands and Code Complexity](https://github.com/teamfruit/defend_against_fruit/wiki/Tooling-Demands-and-Code-Complexity)
 * [Issue Tracking in YouTrack](https://github.com/teamfruit/defend_against_fruit/wiki/Issue-Tracking-in-YouTrack)
 * [Definition of Done](https://github.com/teamfruit/defend_against_fruit/wiki/Definition-of-Done)
-* [Apache Public License (V2)](https://github.com/teamfruit/defend_against_fruit/wiki/Apache-Public-License-V2)
+* [Apache Public License V2](https://github.com/teamfruit/defend_against_fruit/wiki/Apache-Public-License-V2)
 * [Using SSH Over the HTTPS Port](https://help.github.com/articles/using-ssh-over-the-https-port)
 * [Monty Python Defend Against Fruit Skit](http://www.youtube.com/watch?v=piWCBOsJr-w)
