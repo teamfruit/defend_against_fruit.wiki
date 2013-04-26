@@ -48,7 +48,7 @@ The concept of promoting build artifacts to higher level repositories as they su
 * Build artifact repositories such as Artifactory are optimized for managing binary files such flash images, shared object libraries, source zip files, and the like.
 * A command line build is expected to obtain source code library dependencies by accessing a build artifact repository.
 * A command line build should be capable of publishing to a build artifact repository.
-Every build should have the potential to become a release artifact.
+* Every build should have the potential to become a release artifact.
 * Since every build has the potential to become a release artifact, every build should have full traceability.
 * Virtual repository indices can be amalgamated from any set of other indices with a specified precedence order.
 * Please respect sub-system and organizational boundaries when deciding whether to allow a given set of code to leverage build artifacts from lower promotion levels.
