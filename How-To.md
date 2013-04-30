@@ -4,9 +4,8 @@
 <!-- 
 En dash: –
 Em dash: —
+Arrow: →
  -->
-
-# How-to Guide
 
 ## Overview
 
@@ -54,24 +53,42 @@ Reword and Include:
 
 #### Artifactory Pro
 
-Some additional setup is required to get Artifactory working well in the Python ecosystem.
+Some additional setup is required to get Python working well with Artifactory.
 
 - **Python Repository Layout**
 
-    Do some stuff!
+    *Admin → Configuration: Repository Layouts → **New***
 
-<!-- from archive -->
+    Fill these fields:
 
-- **Create local repos**
+    - Layout Name: `artifactory-pypi-default`
+    - Artifactory Path Pattern: `[orgPath]/[module]/[archiveName<\w+>]-[baseRev](-[buildTag<\w+>])(-[pythonTag<py\d+>])(-[abiTag<\w+>])(-[platformTag<\w+>]).[ext]`
+    - Folder Integration Revision RegExp: `.*`
+    - File Integration Revision RegExp: `.*`
+
+    Save the layout.
+
+    *It's also possible to create this repo layout directly in a configuration file. [^repo-layout-config]*
+
+- **Create Local Repos**
+
+    *Admin → Configuration: Repositories → Local Repositories: **New***
+
+    Fill these fields:
+    - Repository Key: **pypi-teamfruit-1-local**
+    - Repository Layout: **artifactory-pypi-default**
+
+    Do this again for both **pypi-teamfruit-2-local** and **pypi-teamfruit-3-local**.
+
+- **Create Virtual Repos**
+
+    
 
 <!-- multiple shelves -->
-
-- **Create virtual repos**
-
-<!-- multiple shelves -->
-<!-- mention config file -->
 
 - **Populate**
+
+<!-- from archive -->
 
 ## Workflow Example
 ### First Time Setup
@@ -92,8 +109,25 @@ Some additional setup is required to get Artifactory working well in the Python 
 ### Copy config files
 ### Run config initializer
 
+<!---------
+    Notes
+------------>
 
-<!-- Link References -->
+[^repo-layout-config]: Artifactory seems to store its repository layouts in "etc/artifactory.config.latest.xml". Adding the following layout to the repoLayouts section will make it appear in Artifactory, even in the open source version:
+
+        ```xml
+        <repoLayout>
+            <name>artifactory-pypi-default</name>
+            <artifactPathPattern>[orgPath]/[module]/[archiveName&lt;\w+&gt;]-[baseRev](-[buildTag&lt;\w+&gt;])(-[pythonTag&lt;py\d+&gt;])(-[abiTag&lt;\w+&gt;])(-[platformTag&lt;\w+&gt;]).[ext]</artifactPathPattern>
+            <distinctiveDescriptorPathPattern>false</distinctiveDescriptorPathPattern>
+            <folderIntegrationRevisionRegExp>.*</folderIntegrationRevisionRegExp>
+            <fileIntegrationRevisionRegExp>.*</fileIntegrationRevisionRegExp>
+        </repoLayout>
+        ```
+
+<!--------------------
+    Link References
+---------------------->
 
 <!-- Downloads -->
 
