@@ -7,6 +7,77 @@ It is our hope the lessons we have learned, the code, and the design patterns de
 
 The documentation here is a work in progress. There are great number of documentation related stories high up on our backlog, so things should improve quickly. What we have so far mainly consists of a large number of diagrams with very little narrative. We felt it best to release the documentation we have now, and build on it, rather than delay publishing any longer.
 
+# Fast-Feedback is Critical
+
+The primary goal of a continuous integration and deployment system is to minimize the time between making a code change
+and validating the change. To make this ideal a practical reality frequently requires a significant amount of
+automation, but this is just an implementation detail. The technology to achieve fast feedback
+will evolve, but the goal will remain constant.
+
+## Fast feedback in the Agile Literature
+
+Just to drive the point home, here a couple examples from the Agile literature around the need for fast-feedback.
+
+* "*Respond to change* over following a plan" in the [Agile Manifest](http://agilemanifesto.org/)
+
+* In Chapter 4 of ["The Principles of Product Development Flow: Second Generation Lean Product Development"](http://www.amazon.com/The-Principles-Product-Development-Flow/dp/1935401009),
+Donald Reinertsen puts forth his 15th principle "*The Principle of Iteration Speed: It is usually better to
+improve iteration speed than defect rate*". He details how halving the iteration length while maintaining 
+a 2 percent defect rate is 25 times better than halving the defect rate to a 1 percent defect rate. Reinertsen
+is talking about defects in terms of product features, but the concept is the same and just as
+applicable to the build system feedback cycle.
+
+
+## Continuous Deployment Tooling
+
+Within the Agile community, the term continous deployment is generally associated with the practice of routinely delivering
+working completed features to production as soon as possible. The idea is learn whether a feature was a good idea or
+a bad one as soon as possible by showing it to actual users. The team can then pivot based on what was learned.
+
+When discussing this practice, it is important to emphasize that continuous deployment is a behavior not
+a tool. That said, most teams implementing continuous deployment make use of sophisticated build tooling, 
+deployment tooling, architectural design patterns, and cross-functional teams with operations expertise
+to lower the friction of practicing continuous deployment. Even if a team stops short of a complete
+continuous deployment implementation, many of the practices and tooling improvements remain valuable.
+
+As a team implements continuous deployment the boundaries between their build systems, continuous integration servers,
+and deployment tooling start to get a bit muddy. Each individual component remains distinct but the requirements
+become a bit interdependent.
+
+
+## Origin of Defend Against Fruit effort
+
+The initial objective of the Defend Against Fruit effort begin with the simple goal of establishing an in-house
+PyPI server for storing in-house Python libraries as part of an overall build system strategy. This was done in
+support of a company that builds physical widgets with embedded firmware. In this context, continuous deployment at
+a tooling level means creating production ready release candidates that can be delivered to the widget factory 
+whenever desired. Any release candidate must be fully traceable back to the code and automated tests used to 
+produce and validate it.
+
+Most of the tooling necessary to automate continuous deployment in Python was available off the shelf. 
+Unfortunately, a few critical gaps remained in the Python build and package tooling. Although we had
+no real interest in spending several months extending Python build systems, doing so was better than
+living without the desired functionality.
+
+## Continuous Deployment Neglected by Python Eco-System
+
+As we got deeper into the issue, it became increasingly evident the Python community has not
+historically given much consideration to the needs of continuous deployment. Interestingly,
+in other language eco-systems continuous deployment tooling is largely a solved problem.
+Most Java developers are using Maven or Gradle for their build system; Jenkins, TeamCity, Bamboo as a
+continuous integration server; and Nexus or Artifactory as an artifact repository. With these pieces
+an experienced engineer can frequently implement the build system components of continuous deployment
+with a few days of configuration effort. The .NET crowd can do the same by making use of 
+MSBuild, TFS, and NuGet. 
+
+The Python tooling doesn't have the benefit of the same level of investment Java and .NET can claim, so
+it isn't fair to expect a comparable level of platform maturity. What surprised us was not so
+much the current state of affairs, as the lack of dicussion on the topic. We spent a significant amount of
+time Googling, reading various Python build system documentation, and searching Python mailing lists 
+such as distutils-sig looking for guidance. After all that research, we never found anything in which
+the needs of continuous deployment were even mentioned. Hopefully this project will change that.
+
+
 -----------
 # Motivation Related Diagrams
 
