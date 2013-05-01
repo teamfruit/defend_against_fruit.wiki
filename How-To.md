@@ -31,6 +31,9 @@ Reword and Include:
 <!-- TODO: Add more stuff about promotion. -->
 
 ## Setup
+
+<!-- TODO -->
+
 ### Workstation
 
 - [**Python**][dl-python]
@@ -66,11 +69,11 @@ Some additional setup is required to get Python working well with Artifactory.
     - Folder Integration Revision RegExp: `.*`
     - File Integration Revision RegExp: `.*`
 
-    Save the layout.
-
     *It's also possible to create this repo layout directly in a configuration file. [^repo-layout-config]*
 
-- **Create Local Repos**
+- **Create Local Repositories**
+
+    Local repos are 
 
     *Admin → Configuration: Repositories → Local Repositories: **New***
 
@@ -78,38 +81,136 @@ Some additional setup is required to get Python working well with Artifactory.
     - Repository Key: **pypi-teamfruit-1-local**
     - Repository Layout: **artifactory-pypi-default**
 
-    Do this again for both **pypi-teamfruit-2-local** and **pypi-teamfruit-3-local**.
+    Do this again for both **pypi-teamfruit-2-local** and **pypi-teamfruit-3-local**. Three "shelves" have now been established. Artifacts will initially be published to **-1-**, then may be promoted to **-2-**, then **-3-**.
 
-- **Create Virtual Repos**
+- **Create Virtual Repositories**
 
+    [Virtual repos][artif-virtual-repos] provide a combined view into one or more local and remote repos.
+
+    *Admin → Configuration: Repositories → Virtual Repositories: **New***
     
-
-<!-- multiple shelves -->
+    Fill these fields:
+    - TODO
 
 - **Populate**
+
+    TODO
 
 <!-- from archive -->
 
 ## Workflow Example
+
+<!-- TODO -->
+
 ### First Time Setup
-#### Forks Python Garden
+
+<!-- TODO -->
+
+#### Fork Defend Against Fruit
+
+In this workflow example, you'll be making a few changes to our silly demo area: [Python Garden][demo-area]. Follow [this guide][fork-a-repo] for instructions on how to fork [Defend Against Fruit][code-repo].
+
+<!-- TODO -->
+
 #### Initialize Config Files
+
+Upon cloning the newly–forked repo, take note of the following files:
+
+    defend_against_fruit/python_garden/pest/
+        ci_config/
+            ci_bootstrap.py
+            ci_run.py
+            virtualenv_requirements.txt
+            virtualenv_util.cfg.template
+        ci.bat
+
+> **`ci.bat`**
+>
+> Thin wrapper around `ci_config/ci_boostrap.py`.
+
+> **`ci_config/ci_boostrap.py`**
+>
+> Minimal bootstrapper to pull down the *real* bootstrapper from a configurable location.
+
+> **`ci_config/ci_run.py`**
+>
+> Called by the *real* bootstrapper to launch the building and testing of the package (*pest*, in this case).
+
+> **`ci_config/virtualenv_requirements.txt`**
+>
+> Requirements to be installed by the *real* bootstrapper into the virtualenv.
+
+> **`ci_config/virtualenv_util.cfg.template`**
+>
+> The boilerplate for a configuration file. A real config file should be generated from this template. The generated config file is used by the bootstrapping scripts.
+
+The root of `defend_against_fruit` contains a convenience script for generating a config file from the templates. Run it like so, but with the `<...>` fields filled in:
+
+    python_garden> set PYPI_SERVER_BASE=<...>
+    python_garden> set PYPI_PUSH_USERNAME=<...>
+    python_garden> set PYPI_PUSH_PASSWORD=<...>
+    python_garden> python process_config_templates.py
+
+***Let's test it out!*** Simply run `ci.bat` and it should complete successfully:
+
+    defend_against_fruit/python_garden/pest> ci
+
+<!-- TODO -->
+
 #### TeamCity Build Configuration
-### Modify Python Garden
+
+<!-- TODO -->
+
+### Modify Python Garden: Pest
+
+<!-- TODO -->
+
 #### Design a New Feature
+
+<!--TODO: design a simple feature -->
+
 #### Add Unit Tests for Feature
+
+<!-- TODO: Add unit tests -->
+
+Since we haven't implemented the feature yet, these new tests should fail. At the top of the project directory, run the `ci` script, and observe that the tests fail:
+
+    defend_against_fruit\python_garden\pest> ci
+
 #### Implement Feature
-### Test on Workstation
-<!-- > ci -->
-### Test on Server
-#### Ensure TeamCity is Happy
-#### Push Change
-#### Ensure TeamCity is Still Happy
+
+<!-- TODO: add feature -->
+
+Re-run the `ci` script and observe that all of the tests now pass:
+
+    defend_against_fruit\python_garden\pest> ci
+
+#### Test on Server
+
+First, ensure that the most recent run of the TeamCity build configuration in question is not in a failed state. We don't want to compound any existing issues.
+
+Next, push the change so that TeamCity notices it. Ensure that the kicked–off build passes.
+
+Finally, take a look in Artifactory to see the newly-published build and artifacts.
+
+<!-- TODO: Add more - maybe some screenshots? -->
+
 ## Custom Project
+
+<!-- TODO -->
+
 ### Copy config files
+
+<!-- TODO -->
+
 ### Run config initializer
 
-<!---------
+<!-- TODO -->
+
+
+
+
+<!----------
     Notes
 ------------>
 
@@ -124,6 +225,7 @@ Some additional setup is required to get Python working well with Artifactory.
             <fileIntegrationRevisionRegExp>.*</fileIntegrationRevisionRegExp>
         </repoLayout>
         ```
+
 
 <!--------------------
     Link References
@@ -145,3 +247,15 @@ Some additional setup is required to get Python working well with Artifactory.
 
 [tc-demo]: http://teamcity.jetbrains.com/ "TeamCity Demo Server"
 [artif-demo]: http://repo.jfrog.org/artifactory "Artifactory Demo Server"
+
+<!-- Reference Pages -->
+
+[artif-virtual-repos]: http://wiki.jfrog.org/confluence/display/RTF/Virtual+Repositories "Virtual Repositories"
+
+[fork-a-repo]: https://help.github.com/articles/fork-a-repo "Fork A Repo"
+
+<!-- Related Code Repo Links -->
+
+[code-repo]: https://github.com/teamfruit/defend_against_fruit "Defend Against Fruit"
+
+[demo-area]: https://github.com/teamfruit/defend_against_fruit/tree/master/python_garden "Python Garden"
