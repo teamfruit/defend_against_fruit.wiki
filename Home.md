@@ -16,7 +16,7 @@ To make fast feedback a practical reality requires a significant amount of autom
 
 ## Fast feedback in the Agile Literature
 
-Just to drive the point home, here a couple examples from the Agile literature dealing with the need for fast-feedback.
+Just to drive the point home, here are a couple examples from the Agile literature dealing with the need for fast-feedback.
 
 * "**Respond to change** over following a plan" in the [Agile Manifest](http://agilemanifesto.org/)
 
