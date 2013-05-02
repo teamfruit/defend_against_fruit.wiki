@@ -18,7 +18,8 @@ To make fast feedback a practical reality requires a significant amount of autom
 
 Just to drive the point home, here are a couple examples from the Agile literature dealing with the need for fast-feedback.
 
-* "**Respond to change** over following a plan" in the [Agile Manifest](http://agilemanifesto.org/)
+* From the [Agile Manifest](http://agilemanifesto.org/):
+>**Respond to change** over following a plan
 
 * In Chapter 4 of ["The Principles of Product Development Flow: Second Generation Lean Product Development"](http://www.amazon.com/The-Principles-Product-Development-Flow/dp/1935401009),
 Donald Reinertsen puts forth his 15th principle:
