@@ -1,7 +1,7 @@
 # Continuous Deployment as a Behavior
 
 The term continous deployment is generally associated with routinely delivering
-working completed features to production as soon as possible. The idea is learn whether a feature was a good or
+working completed features to production as soon as possible. The idea is learn whether a feature is a good or
 bad idea as soon as possible by showing it to actual users. The team can then pivot based on what was learned.
 
 It is important to emphasize that **continuous deployment is a behavior not a tool**. Any tools involved
