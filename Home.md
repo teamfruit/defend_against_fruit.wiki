@@ -42,31 +42,65 @@ on the following Wiki pages.
 
 * [Origin of Defend Against Fruit effort](https://github.com/teamfruit/defend_against_fruit/wiki/Origin-of-Defend-Against-Fruit)
 
-# When to use a Build Artifact Repository
+# Role of Build Artifact Repository in Continuous Deployment
 
-Blah, blah.
+Continuous deployment tooling typically introduces a build artifact repository for storing
+libraries, potential release candidates and other related build artifacts.
 
------------
-# Motivation Related Diagrams
+The following simplified diagram shows the relationship of a build artifact repository to the other aspects
+of your build system infrastructure:
 
-## Simplified Continuous Integration Diagram
 ![Simplified CI Flow Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/SimplifiedCIFlow.png)
 
 * [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/SimplifiedCIFlow.vsd)
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/SimplifiedCIFlow.pdf)
 
-#### Desired Binary Artifact Repository Attributes
-* simplifies sharing of libraries
-* maintains traceability
-* good usability
-* supported by tool-chain
-* minimizes maintenance costs
+As per the diagram, any source code changes trigger the continuous integration system. The continuous integration
+system then executes the build system, which does all the heavy lifting. At the very end the build system
+will publish any relevant build artifacts into the build artifact repository.
 
-## Cascading Dependencies
+A more detailed description of an artifact repository can be found in the 
+[Build Artifact Repository Defined](https://github.com/teamfruit/defend_against_fruit/wiki/Build-Artifact-Repository-Defined)
+Wiki page.
+
+For guidance on whether your current environment is complex enough to justify the overhead of
+a build artifact repository see 
+[When to Use A Build Artifact Repository](https://github.com/teamfruit/defend_against_fruit/wiki/When-To-Use-A-Build-Artifact-Repository)
+
+
+# How Changes Cascade Through A Continuous Integration Environment
+
+It is useful to understand how changes to an upstream library are percolated to downstream systems.
+The diagram below explains the process far better than words alone can.
+
+>At this level of detail there is no significant difference between the tooling needs of
+continuous deployment and more basic continuous integration. In many ways a continuous deployment
+system can be seen as a more specialized and evolved continuous integration system.
+
+***
 ![Cascading Dependencies Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/CascadingDependencies.png)
 
 * [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/CascadingDependencies.vsd)
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/CascadingDependencies.pdf)
+
+A few observations that may not be immediately obvious from the diagram:
+* The build system for the code-base stored in SCM C is probably transitively obtaining dependency A.
+When the build system deployed dependency B to the artifact repository it also included meta-data
+detailing B's dependencies. Therefore, the build system for C is able to work out that A will be needed
+even if only a dependency on B is explicitly specified in the build system configuration. Not all dependency
+management solutions support transitive dependencies but mature solutions such as Ivy, Maven and Gradle all do.
+* Dependencies X and Y represent external 3rd party libraries which are also available via the artifact repository.
+If we assume transitive dependency support in the build system, only the build system for A would be required
+to specify the need for X and Y.
+* The CI build configuration (job in Jenkins terminology) for each code-base has a trigger configured to watch
+its corresponding source control repository as well as any upstream in-house dependency. In a sufficiently evolved
+system this would be done by examining the dependency meta-data associated with any dependency. In less evolved
+systems (including Defend Against Fruit based Python builds) the CI build configuration will be manually 
+configured to watch for a change in the upstream CI build.
+
+
+-----------
+# Diagrams Requiring more Narrative
 
 ## Library Analogy
 ![Library Analogy Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/LibraryAnalogy.png)
@@ -128,3 +162,4 @@ The PDF version of this diagram has a couple pages of terminology definitions th
 * [Apache Public License V2](https://github.com/teamfruit/defend_against_fruit/wiki/Apache-Public-License-V2)
 * [Firewall Issues](https://github.com/teamfruit/defend_against_fruit/wiki/Firewall-Issues)
 * [Monty Python Defend Against Fruit Skit](http://www.youtube.com/watch?v=piWCBOsJr-w)
+
