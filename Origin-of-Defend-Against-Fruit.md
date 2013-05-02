@@ -9,7 +9,7 @@ that can be delivered to the widget factory whenever desired. Any release candid
 back to the code and the automated tests used to produce and validate it.
 
 
->Aside: A web environment would benefit from a solution for hot production rolls, variant testing, operations tooling, and other complexities. None of these are relevant to mass producing widgets with embedded firmware. Interestingly; the build system, continuous integration server, and build artifact repository features typical of a web focused continuous deployment solution turn out to be just as applicable to embedded firmware development.
+>Aside: A web environment would benefit from a solution for hot production rolls, variant testing, operations tooling, and other complexities. None of these are relevant to mass producing widgets with embedded firmware. In contrast; the build system, continuous integration server, and build artifact repository features typical of a web focused continuous deployment solution turn out to be just as applicable to embedded firmware development.
 
 ## Continuous Deployment Absent in Python Eco-System
 
