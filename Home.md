@@ -24,13 +24,13 @@ Just to drive the point home, here are a couple examples from the Agile literatu
 Donald Reinertsen puts forth his 15th principle:
 >**V15:The Principle of Iteration Speed: It is usually better to improve iteration speed than defect rate**.
 
-	Reinertsen explains that halving the iteration length while maintaining 
-	a 2 percent defect rate is 25 times better than halving the defect rate to a 1 percent defect rate.
+    Reinertsen explains that halving the iteration length while maintaining 
+    a 2 percent defect rate is 25 times better than halving the defect rate to a 1 percent defect rate.
 
-	Reinertsen is talking about defects in terms of product features, but the concept is just as
-	applicable to the build system feedback cycle. With a significant number of teams, libraries, and subsystems
-	poor tooling can easily introduce days if not weeks of delay. Good tooling can frequently reduce this time
-	down to a matter of minutes.
+    Reinertsen is talking about defects in terms of product features, but the concept is just as
+    applicable to the build system feedback cycle. With a significant number of teams, libraries, and subsystems
+    poor tooling can easily introduce days if not weeks of delay. Good tooling can frequently reduce this time
+    down to a matter of minutes.
 
 
 ## Related Content
@@ -84,20 +84,20 @@ system can be seen as a more specialized and evolved continuous integration syst
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/CascadingDependencies.pdf)
 
 A few observations that may not be immediately obvious from the diagram:
-* The build system for the code-base stored in SCM C is probably transitively obtaining dependency A.
-When the build system deployed dependency B to the artifact repository it also included meta-data
-detailing B's dependencies. Therefore, the build system for C is able to work out that A will be needed
-even if only a dependency on B is explicitly specified in the build system configuration. Not all dependency
-management solutions support transitive dependencies but mature solutions such as Ivy, Maven and Gradle all do.
-* Dependencies X and Y represent external 3rd party libraries which are also available via the artifact repository.
-If we assume transitive dependency support in the build system, only the build system for A would be required
-to specify the need for X and Y.
-* The CI build configuration (job in Jenkins terminology) for each code-base has a trigger configured to watch
-its corresponding source control repository as well as any upstream in-house dependency. In a sufficiently evolved
-system this would be done by examining the dependency meta-data associated with any dependency. In less evolved
-systems (including Defend Against Fruit based Python builds) the CI build configuration will be manually 
-configured to watch for a change in the upstream CI build.
 
+* When the build system deployed dependency B to the artifact repository it also included meta-data
+detailing B's dependencies. Therefore, the build system for C is able to work out that A will be needed. Not all dependency
+management solutions support transitive dependencies but mature solutions such as Ivy, Maven and Gradle do.
+* Dependencies X and Y represent external 3rd party libraries available via the artifact repository.
+Assuming transitive dependency support, only A need specify a dependency on X and Y.
+* Each CI build configuration has a trigger for source control changes and a trigger for upstream dependency changes.
+A more evolved system will make use of transitive dependency meta-data to self-configure upstream 
+triggering details. 
+
+    >Supporting an improved upstream trigger in Python would require better static dependency meta-data than currently exists.
+The build system must first be capable of generating a directed acyclic graph of dependencies, or at least a viable build order.
+Once that is in place, a custom plug-in to the CI tool (or similar glue code) can be built that integrates with the change 
+event notification mechanism of the artifact repository.
 
 -----------
 # Diagrams Requiring more Narrative
