@@ -162,4 +162,3 @@ The PDF version of this diagram has a couple pages of terminology definitions th
 * [Apache Public License V2](https://github.com/teamfruit/defend_against_fruit/wiki/Apache-Public-License-V2)
 * [Firewall Issues](https://github.com/teamfruit/defend_against_fruit/wiki/Firewall-Issues)
 * [Monty Python Defend Against Fruit Skit](http://www.youtube.com/watch?v=piWCBOsJr-w)
-
