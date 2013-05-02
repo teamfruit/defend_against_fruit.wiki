@@ -21,7 +21,7 @@ Just to drive the point home, here are a couple examples from the Agile literatu
 * "**Respond to change** over following a plan" in the [Agile Manifest](http://agilemanifesto.org/)
 
 * In Chapter 4 of ["The Principles of Product Development Flow: Second Generation Lean Product Development"](http://www.amazon.com/The-Principles-Product-Development-Flow/dp/1935401009),
-Donald Reinertsen puts forth his 15th principle 
+Donald Reinertsen puts forth his 15th principle:
 >**V15:The Principle of Iteration Speed: It is usually better to improve iteration speed than defect rate**.
 
 	Reinertsen explains that halving the iteration length while maintaining 
