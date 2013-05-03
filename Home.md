@@ -106,7 +106,7 @@ Defend Against Fruit makes use of a promotion based artifact version scheme to
 support the needs of automated continuous deployment. If you are not already
 somewhat familiar with the difference between a SNAPSHOT and a promotion versioning scheme,
 please see the
-[Comparing Snapshot and Promotion Version Schemes](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/Comparing-Snapshot-And-Promotion-Version-Schemes)
+[Comparing Snapshot and Promotion Version Schemes](https://github.com/teamfruit/defend_against_fruit/wiki/Comparing-Snapshot-And-Promotion-Version-Schemes)
 Wiki page.
 
 Key features of a promotion based artifact version scheme include:
