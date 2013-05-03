@@ -105,7 +105,7 @@ Some additional setup is required to get Python working well with Artifactory.
     > *Admin → Configuration: Repositories → Virtual Repositories: **New***
     >
     > Fill this field:
-    > - Repository Key: `pypi-teamfruit`
+    > - Repository Key: `pypi-teamfruit-1`
     >
     > From the list of *Available Repositories*, move the following into *Selected Repositories*:
     > 1. `pypi-teamfruit-1-local`
@@ -115,6 +115,8 @@ Some additional setup is required to get Python working well with Artifactory.
     >
     > Ensure that the order matches the above list.
 
+<!-- TODO: Something about how virtual repos are only for pulling artifacts. Use local repos to push artifacts. -->
+
 - **Populate**
 
     Deploy any desired external packages to `pypi-mirror-local`.
@@ -123,66 +125,68 @@ Some additional setup is required to get Python working well with Artifactory.
 
 ## Workflow Example
 
-<!-- TODO -->
+<!-- TODO: Why is it useful to follow this example? -->
 
 ### First Time Setup
 
-<!-- TODO -->
+Several steps are required to get this example set up.
 
-#### Fork Defend Against Fruit
+<!-- TODO: better intro -->
 
-In this workflow example, you'll be making a few changes to our silly demo area: [Python Garden][demo-area]. Follow [this guide][fork-a-repo] for instructions on how to fork [Defend Against Fruit][code-repo].
+- **Fork Defend Against Fruit**
 
-#### Initialize Config Files
+    In this workflow example, you'll be making a few changes to our silly demo area: [Python Garden][demo-area]. Follow [this guide][fork-a-repo] for instructions on how to fork [Defend Against Fruit][code-repo].
 
-Upon cloning the newly–forked repo, take note of the following files:
+- **Initialize Config Files**
 
-    defend_against_fruit/python_garden/pest/
-        ci_config/
-            ci_bootstrap.py
-            ci_run.py
-            virtualenv_requirements.txt
-            virtualenv_util.cfg.template
-        ci.bat
+    Upon cloning the newly–forked repo, take note of the following files:
 
-> **`ci.bat`**
->
-> Thin wrapper around `ci_config/ci_boostrap.py`.
+        defend_against_fruit/python_garden/pest/
+            ci_config/
+                ci_bootstrap.py
+                ci_run.py
+                virtualenv_requirements.txt
+                virtualenv_util.cfg.template
+            ci.bat
 
-> **`ci_config/ci_boostrap.py`**
->
-> Minimal bootstrapper to pull down the *real* bootstrapper from a configurable location.
+    > **`ci.bat`**
+    >
+    > Thin wrapper around `ci_config/ci_boostrap.py`.
 
-> **`ci_config/ci_run.py`**
->
-> Called by the *real* bootstrapper to launch the building and testing of the package (*pest*, in this case).
+    > **`ci_config/ci_boostrap.py`**
+    >
+    > Minimal bootstrapper to pull down the *real* bootstrapper from a configurable location.
 
-> **`ci_config/virtualenv_requirements.txt`**
->
-> Requirements to be installed by the *real* bootstrapper into the virtualenv.
+    > **`ci_config/ci_run.py`**
+    >
+    > Called by the downloaded bootstrapper to launch the building and testing of the package (*pest*, in this case).
 
-> **`ci_config/virtualenv_util.cfg.template`**
->
-> The boilerplate for a configuration file. A real config file should be generated from this template. The generated config file is used by the bootstrapping scripts.
+    > **`ci_config/virtualenv_requirements.txt`**
+    >
+    > Requirements to be installed by the downloaded bootstrapper into the virtualenv.
 
-The root of `defend_against_fruit` contains a convenience script for generating a config file from the templates. Run it like so, but with the `<...>` fields filled in:
+    > **`ci_config/virtualenv_util.cfg.template`**
+    >
+    > The boilerplate for a configuration file. A real config file should be generated from this template. The generated config file is used by the bootstrapping scripts.
 
-    python_garden> set PYPI_SERVER_BASE=<...>
-    python_garden> set PYPI_PUSH_USERNAME=<...>
-    python_garden> set PYPI_PUSH_PASSWORD=<...>
-    python_garden> python process_config_templates.py
+    The root of `defend_against_fruit` contains a convenience script for generating a config file from the templates. Run it like so, but with the `<...>` fields filled in:
 
-***Let's test it out!*** Simply run `ci.bat` and it should complete successfully:
+        python_garden> set PYPI_SERVER_BASE=<...>
+        python_garden> set PYPI_PUSH_USERNAME=<...>
+        python_garden> set PYPI_PUSH_PASSWORD=<...>
+        python_garden> python process_config_templates.py
 
-    defend_against_fruit/python_garden/pest> ci
+    ***Let's test it out!*** Simply run `ci.bat` and it should complete successfully:
 
-<!-- TODO -->
+        defend_against_fruit/python_garden/pest> ci
 
-#### TeamCity Build Configuration
+- **Create a TeamCity Build Configuration**
 
-<!-- ![TeamCity Continuous Deployment Example - Main][screen-tc-cd-example-main] -->
+    TODO
 
-![TeamCity Pest Configuration - 7: Build Parameters][screen-tc-pest-config-build-conf]
+<!-- TODO: ![TeamCity Continuous Deployment Example - Main][screen-tc-cd-example-main] -->
+
+<!-- TODO: ![TeamCity Pest Configuration - 7: Build Parameters][screen-tc-pest-config-build-conf] -->
 
 ### Modify Python Garden: Pest
 
@@ -220,17 +224,49 @@ Finally, take a look in Artifactory to see the newly-published build and artifac
 
 ## Custom Project
 
-<!-- TODO -->
+To gain real benefit from this solution, you'll need to apply it to your own project.
 
-### Copy config files
+- **Copy config files and scripts**
 
-<!-- TODO -->
+    The first step is to copy the config files and scripts found in a submodule of [Python Garden][demo-area] into your project.
 
-### Run config initializer
+    Which submodule? If your project consists of a *single* package, copy Pest's config files. If your project consists of *multiple* packages, copy Fruit's config files.
 
-<!-- TODO -->
+    Which config files? For a single-package project, copy the following:
+
+        ci_config/
+            ci_bootstrap.py
+            ci_run.py
+            virtualenv_requirements.txt
+            virtualenv_util.cfg.template
+        ci.bat
+
+    For a multi-package project, *also* copy the `continuous_integration.py` script into each submodule.
 
 
+- **Run config initializer**
+
+    Follow the instructions under the **Workflow Example** above to generate a config file pointing to your Artifactory instance.
+
+- **Test it out, already**
+
+    Run the `ci` script at the root of your project and make sure it encounters no errors:
+
+        > ci
+
+    Then run ci --publish to ensure publishing to Artifactory works:
+
+        > set BUILD_NAME=<...>
+        > set MAJOR_VERSION=<...>
+        > set MINOR_VERSION=<...>
+        > set BUILD_NUMBER=<...>
+        > ci --publish
+
+- **Create a TeamCity Build Configuration**
+
+    Just like we did in the **Workflow Example** above, create a Build Configuration to spring into action upon changes to your project. Kick it off and watch your Python package get tested (if any tests are present), built, and pushed into Artifactory.
+
+<!-- TODO: Promotion! -->
 
 
 <!----------
@@ -285,7 +321,7 @@ Finally, take a look in Artifactory to see the newly-published build and artifac
         A virtual repo combining the above would appear like so:
 
         > ```
-        > pypi-teamfruit/python/
+        > pypi-teamfruit-1/python/
         >     pest/
         >         pest-1.0.5.tar.gz
         >         pest-1.0.6.tar.gz
@@ -325,6 +361,7 @@ Finally, take a look in Artifactory to see the newly-published build and artifac
 [artif-local-repos]: http://wiki.jfrog.org/confluence/display/RTF/Local+Repositories "Local Repositories"
 [artif-virtual-repos]: http://wiki.jfrog.org/confluence/display/RTF/Virtual+Repositories "Virtual Repositories"
 [fork-a-repo]: https://help.github.com/articles/fork-a-repo "Fork A Repo"
+[tc-build-conf]: http://confluence.jetbrains.com/display/TCD7/Build+Configuration "TeamCity Build Configuration"
 
 <!-- Related Code Repo Links -->
 
@@ -343,16 +380,21 @@ Finally, take a look in Artifactory to see the newly-published build and artifac
 
 <!-- Screenshots -->
 
+<!-- Screenshots: Absolute Links -->
 <!--
 [screen-artif-repo-layouts]: https://raw.github.com/wiki/teamfruit/defend_against_fruit/screenshots/ArtifactoryRepoLayouts.png "Artifactory Repository Layouts"
 [screen-artif-repos]: https://raw.github.com/wiki/teamfruit/defend_against_fruit/screenshots/ArtifactoryRepos.png "Artifactory Repositories"
+[screen-tc-cd-example-main]: https://raw.github.com/wiki/teamfruit/defend_against_fruit/screenshots/TeamCityCDExampleMain.png "TeamCity Continuous Deployment Example - Main"
+[screen-tc-pest-config-build-conf]: https://raw.github.com/wiki/teamfruit/defend_against_fruit/screenshots/TeamCityPestConfig7BuildParams.png "TeamCity Pest Configuration - 7: Build Parameters"
  -->
+
+<!-- Screenshots: Relative Links -->
 
 [screen-artif-repo-layouts]: screenshots/ArtifactoryRepoLayouts.png "Artifactory Repository Layouts"
 [screen-artif-repos]: screenshots/ArtifactoryRepos.png "Artifactory Repositories"
 
 [screen-tc-cd-example-main]: screenshots/TeamCityCDExampleMain.png "TeamCity Continuous Deployment Example - Main"
-[screen-tc-pest-config-build-conf]: screenshots/TeamCityPestConfig7BuildParams.png "TeamCity Pest Configuration - 7: Build Parameters"
+[screen-tc-pest-config-build-conf]: screenshots/TeamCityPestConfig7BuildParams.png "TeamCity Pest Configuration - 7: Build Parameters" 
 
 <!-- Misc -->
 
@@ -362,5 +404,7 @@ Finally, take a look in Artifactory to see the newly-published build and artifac
 <!--------------
     Misc TODOs
 ---------------->
+
+<!-- TODO: There is nowhere near enough focus on promotion in this guide. This is mainly because the details have yet to be ironed out. -->
 
 <!-- TODO: Create "Promotion" wiki page. -->
