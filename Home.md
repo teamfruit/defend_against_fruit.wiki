@@ -1,11 +1,11 @@
 # Overview
 Defend Against Fruit is focused on providing a pragmatic, continuous deployment style build system for Python. The current Python build systems do not properly account for the needs of effective continuous deployment. This package extends the Python tooling to add the missing pieces.
 
-A big part of a continuous deployment style build system is a build artifact repository that supports build promotion in some fashion. We spent a couple weeks investigating CheeseShop and several other PyPI repository implementations and found all of them to be inadequate to our needs. With that in mind we decided to work out integration with one of the mature Maven derived artifact repository managers. Considering the need for build promotion and a custom "simple" PyPI layout our choices were [Nexus](http://www.sonatype.org/nexus) and [Artifactory](http://www.jfrog.com). In the end, Artifactory's custom layout support and better price point won the day.
+A big part of a continuous deployment style build system is a build artifact repository that supports build promotion in some fashion. We spent a couple weeks investigating CheeseShop and several other PyPI repository implementations and found all of them to be inadequate to our needs. We decided to work out integration with one of the mature Maven derived artifact repository managers instead. Considering the need for build promotion and a custom "simple" PyPI layout our choices were [Nexus](http://www.sonatype.org/nexus) and [Artifactory](http://www.jfrog.com). In the end, Artifactory's custom layout support and better price point won the day.
 
 It is our hope the lessons we have learned, the code, and the design patterns described here will encourage the Python community to improve the current Python build tooling. Nothing would make us happier than to quickly move back to a standard out of the box solution.
 
-The documentation here is a work in progress. There are great number of documentation related stories high up on our backlog, so things should improve quickly. What we have so far mainly consists of a large number of diagrams with very little narrative. We felt it best to release the documentation we have now, and build on it, rather than delay publishing any longer.
+The documentation here is a work in progress. There are great number of documentation related stories high up on our backlog, so things should improve quickly. What we have so far mainly consists of a large number of diagrams with very little narrative. We felt it best to release the documentation we have now and build on it, rather than delay publishing any longer.
 
 # Fast-Feedback is Critical
 
@@ -104,32 +104,18 @@ event notification mechanism of the artifact repository.
 
 Defend Against Fruit makes use of a promotion based artifact version scheme to
 support the needs of automated continuous deployment. If you are not already
-somewhat familiar with the difference between a SNAPSHOT verses a promotion versioning scheme,
+somewhat familiar with the difference between a SNAPSHOT and a promotion versioning scheme,
 please see the
 [Comparing Snapshot and Promotion Version Schemes](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/Comparing-Snapshot-And-Promotion-Version-Schemes)
-Wiki page for more detail.
+Wiki page.
 
-## Unique Versions are Simple
-
-With promotion based artifact versioning, every incremental change in source control results in a uniquely versioned build artifact deployed to the artifact repository. That is the conceptually simple part.
-
-## Promotion is Confusing
-
-The conceptually tricky part is understanding how a build artifact is promoted from one promotion level
-to another within the artifact repository, and how this affects visibility of the
-artifact to downstream consumers.
-
-The good news is that once you understand promotion, everything else will become conceptually much clearer.
-Doing so may require you to read this section more than once, and/or time playing around with Artifactory.
+Key features of a promotion based artifact version scheme include:
+* Every incremental change in source control results in a uniquely versioned build artifact.
+* As a build artifact is promoted, its downstream visibility is affected.
 
 ## Introducing the Library Analogy Diagram
 
-Our design for build artifact management is fairly close to library management of physical books. The illustration below shows the analogous pairs of processes in each in the hopes of making it easier to understand our design.
-
-Processes and actors in the physical realm are labeled in black with their analogous build artifact management design pairing labeled in red.
-
-The concept of promoting build artifacts to higher level repositories as they successfully pass through a gauntlet of tests slightly strains the analogy with a physical library. Your already reading documentation
-for a project named after a Monty Python skit. Is realism really that important to you?
+Our design for build artifact management is fairly close to library management of physical books. Processes and actors in the physical realm are labeled in black with their analogous build artifact management design pairing labeled in red.
 
 
 #### Interpretation Hints
@@ -142,6 +128,7 @@ while you study the library analogy diagram will help.
 separate "virtual" repository in Artifactory.
 * Any co-released set of code-bases will typically consume dependencies via the same "virtual" repository in Artifactory. 
 * There is usually a strong correlation between a co-released set of code-bases and a group of engineers who actively collaborate. It may therefore be easier to think of a "virtual" repository as being associated with a given group of engineers.
+* The concept of promoting build artifacts to higher level repositories as they successfully pass through a gauntlet of tests slightly strains the analogy with a physical library.
 * In a 
 [continuous delivery presentation by Jez Humble and Martin Fowler](http://yow.eventer.com/events/1004/talks/1062) a release candidate is described as a hero of a greek myth that must progress through a series of tests
 in order to be victorious. Promotion of a finished book to a higher level shelf in the library analogy
@@ -157,12 +144,24 @@ is equivalent to a build artifact successfully passing another round of tests on
 #### Additional Details
 * Virtual repository indices can be amalgamated from any set of other indices using a configurable precedence order.
 * Please respect sub-system and organizational boundaries when deciding whether to allow a given set of code to leverage build artifacts from lower promotion levels.
-* No artifact should be prompted above the promotion level of any of its dependencies.
+* No artifact should be promoted above the promotion level of any of its dependencies.
 * Although only 3 levels of promotion are shown, every significant milestone a build artifact successfully passes will typically correspond to a separate promotion level.
 * Builds that produce multiple artifacts should ensure all artifacts are published atomically.
 
 -----------
 # Diagrams Requiring more Narrative
+
+## Promotion and Visibility Diagram
+
+Build tooling is typically configured such that compilation of libraries within the same sub-system boundary is unaffected by the promotion of an artifact within the same boundary.
+In contrast, compilation of libraries in a separate sub-system boundary will not have visiblity to an artifact
+until it reaches a sufficiently high promotion level. 
+
+As an analogy, immediate family members may frequently interact with you while you are still in your pajamas, but outsiders will only see you once you are fully clothed.
+
+Draw rectangles of trust diagram and insert here.
+
+
 
 ## Polyglot Build System with Build Artifact Repository Diagram
 ![Polyglot Build System with Build Artifact Repository Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PolyglotBuildSystem.png)

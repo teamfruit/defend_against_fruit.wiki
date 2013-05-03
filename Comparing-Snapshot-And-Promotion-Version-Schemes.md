@@ -14,11 +14,10 @@ of downstream subsystems consuming the SNAPSHOT dependency know to always check 
 of any SNAPSHOT versioned dependency. This scheme is the original and default scheme of 
 [Maven](http://maven.apache.org/) based builds.
 
-Whenever a team is ready to produce a potential release candidate, they instruct the build tooling
-to produce a release build. The release build mechanism will produce a hard version such as 1.3,
-and ensure the hard version has complete traceabilty within source control. In most source control
-systems this translates to creating a label or tag on the relevant source code underlying the release
-candidate binary. As part of the release process, the tooling will also ensure any dependencies
+When a team is ready to produce a potential release candidate, they instruct the build tooling
+to produce a release build. The release build mechanism then produces a hard version such as 1.3,
+and ensures the hard version has complete traceabilty within source control. In most source control
+systems this translates to creating a label or tag on the relevant source code. As part of the release process, the tooling will also ensure any dependencies
 of the code being released are also hard versions.
 
 ### Parallel in Maven
@@ -37,17 +36,17 @@ convention detailed in the ["Dealing with integration versions" section of Best 
 
 When using a promotion scheme each incremental build within a continuous integration server will
 result in a completely new incremental artifact version. If an incremental build artifact
-survives testing, and a decision made to deploy to production; the build artifact is "promoted".
-Unless an incremental build artifact is "promoted" it will eventally be pruned from the
+survives testing, the build artifact is "promoted".
+Unless an incremental build artifact is promoted it will eventally be pruned from the
 build artifact repository to save storage space.
 
 ### Version Naming
 An integration server typically uses monotonically increasing build numbers to identify successive runs of a build configuration. The build number from the continuous integration server is commonly used as the last portion of a multi-part artifact version number. For example, if the first run produced version 5.7.1, the next would be 5.7.2, and the third 5.7.3.
 
 In a promotion scheme every build is a potential release candidate and therefore must be
-fully traceable back to the originating code in SCM. This traceability typically requires
+fully traceable back to the originating code in source control. This traceability typically requires
 the build tooling to create a tag or label in source control. 
-With an SCM tool as powerful as Git just embedding the Git commit version somewhere inside 
+With a source control tool as powerful as Git, just embedding the Git commit version somewhere inside 
 the artifact is frequently sufficient.
 
 ### Dependency Traceability
@@ -78,17 +77,16 @@ Maven deserves tremendous credit for teaching the world how to manage
 large scale enterprise builds. It proved the value of convention
 over configuration within a build system, the value of transitive
 dependency resolution and the value of a proper artifact repository.
-Maven did all of this in spite of its use of a SNAPSHOT version scheme.
-With all that said, when it comes to versioning Maven simply got
+Maven did all of this in spite of the use of a SNAPSHOT version scheme.
+Even so, when it comes to versioning ... Maven simply got
 it wrong.
 
-The SNAPSHOT model is workable but the promotion model is far superior.
-The only downside to the promotion model is the requirement to somehow
-support promotion within your build artifact repository. Fortunately,
+The only downside of the promotion model is the requirement your
+build artifact repository and related tooling supports it. Fortunately,
 promotion isn't all that hard to construct and the commerical versions
 of Artifactory and Nexus do so out of the box. With a bit of
-additional build system work you can even achieve promotion within
-less mature artifact repositories.
+additional build system work you can also achieve promotion within
+less sophisticated artifact repositories.
 
 The existing Python tooling in the [Distribute](http://pythonhosted.org/distribute/) 
 package supports version ranges but nothing similar to a SNAPSHOT model.
