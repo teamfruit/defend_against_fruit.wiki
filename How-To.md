@@ -9,7 +9,7 @@ Arrow: →
 
 ## Overview
 
-This solution aims to provide a quick and simple way to package, test, and publish a Python package from within a virtual environment ([virtualenv](https://pypi.python.org/pypi/virtualenv)). It boils down to running the following command inside the project directory:
+This solution aims to provide a quick and simple way to package, test, and publish a Python package from within a virtual environment ([virtualenv][virtualenv-docs]). It boils down to running the following command inside the project directory:
 
     > ci --publish
 
@@ -22,6 +22,8 @@ Each step is only run if the prior step succeeded, so anyone consuming this arti
 Promotion is accomplished through a script as well; for example:
 
     > promote-build --name "My Build" --number 42
+
+<!-- TODO: This isn't quite the promotion syntax, but maybe it should be? -->
 
 <!--
 Reword and Include:
@@ -58,45 +60,66 @@ Reword and Include:
 
 Some additional setup is required to get Python working well with Artifactory.
 
-- **Python Repository Layout**
+- **Python [Repository Layout][artif-repo-layouts]**
 
-    *Admin → Configuration: Repository Layouts → **New***
+    Both [Pip][pip-docs] and [Easy Install][easy-install-docs] can find in—and install packages from—a "simple layout". This is an easy layout to create in Artifactory, as it consists of just `package-name/package-archive`. For example, `nose/nose-1.3.0.tar.gz`. To browse a live simple layout, [take a look at the pypi.python.org simple layout][pypi-simple].
 
-    Fill these fields:
+    ![Artifactory Repository Layouts][screen-artif-repo-layouts]
 
-    - Layout Name: `artifactory-pypi-default`
-    - Artifactory Path Pattern: `[orgPath]/[module]/[archiveName<\w+>]-[baseRev](-[buildTag<\w+>])(-[pythonTag<py\d+>])(-[abiTag<\w+>])(-[platformTag<\w+>]).[ext]`
-    - Folder Integration Revision RegExp: `.*`
-    - File Integration Revision RegExp: `.*`
+    > *Admin → Configuration: Repository Layouts → **New***
+    > 
+    > Fill these fields:
+    >
+    > - Layout Name: `artifactory-pypi-default`
+    > - Artifactory Path Pattern: [^why-org-path] `[orgPath]/[module]/[archiveName<\w+>]-[baseRev](-[buildTag<\w+>])(-[pythonTag<py\d+>])(-[abiTag<\w+>])(-[platformTag<\w+>> ]).[ext]`
+    > - Folder Integration Revision RegExp: `.*`
+    > - File Integration Revision RegExp: `.*`
+    >
+    > *It's also possible to create this repo layout directly in a configuration file. [^repo-layout-config]*
 
-    *It's also possible to create this repo layout directly in a configuration file. [^repo-layout-config]*
+- **Create [Local Repositories][artif-local-repos]**
 
-- **Create Local Repositories**
+    Local repos are stored and maintained by the Artifactory instance. Each local repo must conform to a repository layout. For [promotion][wiki-promotion] to work, we'll define several similarly–named local repositories (our "shelves"). Artifacts will initially be published to the "lowest" shelf.
 
-    Local repos are 
+    ![Artifactory Repositories][screen-artif-repos]
 
-    *Admin → Configuration: Repositories → Local Repositories: **New***
+    > First, create the lowest shelf.
+    >
+    > *Admin → Configuration: Repositories → Local Repositories: **New***
+    >
+    > Fill these fields:
+    > - Repository Key: `pypi-teamfruit-1-local`
+    > - Repository Layout: `artifactory-pypi-default`
+    >
+    > Then create the middle shelf, `pypi-teamfruit-2-local`,
+    > followed by the top shelf, `pypi-teamfruit-3-local`.
+    >
+    > Finally, create a repository for storing external Python packages: `pypi-mirror-local`.
 
-    Fill these fields:
-    - Repository Key: **pypi-teamfruit-1-local**
-    - Repository Layout: **artifactory-pypi-default**
+- **Create [Virtual Repositories][artif-virtual-repos]**
 
-    Do this again for both **pypi-teamfruit-2-local** and **pypi-teamfruit-3-local**. Three "shelves" have now been established. Artifacts will initially be published to **-1-**, then may be promoted to **-2-**, then **-3-**.
+    Since promotion moves artifacts across repos, it's often desirable to have a combined view of several repos. Virtual repos allow for exactly this. [^virtual-repo-example]
 
-- **Create Virtual Repositories**
+    Let's create a virtual repository which combines all three shelves with the repo containing external packages.
 
-    [Virtual repos][artif-virtual-repos] provide a combined view into one or more local and remote repos.
-
-    *Admin → Configuration: Repositories → Virtual Repositories: **New***
-    
-    Fill these fields:
-    - TODO
+    > *Admin → Configuration: Repositories → Virtual Repositories: **New***
+    >
+    > Fill this field:
+    > - Repository Key: `pypi-teamfruit`
+    >
+    > From the list of *Available Repositories*, move the following into *Selected Repositories*:
+    > 1. `pypi-teamfruit-1-local`
+    > 2. `pypi-teamfruit-2-local`
+    > 3. `pypi-teamfruit-3-local`
+    > 4. `pypi-mirror-local`
+    >
+    > Ensure that the order matches the above list.
 
 - **Populate**
 
-    TODO
+    Deploy any desired external packages to `pypi-mirror-local`.
 
-<!-- from archive -->
+<!-- TODO: finish this section -->
 
 ## Workflow Example
 
@@ -109,8 +132,6 @@ Some additional setup is required to get Python working well with Artifactory.
 #### Fork Defend Against Fruit
 
 In this workflow example, you'll be making a few changes to our silly demo area: [Python Garden][demo-area]. Follow [this guide][fork-a-repo] for instructions on how to fork [Defend Against Fruit][code-repo].
-
-<!-- TODO -->
 
 #### Initialize Config Files
 
@@ -159,7 +180,9 @@ The root of `defend_against_fruit` contains a convenience script for generating 
 
 #### TeamCity Build Configuration
 
-<!-- TODO -->
+<!-- ![TeamCity Continuous Deployment Example - Main][screen-tc-cd-example-main] -->
+
+![TeamCity Pest Configuration - 7: Build Parameters][screen-tc-pest-config-build-conf]
 
 ### Modify Python Garden: Pest
 
@@ -214,7 +237,9 @@ Finally, take a look in Artifactory to see the newly-published build and artifac
     Notes
 ------------>
 
-[^repo-layout-config]: Artifactory seems to store its repository layouts in "etc/artifactory.config.latest.xml". Adding the following layout to the repoLayouts section will make it appear in Artifactory, even in the open source version:
+[^why-org-path]: Artifactory requires an "orgPath" in the path pattern. In the Java world, this would be something like `org/apache/commons`. Since this concept is not consistently present in Python packages, we have opted to used a fixed orgPath of "python". For example, the full path to a *nose* package would be `<artifactory-server-base-url>/<repo-name>/python/nose/nose-1.3.0.tar.gz`.
+
+[^repo-layout-config]: Artifactory seems to store its repository layouts in `etc/artifactory.config.latest.xml`. Adding the following layout to the repoLayouts section will make it appear in Artifactory, even in the open source version:
 
         ```xml
         <repoLayout>
@@ -225,6 +250,52 @@ Finally, take a look in Artifactory to see the newly-published build and artifac
             <fileIntegrationRevisionRegExp>.*</fileIntegrationRevisionRegExp>
         </repoLayout>
         ```
+
+[^virtual-repo-example]: To illustrate the concept, imagine Artifactory consisting of local repos populated in the following way:
+
+        > ```
+        > pypi-teamfruit-1-local/python/
+        >     pest/
+        >         pest-1.0.5.tar.gz
+        >         pest-1.0.8.tar.gz
+        > ```
+        > 
+        > 
+        > ```
+        > pypi-teamfruit-2-local/python/
+        >     pest/
+        >         pest-1.0.7.tar.gz
+        > ```
+        > 
+        > 
+        > ```
+        > pypi-teamfruit-3-local/python/
+        >     pest/
+        >         pest-1.0.6.tar.gz
+        > ```
+        > 
+        > 
+        > ```
+        > pypi-mirror-local/python/
+        >     nose/
+        >         nose-1.2.1.tar.gz
+        >         nose-1.3.0.tar.gz
+        > ```
+
+        A virtual repo combining the above would appear like so:
+
+        > ```
+        > pypi-teamfruit/python/
+        >     pest/
+        >         pest-1.0.5.tar.gz
+        >         pest-1.0.6.tar.gz
+        >         pest-1.0.7.tar.gz
+        >         pest-1.0.8.tar.gz
+        >     nose/
+        >         nose-1.2.1.tar.gz
+        >         nose-1.3.0.tar.gz
+        > ```
+
 
 
 <!--------------------
@@ -250,12 +321,46 @@ Finally, take a look in Artifactory to see the newly-published build and artifac
 
 <!-- Reference Pages -->
 
+[artif-repo-layouts]: http://wiki.jfrog.org/confluence/display/rtf/repository+layouts "Repository Layouts"
+[artif-local-repos]: http://wiki.jfrog.org/confluence/display/RTF/Local+Repositories "Local Repositories"
 [artif-virtual-repos]: http://wiki.jfrog.org/confluence/display/RTF/Virtual+Repositories "Virtual Repositories"
-
 [fork-a-repo]: https://help.github.com/articles/fork-a-repo "Fork A Repo"
 
 <!-- Related Code Repo Links -->
 
 [code-repo]: https://github.com/teamfruit/defend_against_fruit "Defend Against Fruit"
-
 [demo-area]: https://github.com/teamfruit/defend_against_fruit/tree/master/python_garden "Python Garden"
+
+<!-- Documentation -->
+
+[pip-docs]: http://www.pip-installer.org/en/latest/ "pip"
+[easy-install-docs]: http://pythonhosted.org/distribute/easy_install.html "Easy Install"
+[virtualenv-docs]: http://www.virtualenv.org/en/latest/ "virtualenv"
+
+<!-- Internal Wiki Links -->
+
+[wiki-promotion]: https://github.com/teamfruit/defend_against_fruit/wiki/Promotion "Promotion"
+
+<!-- Screenshots -->
+
+<!--
+[screen-artif-repo-layouts]: https://raw.github.com/wiki/teamfruit/defend_against_fruit/screenshots/ArtifactoryRepoLayouts.png "Artifactory Repository Layouts"
+[screen-artif-repos]: https://raw.github.com/wiki/teamfruit/defend_against_fruit/screenshots/ArtifactoryRepos.png "Artifactory Repositories"
+ -->
+
+[screen-artif-repo-layouts]: screenshots/ArtifactoryRepoLayouts.png "Artifactory Repository Layouts"
+[screen-artif-repos]: screenshots/ArtifactoryRepos.png "Artifactory Repositories"
+
+[screen-tc-cd-example-main]: screenshots/TeamCityCDExampleMain.png "TeamCity Continuous Deployment Example - Main"
+[screen-tc-pest-config-build-conf]: screenshots/TeamCityPestConfig7BuildParams.png "TeamCity Pest Configuration - 7: Build Parameters"
+
+<!-- Misc -->
+
+[pypi-simple]: https://pypi.python.org/simple/ "Simple PyPI"
+
+
+<!--------------
+    Misc TODOs
+---------------->
+
+<!-- TODO: Create "Promotion" wiki page. -->
