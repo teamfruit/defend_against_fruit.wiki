@@ -100,36 +100,69 @@ The build system must first be capable of generating a directed acyclic graph of
 Once that is in place, a custom plug-in to the CI tool (or similar glue code) can be built that integrates with the change 
 event notification mechanism of the artifact repository.
 
------------
-# Diagrams Requiring more Narrative
+# Artifact Promotion and Advanced Artifact Repository Features
 
-## Library Analogy
+Defend Against Fruit makes use of a promotion based artifact version scheme to
+support the needs of automated continuous deployment. If you are not already
+somewhat familiar with the difference between a SNAPSHOT verses a promotion versioning scheme,
+please see the
+[Comparing Snapshot and Promotion Version Schemes](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/Comparing-Snapshot-And-Promotion-Version-Schemes)
+Wiki page for more detail.
+
+## Unique Versions are Simple
+
+With promotion based artifact versioning, every incremental change in source control results in a uniquely versioned build artifact deployed to the artifact repository. That is the conceptually simple part.
+
+## Promotion is Confusing
+
+The conceptually tricky part is understanding how a build artifact is promoted from one promotion level
+to another within the artifact repository, and how this affects visibility of the
+artifact to downstream consumers.
+
+The good news is that once you understand promotion, everything else will become conceptually much clearer.
+Doing so may require you to read this section more than once, and/or time playing around with Artifactory.
+
+## Introducing the Library Analogy Diagram
+
+Our design for build artifact management is fairly close to library management of physical books. The illustration below shows the analogous pairs of processes in each in the hopes of making it easier to understand our design.
+
+Processes and actors in the physical realm are labeled in black with their analogous build artifact management design pairing labeled in red.
+
+The concept of promoting build artifacts to higher level repositories as they successfully pass through a gauntlet of tests slightly strains the analogy with a physical library. Your already reading documentation
+for a project named after a Monty Python skit. Is realism really that important to you?
+
+
+#### Interpretation Hints
+
+* Reading the Artifactory documentation on 
+[Managing Repositories](http://wiki.jfrog.org/confluence/display/RTF/Managing+Repositories)
+while you study the library analogy diagram will help.
+* Each shelf level in the library analogy corresponds to a separate "local" repository in Artifactory.
+* Each of the drawers in the library card catalog labeled as "Virtual Repo Indexes" corresponds to a
+separate "virtual" repository in Artifactory.
+* Any co-released set of code-bases will typically consume dependencies via the same "virtual" repository in Artifactory. 
+* There is usually a strong correlation between a co-released set of code-bases and a group of engineers who actively collaborate. It may therefore be easier to think of a "virtual" repository as being associated with a given group of engineers.
+* In a 
+[continuous delivery presentation by Jez Humble and Martin Fowler](http://yow.eventer.com/events/1004/talks/1062) a release candidate is described as a hero of a greek myth that must progress through a series of tests
+in order to be victorious. Promotion of a finished book to a higher level shelf in the library analogy
+is equivalent to a build artifact successfully passing another round of tests on its way to production.
+
+
 ![Library Analogy Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/LibraryAnalogy.png)
 
 * [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/LibraryAnalogy.vsd)
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/LibraryAnalogy.pdf)
 
-#### Book Publishing Analogy
-Our design for build artifact management is fairly close to library management of physical books. The following illustration shows the analogous pairs of processes in each in the hopes of making it easier to understand our design.
 
-Processes and actors in the physical realm are labeled in black with their analogous build artifact management design pairing labeled in red.
-
-The concept of promoting build artifacts to higher level repositories as they successfully pass through a gauntlet of tests slightly strains the analogy with a physical library. For that part just do what Mr. Rogers would do and pretend to visit the land of make believe.
-
-#### Key Technical Points
-
-* Source control systems such as ClearCase, Subversion and Git are optimized for managing changes to text files.
-* Build artifact repositories such as Artifactory are optimized for managing binary files such flash images, shared object libraries, source zip files, and the like.
-* A command line build is expected to obtain source code library dependencies by accessing a build artifact repository.
-* A command line build should be capable of publishing to a build artifact repository.
-* Every build should have the potential to become a release artifact.
-* Since every build has the potential to become a release artifact, every build should have full traceability.
-* Virtual repository indices can be amalgamated from any set of other indices with a specified precedence order.
+#### Additional Details
+* Virtual repository indices can be amalgamated from any set of other indices using a configurable precedence order.
 * Please respect sub-system and organizational boundaries when deciding whether to allow a given set of code to leverage build artifacts from lower promotion levels.
 * No artifact should be prompted above the promotion level of any of its dependencies.
-* Support for code reuse at the build artifact level makes it possible to maintain a single source of truth without resorting to complex source code branch management techniques. 
-* Although only 3 levels of promotion are shown, every significant milestone a build artifact successfully passes will typically correspond to a promotion level.
+* Although only 3 levels of promotion are shown, every significant milestone a build artifact successfully passes will typically correspond to a separate promotion level.
 * Builds that produce multiple artifacts should ensure all artifacts are published atomically.
+
+-----------
+# Diagrams Requiring more Narrative
 
 ## Polyglot Build System with Build Artifact Repository Diagram
 ![Polyglot Build System with Build Artifact Repository Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PolyglotBuildSystem.png)
