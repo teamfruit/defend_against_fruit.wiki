@@ -166,8 +166,7 @@ until it reaches a sufficiently high promotion level.
 
 As an analogy, immediate family members may frequently interact with you while you are still in your pajamas, but outsiders will only see you once you are fully clothed.
 
-Draw rectangles of trust diagram and insert here.
-
+![Promotion Affects Visibility](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PromotionAffectsVisibility.png)
 
 
 ## Polyglot Build System with Build Artifact Repository Diagram
