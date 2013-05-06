@@ -1,4 +1,3 @@
-
 <!-- Python Continuous Deployment -->
 
 <!-- 
@@ -66,7 +65,7 @@ Some additional setup is required to get Python working well with Artifactory.
     > Fill these fields:
     >
     > - Layout Name: `artifactory-pypi-default`
-    > - [Artifactory Path Pattern](#why-orgpath): `[orgPath]/[module]/[archiveName<\w+>]-[baseRev](-[buildTag<\w+>])(-[pythonTag<py\d+>])(-[abiTag<\w+>])(-[platformTag<\w+>> ]).[ext]`
+    > - [Artifactory Path Pattern][wiki-why-orgpath]: `[orgPath]/[module]/[archiveName<\w+>]-[baseRev](-[buildTag<\w+>])(-[pythonTag<py\d+>])(-[abiTag<\w+>])(-[platformTag<\w+>> ]).[ext]`
     > - Folder Integration Revision RegExp: `.*`
     > - File Integration Revision RegExp: `.*`
     >
@@ -410,6 +409,7 @@ A virtual repo combining the above would appear like so:
 [wiki-library-details]: https://github.com/teamfruit/defend_against_fruit/wiki#additional-details "Library Analogy - Additional Details"
 [wiki-workflow-example]: https://github.com/teamfruit/defend_against_fruit/wiki/How-To#workflow-example "Workflow Example"
 [wiki-cascading-changes]: https://github.com/teamfruit/defend_against_fruit/wiki#how-changes-cascade-through-a-continuous-integration-environment "How Changes Cascade Through A Continuous Integration Environment"
+[wiki-why-orgpath]: How-To#why-orgpath "Why orgPath"
 
 <!-- Backlog -->
 
