@@ -1,4 +1,3 @@
-
 Defend Against Fruit aims to provide a quick and simple way to package, test, and publish a Python package from within a virtual environment ([virtualenv][virtualenv-docs]). It boils down to running the following command inside the project directory:
 
     > ci --publish
@@ -154,6 +153,7 @@ Several steps are required to get this example set up.
     > **`ci_config/virtualenv_util.cfg.template`**
     >
     > The boilerplate for a configuration file. You have two choices:
+    >
     > 1. Copy `virtualenv_util.cfg.template` to `virtualenv_util.cfg` and edit the values appropriately.
     > 2. Use the `process_config_templates.py` script like so:
     >
