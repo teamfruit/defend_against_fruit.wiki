@@ -55,7 +55,12 @@ Some additional setup is required to get Python working well with Artifactory.
     > Fill these fields:
     >
     > - Layout Name: `artifactory-pypi-default`
-    > - Artifactory Path Pattern: `[orgPath]/[module]/[archiveName<\w+>]-[baseRev](-[buildTag<\w+>])(-[pythonTag<py\d+>])(-[abiTag<\w+>])(-[platformTag<\w+>> ]).[ext]` ([see footnote][wiki-why-orgpath])
+    > - Artifactory Path Pattern ([see footnote][wiki-why-orgpath]):
+    >
+    >    ```
+    >    [orgPath]/[module]/[archiveName<\w+>]-[baseRev](-[buildTag<\w+>])(-[pythonTag<py\d+>])(-[abiTag<\w+>])(-[platformTag<\w+>]).[ext]
+    >    ```
+    >
     > - Folder Integration Revision RegExp: `.*`
     > - File Integration Revision RegExp: `.*`
     >
@@ -92,6 +97,7 @@ Some additional setup is required to get Python working well with Artifactory.
     > - Repository Key: `pypi-teamfruit-1`
     >
     > From the list of *Available Repositories*, move the following into *Selected Repositories*:
+    >
     > 1. `pypi-teamfruit-1-local`
     > 2. `pypi-teamfruit-2-local`
     > 3. `pypi-teamfruit-3-local`
