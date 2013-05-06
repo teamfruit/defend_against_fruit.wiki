@@ -66,7 +66,7 @@ Some additional setup is required to get Python working well with Artifactory.
     > Fill these fields:
     >
     > - Layout Name: `artifactory-pypi-default`
-    > - Artifactory Path Pattern: [^why-org-path] `[orgPath]/[module]/[archiveName<\w+>]-[baseRev](-[buildTag<\w+>])(-[pythonTag<py\d+>])(-[abiTag<\w+>])(-[platformTag<\w+>> ]).[ext]`
+    > - [Artifactory Path Pattern](#why-orgpath): `[orgPath]/[module]/[archiveName<\w+>]-[baseRev](-[buildTag<\w+>])(-[pythonTag<py\d+>])(-[abiTag<\w+>])(-[platformTag<\w+>> ]).[ext]`
     > - Folder Integration Revision RegExp: `.*`
     > - File Integration Revision RegExp: `.*`
     >
@@ -292,64 +292,72 @@ To gain real benefit from Defend Against Fruit, you'll need to apply it to your 
     Notes
 ------------>
 
-[^why-org-path]: Artifactory requires an "orgPath" in the path pattern. In the Java world, this would be something like `org/apache/commons`. Since this concept is not currently present in Python packages, we have opted to used a fixed orgPath of "python". For example, the full path to a *nose* package would be `<artifactory-server-base-url>/<repo-name>/python/nose/nose-1.3.0.tar.gz`.
+## Footnotes
 
-[^repo-layout-config]: Artifactory seems to store its repository layouts in `etc/artifactory.config.latest.xml`. Adding the following layout to the repoLayouts section will make it appear in Artifactory, even in the open source version:
+### Why orgPath
 
-        ```xml
-        <repoLayout>
-            <name>artifactory-pypi-default</name>
-            <artifactPathPattern>[orgPath]/[module]/[archiveName&lt;\w+&gt;]-[baseRev](-[buildTag&lt;\w+&gt;])(-[pythonTag&lt;py\d+&gt;])(-[abiTag&lt;\w+&gt;])(-[platformTag&lt;\w+&gt;]).[ext]</artifactPathPattern>
-            <distinctiveDescriptorPathPattern>false</distinctiveDescriptorPathPattern>
-            <folderIntegrationRevisionRegExp>.*</folderIntegrationRevisionRegExp>
-            <fileIntegrationRevisionRegExp>.*</fileIntegrationRevisionRegExp>
-        </repoLayout>
-        ```
+Artifactory requires an "orgPath" in the path pattern. In the Java world, this would be something like `org/apache/commons`. Since this concept is not currently present in Python packages, we have opted to used a fixed orgPath of "python". For example, the full path to a *nose* package would be `<artifactory-server-base-url>/<repo-name>/python/nose/nose-1.3.0.tar.gz`.
 
-[^virtual-repo-example]: To illustrate the concept of virtual repos, imagine Artifactory consisting of local repos populated in the following way:
+### Repository Layout Configuration File
 
-        > ```
-        > pypi-teamfruit-1-local/python/
-        >     pest/
-        >         pest-1.0.5.tar.gz
-        >         pest-1.0.8.tar.gz
-        > ```
-        > 
-        > 
-        > ```
-        > pypi-teamfruit-2-local/python/
-        >     pest/
-        >         pest-1.0.7.tar.gz
-        > ```
-        > 
-        > 
-        > ```
-        > pypi-teamfruit-3-local/python/
-        >     pest/
-        >         pest-1.0.6.tar.gz
-        > ```
-        > 
-        > 
-        > ```
-        > pypi-mirror-local/python/
-        >     nose/
-        >         nose-1.2.1.tar.gz
-        >         nose-1.3.0.tar.gz
-        > ```
+Artifactory seems to store its repository layouts in `etc/artifactory.config.latest.xml`. Adding the following layout to the repoLayouts section will make it appear in Artifactory, even in the open source version:
 
-        A virtual repo combining the above would appear like so:
+```xml
+<repoLayout>
+    <name>artifactory-pypi-default</name>
+    <artifactPathPattern>[orgPath]/[module]/[archiveName&lt;\w+&gt;]-[baseRev](-[buildTag&lt;\w+&gt;])(-[pythonTag&lt;py\d+&gt;])(-[abiTag&lt;\w+&gt;])(-[platformTag&lt;\w+&gt;]).[ext]</artifactPathPattern>
+    <distinctiveDescriptorPathPattern>false</distinctiveDescriptorPathPattern>
+    <folderIntegrationRevisionRegExp>.*</folderIntegrationRevisionRegExp>
+    <fileIntegrationRevisionRegExp>.*</fileIntegrationRevisionRegExp>
+</repoLayout>
+```
 
-        > ```
-        > pypi-teamfruit-1/python/
-        >     pest/
-        >         pest-1.0.5.tar.gz
-        >         pest-1.0.6.tar.gz
-        >         pest-1.0.7.tar.gz
-        >         pest-1.0.8.tar.gz
-        >     nose/
-        >         nose-1.2.1.tar.gz
-        >         nose-1.3.0.tar.gz
-        > ```
+### Virtual Repo Example
+
+To illustrate the concept of virtual repos, imagine Artifactory consisting of local repos populated in the following way:
+
+> ```
+> pypi-teamfruit-1-local/python/
+>     pest/
+>         pest-1.0.5.tar.gz
+>         pest-1.0.8.tar.gz
+> ```
+> 
+> 
+> ```
+> pypi-teamfruit-2-local/python/
+>     pest/
+>         pest-1.0.7.tar.gz
+> ```
+> 
+> 
+> ```
+> pypi-teamfruit-3-local/python/
+>     pest/
+>         pest-1.0.6.tar.gz
+> ```
+> 
+> 
+> ```
+> pypi-mirror-local/python/
+>     nose/
+>         nose-1.2.1.tar.gz
+>         nose-1.3.0.tar.gz
+> ```
+
+A virtual repo combining the above would appear like so:
+
+> ```
+> pypi-teamfruit-1/python/
+>     pest/
+>         pest-1.0.5.tar.gz
+>         pest-1.0.6.tar.gz
+>         pest-1.0.7.tar.gz
+>         pest-1.0.8.tar.gz
+>     nose/
+>         nose-1.2.1.tar.gz
+>         nose-1.3.0.tar.gz
+> ```
 
 
 
@@ -408,16 +416,6 @@ To gain real benefit from Defend Against Fruit, you'll need to apply it to your 
 [backlog-15]: http://defendagainstfruit.myjetbrains.com/youtrack/issue/FRUIT-15 "Promotion: Build a proper promotion script"
 
 <!-- Screenshots -->
-
-<!-- Screenshots: Absolute Links -->
-<!--
-[screen-artif-repo-layouts]: https://raw.github.com/wiki/teamfruit/defend_against_fruit/screenshots/ArtifactoryRepoLayouts.png "Artifactory Repository Layouts"
-[screen-artif-repos]: https://raw.github.com/wiki/teamfruit/defend_against_fruit/screenshots/ArtifactoryRepos.png "Artifactory Repositories"
-[screen-tc-cd-example-main]: https://raw.github.com/wiki/teamfruit/defend_against_fruit/screenshots/TeamCityCDExampleMain.png "TeamCity Continuous Deployment Example - Main"
-[screen-tc-pest-config-build-conf]: https://raw.github.com/wiki/teamfruit/defend_against_fruit/screenshots/TeamCityPestConfig7BuildParams.png "TeamCity Pest Configuration - 7: Build Parameters"
- -->
-
-<!-- Screenshots: Relative Links -->
 
 [screen-artif-repo-layouts]: screenshots/ArtifactoryRepoLayouts.png "Artifactory Repository Layouts"
 [screen-artif-repos]: screenshots/ArtifactoryRepos.png "Artifactory Repositories"
