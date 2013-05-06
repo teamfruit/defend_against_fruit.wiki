@@ -1,12 +1,3 @@
-<!-- Python Continuous Deployment -->
-
-<!-- 
-En dash: –
-Em dash: —
-Arrow: →
- -->
-
-## Overview
 
 Defend Against Fruit aims to provide a quick and simple way to package, test, and publish a Python package from within a virtual environment ([virtualenv][virtualenv-docs]). It boils down to running the following command inside the project directory:
 
@@ -20,15 +11,15 @@ As [part of continuous deployment][wiki-promotion-theory], we need a mechanism t
 
 It is important that [no artifacts are promoted above the level of their dependencies][wiki-library-details]. We intend to build a [proper promotion script][backlog-15] which enforces that rule, but we have not yet done so. Consequently, the only promotion related code which currently exists is in a crude [integration test tool][integration-test-tool].
 
+<!-- TODO: Add more stuff about promotion. -->
 <!-- > promote-build --name "My Build" --number 42 -->
 <!-- TODO: This isn't quite the promotion syntax, but maybe it should be? -->
-<!-- TODO: Add more stuff about promotion. -->
 
-## Setup
+# Setup
 
-<!-- TODO: intro? -->
+*TODO: intro*
 
-### Workstation
+## Workstation
 
 - [**Python**][dl-python]
 
@@ -38,7 +29,7 @@ It is important that [no artifacts are promoted above the level of their depende
     
     Only required if following the [Workflow Example][wiki-workflow-example] below.
 
-### Server
+## Server
 
 - [**TeamCity**][dl-tc]
 
@@ -48,9 +39,9 @@ It is important that [no artifacts are promoted above the level of their depende
 
 - [**Artifactory Pro**][dl-artif]
 
-    Only the "Pro" version supports builds, promotion, attributes, and other features required by Defend Against Fruit. JFrog provides a free, 30-day trial period of the "Pro" features. Follow [this guide to install and configure Artifactory][artif-install-guide]. Poke around the public [Artifactory Demo Server][artif-demo] to get a feel for the interface.
+    Only the "Pro" version supports builds, promotion, attributes, and other features required by Defend Against Fruit. JFrog provides a free, 30–day trial period of the "Pro" features. Follow [this guide to install and configure Artifactory][artif-install-guide]. Poke around the public [Artifactory Demo Server][artif-demo] to get a feel for the interface.
 
-#### Artifactory Pro
+### Artifactory Pro
 
 Some additional setup is required to get Python working well with Artifactory.
 
@@ -65,11 +56,11 @@ Some additional setup is required to get Python working well with Artifactory.
     > Fill these fields:
     >
     > - Layout Name: `artifactory-pypi-default`
-    > - Artifactory Path Pattern: `[orgPath]/[module]/[archiveName<\w+>]-[baseRev](-[buildTag<\w+>])(-[pythonTag<py\d+>])(-[abiTag<\w+>])(-[platformTag<\w+>> ]).[ext]` (see [footnote][wiki-why-orgpath])
+    > - Artifactory Path Pattern: `[orgPath]/[module]/[archiveName<\w+>]-[baseRev](-[buildTag<\w+>])(-[pythonTag<py\d+>])(-[abiTag<\w+>])(-[platformTag<\w+>> ]).[ext]` ([see footnote][wiki-why-orgpath])
     > - Folder Integration Revision RegExp: `.*`
     > - File Integration Revision RegExp: `.*`
     >
-    > *It's also possible to create this repo layout directly in a configuration file (see [footnote][wiki-repo-layout-config-file]).*
+    > *It's also possible to create this repo layout directly in a configuration file ([see footnote][wiki-repo-layout-config-file]).*
 
 - **Create [Local Repositories][artif-local-repos]**
 
@@ -92,7 +83,7 @@ Some additional setup is required to get Python working well with Artifactory.
 
 - **Create [Virtual Repositories][artif-virtual-repos]**
 
-    Since promotion moves artifacts across repos, it's often desirable to have a combined view of several repos. Virtual repos allow for exactly this (see [footnote][wiki-virtual-repo-example]).
+    Since promotion moves artifacts across repos, it's often desirable to have a combined view of several repos. Virtual repos allow for exactly this ([see footnote][wiki-virtual-repo-example]).
 
     Let's create a virtual repository which combines all three shelves with the repo containing external packages.
 
@@ -118,11 +109,11 @@ Some additional setup is required to get Python working well with Artifactory.
 
 <!-- TODO: finish this section -->
 
-## Workflow Example
+# Workflow Example
 
 <!-- TODO: Why is it useful to follow this example? -->
 
-### First Time Setup
+## First Time Setup
 
 Several steps are required to get this example set up.
 
@@ -179,9 +170,9 @@ Several steps are required to get this example set up.
 
     TODO
 
-### Let's test it out!
+## Let's test it out!
 
-TODO: Test it out on TeamCity.
+*TODO: Test it out on TeamCity.*
 
 <!-- Simply run `ci.bat` and it should complete successfully:
 
@@ -192,15 +183,15 @@ TODO: Test it out on TeamCity.
 
 <!-- TODO: ![TeamCity Pest Configuration - 7: Build Parameters][screen-tc-pest-config-build-conf] -->
 
-### Modify Python Garden: Pest
+## Modify Python Garden: Pest
 
-<!-- TODO -->
+<!-- TODO: Intro - what are we doing here? -->
 
-#### Design a New Feature
+### Design a New Feature
 
-TODO: design a simple feature 
+*TODO: design a simple feature*
 
-#### Add Unit Tests for Feature
+### Add Unit Tests for Feature
 
 Since we haven't implemented the feature yet, these new tests should fail. At the top of the project directory, run the `ci` script and observe that the tests fail:
 
@@ -208,25 +199,25 @@ Since we haven't implemented the feature yet, these new tests should fail. At th
 
 TODO: Add example unit tests
 
-#### Implement Feature
+### Implement Feature
 
 <!-- TODO: add feature -->
 
-Re-run the `ci` script and observe that all of the tests now pass:
+Re–run the `ci` script and observe that all of the tests now pass:
 
     defend_against_fruit\python_garden\pest> ci
 
-#### Test on Server
+### Test on Server
 
 First, ensure that the most recent run of the TeamCity build configuration in question is not in a failed state. We don't want to compound any existing issues.
 
 Next, push the change so that TeamCity notices it. Ensure that the kicked–off build passes.
 
-Finally, take a look in Artifactory to see the newly-published build and artifacts.
+Finally, take a look in Artifactory to see the newly–published build and artifacts.
 
 <!-- TODO: Add more - maybe some screenshots? -->
 
-## Custom Project
+# Custom Project
 
 To gain real benefit from Defend Against Fruit, you'll need to apply it to your own project. The steps are listed below, but all we're *really* doing is duplicating pieces of [Python Garden][demo-area].
 
@@ -245,7 +236,7 @@ To gain real benefit from Defend Against Fruit, you'll need to apply it to your 
             virtualenv_util.cfg.template
         ci.bat
 
-    For a multi-package project, *also* copy the `continuous_integration.py` script into each submodule.
+    For a multi–package project, *also* copy the `continuous_integration.py` script into each submodule.
 
 
 - **Run config initializer**
@@ -272,7 +263,7 @@ To gain real benefit from Defend Against Fruit, you'll need to apply it to your 
 
     > Once you are done testing whether the build configuration is correct, please log into Artifactory and delete any artifacts published from your workstation.
     >
-    > Aside from ad-hoc testing when modifying the build system, artifacts should only be published from the CI environment (i.e., TeamCity). This is because only the CI environment is guaranteed to be pristine.
+    > Aside from ad–hoc testing when modifying the build system, artifacts should only be published from the CI environment (i.e., TeamCity). This is because only the CI environment is guaranteed to be pristine.
 
 - **Create a TeamCity Build Configuration**
 
@@ -282,22 +273,18 @@ To gain real benefit from Defend Against Fruit, you'll need to apply it to your 
 
     The CI environment must be made aware of the dependencies between projects. Ideally, this could be determined automatically from the dependency metadata, but that is not currently an option for Python code. Fortunately, TeamCity allows these dependencies to be manually specified via [snapshot dependencies][tc-snapshot-dependency].
 
-    The snapshot dependencies in TeamCity correspond to the upstream-gazing eyeballs in the [diagram detailing how changes cascade through an integration environment][wiki-cascading-changes].
+    The snapshot dependencies in TeamCity correspond to the upstream–gazing eyeballs in the [diagram detailing how changes cascade through an integration environment][wiki-cascading-changes].
 
 <!-- TODO: Promotion! -->
 
 
-<!----------
-    Notes
------------->
+# Footnotes
 
-## Footnotes
-
-### Why orgPath
+## Why orgPath
 
 Artifactory requires an "orgPath" in the path pattern. In the Java world, this would be something like `org/apache/commons`. Since this concept is not currently present in Python packages, we have opted to used a fixed orgPath of "python". For example, the full path to a *nose* package would be `<artifactory-server-base-url>/<repo-name>/python/nose/nose-1.3.0.tar.gz`.
 
-### Repository Layout Configuration File
+## Repository Layout Configuration File
 
 Artifactory seems to store its repository layouts in `etc/artifactory.config.latest.xml`. Adding the following layout to the repoLayouts section will make it appear in Artifactory, even in the open source version:
 
@@ -311,7 +298,7 @@ Artifactory seems to store its repository layouts in `etc/artifactory.config.lat
 </repoLayout>
 ```
 
-### Virtual Repo Example
+## Virtual Repo Example
 
 To illustrate the concept of virtual repos, imagine Artifactory consisting of local repos populated in the following way:
 
@@ -357,7 +344,6 @@ A virtual repo combining the above would appear like so:
 >         nose-1.2.1.tar.gz
 >         nose-1.3.0.tar.gz
 > ```
-
 
 
 <!--------------------
@@ -424,9 +410,6 @@ A virtual repo combining the above would appear like so:
 
 [screen-artif-repo-layouts]: screenshots/ArtifactoryRepoLayouts.png "Artifactory Repository Layouts"
 [screen-artif-repos]: screenshots/ArtifactoryRepos.png "Artifactory Repositories"
-
-<!-- TODO: whack old repos -->
-
 [screen-tc-cd-example-main]: screenshots/TeamCityCDExampleMain.png "TeamCity Continuous Deployment Example - Main"
 [screen-tc-pest-config-build-conf]: screenshots/TeamCityPestConfig7BuildParams.png "TeamCity Pest Configuration - 7: Build Parameters" 
 
@@ -441,4 +424,10 @@ A virtual repo combining the above would appear like so:
 
 <!-- TODO: There is nowhere near enough focus on promotion in this guide. This is mainly because the details have yet to be ironed out. -->
 
-<!-- TODO: Create "Promotion" wiki page. -->
+<!--
+Symbol Reference:
+
+En dash: –
+Em dash: —
+Arrow: →
+ -->
