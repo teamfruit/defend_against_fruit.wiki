@@ -65,11 +65,11 @@ Some additional setup is required to get Python working well with Artifactory.
     > Fill these fields:
     >
     > - Layout Name: `artifactory-pypi-default`
-    > - [Artifactory Path Pattern][wiki-why-orgpath]: `[orgPath]/[module]/[archiveName<\w+>]-[baseRev](-[buildTag<\w+>])(-[pythonTag<py\d+>])(-[abiTag<\w+>])(-[platformTag<\w+>> ]).[ext]`
+    > - Artifactory Path Pattern: `[orgPath]/[module]/[archiveName<\w+>]-[baseRev](-[buildTag<\w+>])(-[pythonTag<py\d+>])(-[abiTag<\w+>])(-[platformTag<\w+>> ]).[ext]` (see [footnote][wiki-why-orgpath])
     > - Folder Integration Revision RegExp: `.*`
     > - File Integration Revision RegExp: `.*`
     >
-    > *It's also possible to create this repo layout directly in a configuration file. [^repo-layout-config]*
+    > *It's also possible to create this repo layout directly in a configuration file (see [footnote][wiki-repo-layout-config-file]).*
 
 - **Create [Local Repositories][artif-local-repos]**
 
@@ -92,7 +92,7 @@ Some additional setup is required to get Python working well with Artifactory.
 
 - **Create [Virtual Repositories][artif-virtual-repos]**
 
-    Since promotion moves artifacts across repos, it's often desirable to have a combined view of several repos. Virtual repos allow for exactly this. [^virtual-repo-example]
+    Since promotion moves artifacts across repos, it's often desirable to have a combined view of several repos. Virtual repos allow for exactly this (see [footnote][wiki-virtual-repo-example]).
 
     Let's create a virtual repository which combines all three shelves with the repo containing external packages.
 
@@ -409,7 +409,12 @@ A virtual repo combining the above would appear like so:
 [wiki-library-details]: https://github.com/teamfruit/defend_against_fruit/wiki#additional-details "Library Analogy - Additional Details"
 [wiki-workflow-example]: https://github.com/teamfruit/defend_against_fruit/wiki/How-To#workflow-example "Workflow Example"
 [wiki-cascading-changes]: https://github.com/teamfruit/defend_against_fruit/wiki#how-changes-cascade-through-a-continuous-integration-environment "How Changes Cascade Through A Continuous Integration Environment"
+
+<!-- Footnotes -->
+
 [wiki-why-orgpath]: How-To#why-orgpath "Why orgPath"
+[wiki-repo-layout-config-file]: How-To#repository-layout-configuration-file "Repository Layout Configuration File"
+[wiki-virtual-repo-example]: How-To#virtual-repo-example "Virtual Repo Example"
 
 <!-- Backlog -->
 
