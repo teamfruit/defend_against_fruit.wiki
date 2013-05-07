@@ -190,14 +190,14 @@ In practice, the consumers shown as stick figures correspond to the build system
 ## Diagram: Configurable Collaboration Groups
 
 The 
-[Promotion Affects Visibility](https://github.com/teamfruit/defend_against_fruit/wiki#Diagram:-Promotion-Affects-Visibility) 
+[Promotion Affects Visibility](https://github.com/teamfruit/defend_against_fruit/wiki#diagram-promotion-affects-visibility) 
 diagram shows a rather simplistic view of promotion and visibility.
 Using a sophisticated artifact repository manager such as Artifactory, it is not uncommon to create
 a separate "virtual" repository for the code-bases of each sub-system (collaboration group). 
 Each virtual repository can glue the various artifact repositories together a bit differently.
 
 It is important to ensure the 
-[artifact visibility guidelines](https://github.com/teamfruit/defend_against_fruit/wiki#Artifact-Visibility-Guidelines) are followed whenever a virtual repository will be used by build tooling responsible for compiling code. Within that constraint there is still a lot of flexibility. Just as you choose who your close friends are,
+[artifact visibility guidelines](https://github.com/teamfruit/defend_against_fruit/wiki#artifact-visibility-guidelines) are followed whenever a virtual repository will be used by build tooling responsible for compiling code. Within that constraint there is still a lot of flexibility. Just as you choose who your close friends are,
 a development team can choose who their close collaborators are. Whatever these collaboration boundaries turn out to be will then be reflected in the virtual repository configurations.
 
 The diagram below shows three separate sets of three "local" repositories, for a total of nine "local" repositories. 
