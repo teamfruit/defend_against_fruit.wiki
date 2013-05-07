@@ -6,7 +6,7 @@ If not previously run, this script will handle the virtualenv bootstrapping from
 
 Afterward—and on every subsequent run—the script enters the virtualenv, runs the package's unit tests, builds the package, and publishes it to the artifact repository along with dependency metadata. Each step is only run if the prior step succeeded, so anyone consuming this artifact can be sure it has passed all of its unit tests.
 
-As [part of continuous deployment][wiki-promotion-theory], we need a mechanism to promote artifacts to higher levels of visibility. Artifactory Pro exposes just such a mechanism through its [REST API][artif-rest-api-build-promotion]. We have manually verified the build information Defend Against Fruit publishes is sufficient for promotion.
+As [part of Continuous Deployment (CD)][wiki-promotion-theory], we need a mechanism to promote artifacts to higher levels of visibility. Artifactory Pro exposes just such a mechanism through its [REST API][artif-rest-api-build-promotion]. We have manually verified the build information Defend Against Fruit publishes is sufficient for promotion.
 
 It is important that [no artifacts are promoted above the level of their dependencies][wiki-library-details]. We intend to build a [proper promotion script][backlog-15] which enforces that rule, but we have not yet done so. Consequently, the only promotion related code which currently exists is in a crude [integration test tool][integration-test-tool].
 
@@ -16,7 +16,7 @@ It is important that [no artifacts are promoted above the level of their depende
 
 # Setup
 
-*TODO: intro*
+Defend Against Fruit requires minimal setup on your workstation and bit more server-side setup.
 
 ## Workstation
 
@@ -30,13 +30,25 @@ It is important that [no artifacts are promoted above the level of their depende
 
 ## Server
 
-- [**TeamCity**][dl-tc]
+As illustrated [here][wiki-artif-repo-role], three components are required to effectively automate Continuous Deployment:
+
+1. A source code repository
+2. An automated build system (executed in a CI environment)
+3. A build artifact repository
+
+Based on our needs, we have chosen a product for each of these.
+
+- The source code repository, [**Git**][git-docs]
+
+    We recommend Git, but plenty of great alternatives exist. The most popular ones are natively supported by most CI servers (including TeamCity), so there's nothing extra to install. The [Workflow Example][wiki-workflow-example] below will use Git.
+
+- The CI server, [**TeamCity**][dl-tc]
 
     The free version of TeamCity is more than adequate for purposes of demonstration. Follow [this guide to install and configure TeamCity][tc-install-guide]. Poke around the public [TeamCity Demo Server][tc-demo] to get a feel for the interface.
 
     > Hint: To log in to the TeamCity demo server, click the "Login as a Guest" link.
 
-- [**Artifactory Pro**][dl-artif]
+- The artifact repository, [**Artifactory Pro**][dl-artif]
 
     Only the "Pro" version supports builds, promotion, attributes, and other features required by Defend Against Fruit. JFrog provides a free, 30–day trial period of the "Pro" features. Follow [this guide to install and configure Artifactory][artif-install-guide]. Poke around the public [Artifactory Demo Server][artif-demo] to get a feel for the interface.
 
@@ -394,6 +406,7 @@ A virtual repo combining the above would appear like so:
 [pip-docs]: http://www.pip-installer.org/en/latest/ "pip"
 [easy-install-docs]: http://pythonhosted.org/distribute/easy_install.html "Easy Install"
 [virtualenv-docs]: http://www.virtualenv.org/en/latest/ "virtualenv"
+[git-docs]: http://git-scm.com/documentation "Git Documentation"
 
 <!-- Internal Wiki Links -->
 
@@ -401,6 +414,7 @@ A virtual repo combining the above would appear like so:
 [wiki-library-details]: https://github.com/teamfruit/defend_against_fruit/wiki#additional-details "Library Analogy - Additional Details"
 [wiki-workflow-example]: https://github.com/teamfruit/defend_against_fruit/wiki/How-To#workflow-example "Workflow Example"
 [wiki-cascading-changes]: https://github.com/teamfruit/defend_against_fruit/wiki#how-changes-cascade-through-a-continuous-integration-environment "How Changes Cascade Through A Continuous Integration Environment"
+[wiki-artif-repo-role]: https://github.com/teamfruit/defend_against_fruit/wiki#role-of-build-artifact-repository-in-continuous-deployment "Role of Build Artifact Repository in Continuous Deployment"
 
 <!-- Footnotes -->
 
