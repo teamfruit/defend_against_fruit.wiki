@@ -158,15 +158,57 @@ is equivalent to a build artifact successfully passing another round of tests on
 -----------
 # Diagrams Requiring more Narrative
 
-## Promotion and Visibility Diagram
+## Promotion Level and Visibility
 
-Build tooling is typically configured such that compilation of libraries within the same sub-system boundary is unaffected by the promotion of an artifact within the same boundary.
-In contrast, compilation of libraries in a separate sub-system boundary will not have visiblity to an artifact
-until it reaches a sufficiently high promotion level. 
+### Visibility Management Requirement
 
-As an analogy, immediate family members may frequently interact with you while you are still in your pajamas, but outsiders will only see you once you are fully clothed.
+You may frequently collaborate with your immediate family members while you are still in your pajamas, and a bit disheveled. Only once you have cleaned up and dressed presentably will you typically go out in public. 
+
+A similar pattern occurs with artifacts in an artifact repository. Developers working together on closely related code-bases may need one code-base to consume an unpolished library from another code-base. At the same time, the developers may not be ready to show the unpolished changes to a broader audience. 
+
+### Artifact Visibility Guidelines
+
+Artifact visibility and promotion level are closely inter-related concepts in continuous deployment. Although build tooling can be configured to consume any precedence ordered set of artifact repositories, a sensible configuration will usually follow these guidelines:
+
+* Compilation of libraries within the same sub-system boundary is unaffected by the promotion of an artifact within the same boundary.
+* Compilation of libraries in a separate sub-system boundary will not have visibility to an artifact
+until it reaches a sufficiently high promotion level.
+
+A sub-system boundary in this case is any tightly related set of co-developed build artifacts (think immediate family members). The sub-system discussed here would likely, but not necessarily, correspond to the code-bases under an individual service in a service oriented architecture. Other names for how "sub-system boundary" is used here would be "library cohesion boundary" or "collaboration group boundary". 
+
+## Diagram: Promotion Affects Visibility
+
+The following diagram shows multiple consumers of a build artifact repository, and how different consumers are granted different levels of visibility. The consumers in the lowest purple box are able to see any version of the artifact regardless of artifact promotion level (shelf). The consumers in the outer-most green box are only able to see versions of the artifact at promotion level 3. The consumers in the blue box can see versions of the artifact at levels 2 and 3 but not at level 1.
+
+In practice, the consumers shown as stick figures correspond to the build systems of particular code-bases.
 
 ![Promotion Affects Visibility](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PromotionAffectsVisibility.png)
+* [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PromotionAffectsVisibility.vsd)
+* [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PromotionAffectsVisibility.pdf)
+
+
+## Diagram: Configurable Collaboration Groups
+
+The 
+[Promotion Affects Visibility](https://github.com/teamfruit/defend_against_fruit/wiki#diagram-promotion-affects-visibility) 
+diagram shows a rather simplistic view of promotion and visibility.
+Using a sophisticated artifact repository manager such as Artifactory, it is not uncommon to create
+a separate "virtual" repository for the code-bases of each sub-system (collaboration group). 
+Each virtual repository can glue the various artifact repositories together a bit differently.
+
+It is important to ensure the 
+[artifact visibility guidelines](https://github.com/teamfruit/defend_against_fruit/wiki#artifact-visibility-guidelines) are followed whenever a virtual repository will be used by build tooling responsible for compiling code. Within that constraint there is still a lot of flexibility. Just as you choose who your close friends are,
+a development team can choose who their close collaborators are. Whatever these collaboration boundaries turn out to be will then be reflected in the virtual repository configurations.
+
+The diagram below shows three separate sets of three "local" repositories, for a total of nine "local" repositories. 
+
+Blah, blah, blah
+
+![Configurable Collaboration Groups](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.png)
+
+* [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.vsd)
+* [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.pdf)
+
 
 
 ## Polyglot Build System with Build Artifact Repository Diagram
