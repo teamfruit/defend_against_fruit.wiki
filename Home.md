@@ -1,12 +1,32 @@
 # Overview
 
-Defend Against Fruit is focused on providing a pragmatic, continuous deployment style build system for Python. The current Python build systems do not properly account for the needs of effective continuous deployment. This package extends the Python tooling to add the missing pieces.
+Defend Against Fruit is focused on providing a pragmatic, continuous deployment style build system for Python. Current Python build systems [do not properly account for the needs of effective continuous deployment](https://github.com/teamfruit/defend_against_fruit/wiki/Survey-of-Existing-PyPI-Implementations). This package extends the Python tooling to add the missing pieces.
 
-A big part of a continuous deployment style build system is a build artifact repository that supports build promotion in some fashion. We spent a couple weeks investigating CheeseShop and several other PyPI repository implementations and found all of them to be inadequate to our needs. We decided to work out integration with one of the mature Maven derived artifact repository managers instead. Considering the need for build promotion and a custom "simple" PyPI layout our choices were [Nexus](http://www.sonatype.org/nexus) and [Artifactory](http://www.jfrog.com). In the end, Artifactory's custom layout support and better price point won the day.
+## Why should I care?
 
-It is our hope the lessons we have learned, the code, and the design patterns described here will encourage the Python community to improve the current Python build tooling. Nothing would make us happier than to quickly move back to a standard out of the box solution.
+With an eye to agile development principals, we want a build system which satisfies the following goals:
 
-The documentation here is a work in progress. There are great number of documentation related stories high up on our backlog, so things should improve quickly. What we have so far mainly consists of a large number of diagrams with very little narrative. We felt it best to release the documentation we have now and build on it, rather than delay publishing any longer.
+- The code should always be in a shippable state.
+- When a defect is introduced, we want to immediately detect and isolate the offending SCM change-set. This is true even if the defect was introduced into a library we depend upon.
+- Library management should be so easy as to never impede refactoring, even in multi-component architectures
+
+All of these goals are easily satisfied by effective continuous deployment style build tooling. Much of what is needed to accomplish this in the Python ecosystem is available using off-the-shelf tooling, but the last few pieces of the puzzle were missing.
+
+The missing pieces were:
+
+- A Python-compatible artifact repository manager [capable of managing artifacts with different levels of visibility](https://github.com/teamfruit/defend_against_fruit/wiki#promotion-level-and-visibility)
+- [An established pattern](https://github.com/teamfruit/defend_against_fruit/wiki/How-To) for configuring [Distribute](http://pythonhosted.org/distribute/) in a continuous deployment friendly way for both single and multi-module builds
+- Publicly available documentation explaining how to achieve continuous deployment within the Python ecosystem
+
+Defend Against Fruit extends the Python tooling to add the missing pieces.
+
+## Please make this project obsolete
+
+We hope the lessons we have learned, the code, and the design patterns described here will encourage the Python community to improve the current Python build tooling. Nothing would make us happier than to quickly move back to a standard, out-of-the-box solution.
+
+## This documentation is a work in progress
+
+The documentation here is a work in progress. There are great number of documentation-related stories high up on our backlog, so things should improve quickly. 
 
 # Big Picture First
 
@@ -14,18 +34,18 @@ A good understanding of continuous deployment will go a very long way in helping
 
 When you are ready, the nitty-gritty details can be found on the [How-To](https://github.com/teamfruit/defend_against_fruit/wiki/How-To) page.
 
-# Fast-Feedback is Critical
+# Fast Feedback is Critical
 
 The primary goal of a continuous integration and deployment system is to minimize the time between making a code change
-and validating the change. The need for quick validation extends from first level validation
+and validating the change. The need for quick validation extends from first-level validation
 by automated unit tests, to validating whether a new feature is as important to the consumer as predicted.
-To make fast feedback a practical reality requires a significant amount of automation, but that is an implementation detail.
+Making fast feedback a practical reality requires a significant amount of automation, but that is a (big) implementation detail.
 
-## Fast feedback in the Agile Literature
+## Fast Feedback in the Agile Literature
 
-Just to drive the point home, here are a couple examples from the Agile literature dealing with the need for fast-feedback.
+Just to drive the point home, here are a couple examples from the Agile literature dealing with the need for fast feedback:
 
-* From the [Agile Manifest](http://agilemanifesto.org/):
+* From the [Agile Manifesto](http://agilemanifesto.org/):
 >**Respond to change** over following a plan
 
 * In Chapter 4 of ["The Principles of Product Development Flow: Second Generation Lean Product Development"](http://www.amazon.com/The-Principles-Product-Development-Flow/dp/1935401009),
@@ -36,14 +56,14 @@ Donald Reinertsen puts forth his 15th principle:
     a 2 percent defect rate is 25 times better than halving the defect rate to a 1 percent defect rate.
 
     Reinertsen is talking about defects in terms of product features, but the concept is just as
-    applicable to the build system feedback cycle. With a significant number of teams, libraries, and subsystems
+    applicable to the build system feedback cycle. With a significant number of teams, libraries, and subsystems,
     poor tooling can easily introduce days if not weeks of delay. Good tooling can frequently reduce this time
     down to a matter of minutes.
 
 
 ## Related Content
 
-A bit more detail on our thoughts around continuous deployment and the motivation for building this package can be found
+A bit more detail on our thoughts on continuous deployment and the motivation for building this package can be found
 on the following Wiki pages.
 
 * [Continuous Deployment Defined](https://github.com/teamfruit/defend_against_fruit/wiki/Continuous Deployment Defined)
@@ -53,7 +73,7 @@ on the following Wiki pages.
 # Role of Build Artifact Repository in Continuous Deployment
 
 Continuous deployment tooling typically introduces a build artifact repository for storing
-libraries, potential release candidates and other related build artifacts.
+libraries, potential release candidates, and other related build artifacts.
 
 The following simplified diagram shows the relationship of a build artifact repository to the other aspects
 of your build system infrastructure:
@@ -63,8 +83,8 @@ of your build system infrastructure:
 * [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/SimplifiedCIFlow.vsd)
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/SimplifiedCIFlow.pdf)
 
-As per the diagram, any source code changes trigger the continuous integration system. The continuous integration
-system then executes the build system, which does all the heavy lifting. At the very end the build system
+As shown in the diagram, any source code changes trigger the continuous integration system. The continuous integration
+system then executes the build system, which does all the heavy lifting. At the very end, the build system
 will publish any relevant build artifacts into the build artifact repository.
 
 A more detailed description of an artifact repository can be found in the 
@@ -73,7 +93,7 @@ Wiki page.
 
 For guidance on whether your current environment is complex enough to justify the overhead of
 a build artifact repository see 
-[When to Use A Build Artifact Repository](https://github.com/teamfruit/defend_against_fruit/wiki/When-To-Use-A-Build-Artifact-Repository)
+[When to Use A Build Artifact Repository](https://github.com/teamfruit/defend_against_fruit/wiki/When-To-Use-A-Build-Artifact-Repository).
 
 
 # How Changes Cascade Through A Continuous Integration Environment
@@ -93,23 +113,23 @@ system can be seen as a more specialized and evolved continuous integration syst
 
 A few observations that may not be immediately obvious from the diagram:
 
-* When the build system deployed dependency B to the artifact repository it also included meta-data
-detailing B's dependencies. Therefore, the build system for C is able to work out that A will be needed. Not all dependency
-management solutions support transitive dependencies but mature solutions such as Ivy, Maven and Gradle do.
-* Dependencies X and Y represent external 3rd party libraries available via the artifact repository.
+* When the build system deployed dependency B to the artifact repository, it also included meta-data
+detailing B's dependencies. Therefore, the build system for C is able to work out that a specific version of A will also be needed. Not all dependency
+management solutions support transitive dependencies, but mature solutions such as Ivy, Maven and Gradle do.
+* Dependencies X and Y represent external third-party libraries available from the artifact repository.
 Assuming transitive dependency support, only A need specify a dependency on X and Y.
 * Each CI build configuration has a trigger for source control changes and a trigger for upstream dependency changes.
 A more evolved system will make use of transitive dependency meta-data to self-configure upstream 
 triggering details. 
 
     >Supporting an improved upstream trigger in Python would require better static dependency meta-data than currently exists.
-The build system must first be capable of generating a directed acyclic graph of dependencies, or at least a viable build order.
+The build system must first be capable of generating a directed, acyclic graph of dependencies, or at least a viable build order.
 Once that is in place, a custom plug-in to the CI tool (or similar glue code) can be built that integrates with the change 
 event notification mechanism of the artifact repository.
 
 # Artifact Promotion and Advanced Artifact Repository Features
 
-Defend Against Fruit makes use of a promotion based artifact version scheme to
+Defend Against Fruit makes use of a promotion-based artifact version scheme to
 support the needs of automated continuous deployment. If you are not already
 somewhat familiar with the difference between a SNAPSHOT and a promotion versioning scheme,
 please see the
@@ -137,7 +157,7 @@ separate "virtual" repository in Artifactory.
 * There is usually a strong correlation between a co-released set of code-bases and a group of engineers who actively collaborate. It may therefore be easier to think of a "virtual" repository as being associated with a given group of engineers.
 * The concept of promoting build artifacts to higher level repositories as they successfully pass through a gauntlet of tests slightly strains the analogy with a physical library.
 * In a 
-[continuous delivery presentation by Jez Humble and Martin Fowler](http://yow.eventer.com/events/1004/talks/1062) a release candidate is described as a hero of a greek myth that must progress through a series of tests
+[continuous delivery presentation by Jez Humble and Martin Fowler](http://yow.eventer.com/events/1004/talks/1062), a release candidate is described as a hero of a Greek myth that must progress through a series of tests
 in order to be victorious. Promotion of a finished book to a higher level shelf in the library analogy
 is equivalent to a build artifact successfully passing another round of tests on its way to production.
 
@@ -149,24 +169,137 @@ is equivalent to a build artifact successfully passing another round of tests on
 
 
 #### Additional Details
-* Virtual repository indices can be amalgamated from any set of other indices using a configurable precedence order.
-* Please respect sub-system and organizational boundaries when deciding whether to allow a given set of code to leverage build artifacts from lower promotion levels.
-* No artifact should be promoted above the promotion level of any of its dependencies.
+* Virtual repository indices can be [amalgamated from any set of other indices](https://github.com/teamfruit/defend_against_fruit/wiki/How-To#virtual-repo-example).
+* No artifact should be promoted above the promotion level of any of its dependencies.  For example, a full build of software that otherwise appears ready for production, but is using a pre-production library. is NOT ready for production.
+* Generally, a given set of code should not leverage build artifacts from lower promotion levels.  If this is necessary, pay particular attention to sub-system and organizational boundaries.
 * Although only 3 levels of promotion are shown, every significant milestone a build artifact successfully passes will typically correspond to a separate promotion level.
 * Builds that produce multiple artifacts should ensure all artifacts are published atomically.
 
 -----------
-# Diagrams Requiring more Narrative
+# Diagrams Requiring more Narrative and Documentation Requiring Peer Review
 
-## Promotion and Visibility Diagram
+## Promotion Level and Visibility
 
-Build tooling is typically configured such that compilation of libraries within the same sub-system boundary is unaffected by the promotion of an artifact within the same boundary.
-In contrast, compilation of libraries in a separate sub-system boundary will not have visiblity to an artifact
-until it reaches a sufficiently high promotion level. 
+### Visibility Management Requirement
 
-As an analogy, immediate family members may frequently interact with you while you are still in your pajamas, but outsiders will only see you once you are fully clothed.
+You may frequently collaborate with your immediate family members while you are still in your pajamas, and a bit disheveled. Only once you have cleaned up and are presentably dressed will you go out in public. 
+
+A similar pattern occurs with artifacts in an artifact repository. Developers working together on closely related code-bases may need one code-base to consume an unpolished library from another code-base. The developers may not be ready to show the same unpolished changes to a broader audience.
+
+### Artifact Visibility Guidelines
+
+Artifact visibility and promotion level are closely related concepts in continuous deployment. Although build tooling can be configured to consume any set of artifact repositories, a sensible configuration will usually follow these guidelines:
+
+* Compilation of libraries within a sub-system boundary is unaffected by the promotion of an artifact within the same boundary.
+* Compilation of libraries in a separate sub-system boundary will not have visibility to an artifact
+until it reaches a sufficiently high promotion level.
+
+> Speaking specifically to "compilation" was not coincidental. Promotion of an artifact from one promotion level to the next is frequently triggered by the successful execution of an automated high-level integration test. Such an integration test may very well have different artifact visibility constraints than the build tooling responsible for compiling the code.
+
+A sub-system boundary in this case is any tightly related set of co-developed build artifacts (think immediate family members). The sub-system discussed here would likely, but not necessarily, correspond to the code-bases under an individual service of a service oriented architecture. Other names for "sub-system boundary" in this context would be "library cohesion boundary" or "collaboration group boundary".
+
+### Simplified Visibility Diagram
+
+The following diagram shows multiple consumers of a build artifact repository, and how different consumers are granted different levels of visibility. The consumers in the lowest purple box are able to see any version of the artifact regardless of artifact promotion level (shelf). The consumers in the outer-most green box are only able to see versions of the artifact at promotion level 3. The consumers in the blue box can see versions of the artifact at levels 2 and 3 but not at level 1.
+
+In practice, the consumers shown as stick figures correspond to the build systems of particular code-bases.
 
 ![Promotion Affects Visibility](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PromotionAffectsVisibility.png)
+* [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PromotionAffectsVisibility.vsd)
+* [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PromotionAffectsVisibility.pdf)
+
+
+## Configurable Collaboration Groups
+
+The 
+[Promotion Affects Visibility](https://github.com/teamfruit/defend_against_fruit/wiki#diagram-promotion-affects-visibility) 
+diagram shows a rather simplistic view of promotion and visibility.
+When using a sophisticated artifact repository manager such as Artifactory, one typically creates
+a variety of "virtual" repositories. A virtual repository 
+[amalgamates other repositories](https://github.com/teamfruit/defend_against_fruit/wiki/How-To#virtual-repo-example) 
+to create a new synthetic repository. Without virtual repository support within the repository manager, similar
+functionality would need to be baked into other parts of your build tooling. Whether the virtual repositories you create follow the 
+[artifact visibility guidelines](https://github.com/teamfruit/defend_against_fruit/wiki#artifact-visibility-guidelines) detailed earlier is up to you. If you cut off your own leg using a
+sharp surgical scalpel, it won't be the fault of the scalpel.
+
+Even within the constraints of the 
+[artifact visibility guidelines](https://github.com/teamfruit/defend_against_fruit/wiki#artifact-visibility-guidelines) there is a great deal of useful flexibility. Just as you choose who your close friends are,
+a development team can choose who their close collaborators are. Whatever these collaboration boundaries turn out to be will usually be reflected in the virtual repository configurations. The example scenario and diagram discussed next will hopefully provide a bit more clarity.
+
+### Example Scenario Modeled in Diagram
+
+#### Code Structure
+
+Let us assume we have three development teams, each working on their own subsystems. 
+Each development team has their own set of local repositories. As with the library analogy
+we will assume there are only three promotion levels for any artifact regardless of subsystem.
+Assuming the team is using Artifactory, each subsystem will need three separate local repositories
+in Artifactory. For example subsystem A will have repo-A1-local, repo-A2-local, and repo-A3-local;
+one "local" repository for each promotion level.
+
+Let us further assume that sub-system A and sub-system C have monolithic builds which produce
+a single library each (represented by purple and blue balls respectively). On the other hand, sub-system B is composed of two independently built and versioned libraries (represented by the green and red balls). Although the diagram has been simplified to only show a single version of each library per promotion
+level, in practice there are usually several versions of a library stored at a given promotion level.
+
+#### Development Team Dynamics
+
+In this example, subsystem A only barely interacts with subsystem B and never directly interacts with
+subsystem C. The members of Team A barely know the members of Team B and Team C and therefore don't really trust them.
+
+In contrast, subsystem B and subsystem C are closely related. Developing a feature in subsystem B
+frequently involves first making a change in subsystem C. It is assumed the developers in
+Team A and Team B are good friends, and occasionally pair program
+with each other to make changes that cut across sub-systems B and C. The members of Teams B and C are trusted with commit access to each other's source control repositories. Committing to a sister team's source repository
+is considered culturally acceptable as long as a code review by the owning team is done first.
+
+#### Virtual Repository Implications
+
+In addition to the nine "local" repositories, three "virtual" repositories have been established. 
+The local repositories amalgamated by each virtual repository are shown as collaboration groups on the diagram.
+The virtual repository configurations for each sub-system are as follows:
+
+---------
+Virtual Repo: **group-X**
+
+Includes: 
+* repo-A1-local
+* repo-A2-local
+* repo-A3-local
+* repo-B3-local
+
+Used By: build tooling for sub-system A
+
+---------
+Virtual Repo: **group-Y**
+
+Includes: 
+* repo-B1-local
+* repo-B2-local
+* repo-B3-local
+* repo-A3-local
+* repo-C3-local
+
+Used By: build tooling for sub-system B
+
+---------
+Virtual Repo: **group-Z**
+
+Includes: 
+* repo-C1-local
+* repo-C2-local
+* repo-C3-local
+* repo-B3-local
+* repo-B2-local
+
+Used By: build tooling for sub-system C
+
+### Diagram: Collaboration Groups
+
+![Configurable Collaboration Groups](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.png)
+
+* [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.vsd)
+* [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.pdf)
+
 
 
 ## Polyglot Build System with Build Artifact Repository Diagram
@@ -176,9 +309,9 @@ As an analogy, immediate family members may frequently interact with you while y
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PolyglotBuildSystem.pdf)
 
 #### When in Rome, do as the Romans do.
-Each development language/compiler choice tends to come with its own ecosystem. Rather than spend a lot of energy forcing everything into a single ecosystem it is frequently more practical to allow each tool-chain to be somewhat independent.
+Each development language/compiler choice tends to come with its own ecosystem. Rather than spend a lot of energy forcing everything into a single ecosystem, it is frequently more practical to allow each tool-chain to be somewhat independent.
 
-Having a single build system that worked perfectly in every ecosystem with zero maintenance effort would be ideal, but that is not the world we live in. In practice one must balance the benefits of a limited number of ecosystems against the benefits of leveraging the pre-existing tooling native to each respective ecosystem.
+Having a single build system that worked perfectly in every ecosystem with zero maintenance effort would be ideal, but that is not the world we live in. In practice, each project must balance the benefits of limiting the number of ecosystems against the benefits of leveraging the pre-existing tooling native to each respective ecosystem.
 
 #### Good Repository Manager Candidates
 
