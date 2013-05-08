@@ -2,11 +2,11 @@
 
 Defend Against Fruit is focused on providing a pragmatic, continuous deployment style build system for Python. The current Python build systems do not properly account for the needs of effective continuous deployment. This package extends the Python tooling to add the missing pieces.
 
-A big part of a continuous deployment style build system is a build artifact repository that supports build promotion in some fashion. We spent a couple weeks investigating CheeseShop and several other PyPI repository implementations and found all of them to be inadequate to our needs. We decided to work out integration with one of the mature Maven derived artifact repository managers instead. Considering the need for build promotion and a custom "simple" PyPI layout our choices were [Nexus](http://www.sonatype.org/nexus) and [Artifactory](http://www.jfrog.com). In the end, Artifactory's custom layout support and better price point won the day.
+A big part of a continuous deployment style build system is a build artifact repository that supports build promotion in some fashion. We spent a couple weeks investigating CheeseShop and several other PyPI repository implementations, and found all of them to be inadequate to our needs. We decided to work out integration with one of the mature Maven-derived artifact repository managers instead. Considering the need for build promotion and a custom "simple" PyPI layout, our choices were [Nexus](http://www.sonatype.org/nexus) and [Artifactory](http://www.jfrog.com). In the end, Artifactory's custom layout support and better price point won the day.
 
-It is our hope the lessons we have learned, the code, and the design patterns described here will encourage the Python community to improve the current Python build tooling. Nothing would make us happier than to quickly move back to a standard out of the box solution.
+We hope the lessons we have learned, the code, and the design patterns described here will encourage the Python community to improve the current Python build tooling. Nothing would make us happier than to quickly move back to a standard, out-of-the-box solution.
 
-The documentation here is a work in progress. There are great number of documentation related stories high up on our backlog, so things should improve quickly. What we have so far mainly consists of a large number of diagrams with very little narrative. We felt it best to release the documentation we have now and build on it, rather than delay publishing any longer.
+The documentation here is a work in progress. There are great number of documentation-related stories high up on our backlog, so things should improve quickly. 
 
 # Big Picture First
 
@@ -14,18 +14,18 @@ A good understanding of continuous deployment will go a very long way in helping
 
 When you are ready, the nitty-gritty details can be found on the [How-To](https://github.com/teamfruit/defend_against_fruit/wiki/How-To) page.
 
-# Fast-Feedback is Critical
+# Fast Feedback is Critical
 
 The primary goal of a continuous integration and deployment system is to minimize the time between making a code change
-and validating the change. The need for quick validation extends from first level validation
+and validating the change. The need for quick validation extends from first-level validation
 by automated unit tests, to validating whether a new feature is as important to the consumer as predicted.
-To make fast feedback a practical reality requires a significant amount of automation, but that is an implementation detail.
+Making fast feedback a practical reality requires a significant amount of automation, but that is a (big) implementation detail.
 
-## Fast feedback in the Agile Literature
+## Fast Feedback in the Agile Literature
 
-Just to drive the point home, here are a couple examples from the Agile literature dealing with the need for fast-feedback.
+Just to drive the point home, here are a couple examples from the Agile literature dealing with the need for fast feedback:
 
-* From the [Agile Manifest](http://agilemanifesto.org/):
+* From the [Agile Manifesto](http://agilemanifesto.org/):
 >**Respond to change** over following a plan
 
 * In Chapter 4 of ["The Principles of Product Development Flow: Second Generation Lean Product Development"](http://www.amazon.com/The-Principles-Product-Development-Flow/dp/1935401009),
@@ -36,14 +36,14 @@ Donald Reinertsen puts forth his 15th principle:
     a 2 percent defect rate is 25 times better than halving the defect rate to a 1 percent defect rate.
 
     Reinertsen is talking about defects in terms of product features, but the concept is just as
-    applicable to the build system feedback cycle. With a significant number of teams, libraries, and subsystems
+    applicable to the build system feedback cycle. With a significant number of teams, libraries, and subsystems,
     poor tooling can easily introduce days if not weeks of delay. Good tooling can frequently reduce this time
     down to a matter of minutes.
 
 
 ## Related Content
 
-A bit more detail on our thoughts around continuous deployment and the motivation for building this package can be found
+A bit more detail on our thoughts on continuous deployment and the motivation for building this package can be found
 on the following Wiki pages.
 
 * [Continuous Deployment Defined](https://github.com/teamfruit/defend_against_fruit/wiki/Continuous Deployment Defined)
@@ -53,7 +53,7 @@ on the following Wiki pages.
 # Role of Build Artifact Repository in Continuous Deployment
 
 Continuous deployment tooling typically introduces a build artifact repository for storing
-libraries, potential release candidates and other related build artifacts.
+libraries, potential release candidates, and other related build artifacts.
 
 The following simplified diagram shows the relationship of a build artifact repository to the other aspects
 of your build system infrastructure:
@@ -63,8 +63,8 @@ of your build system infrastructure:
 * [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/SimplifiedCIFlow.vsd)
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/SimplifiedCIFlow.pdf)
 
-As per the diagram, any source code changes trigger the continuous integration system. The continuous integration
-system then executes the build system, which does all the heavy lifting. At the very end the build system
+As shown in the diagram, any source code changes trigger the continuous integration system. The continuous integration
+system then executes the build system, which does all the heavy lifting. At the very end, the build system
 will publish any relevant build artifacts into the build artifact repository.
 
 A more detailed description of an artifact repository can be found in the 
@@ -73,7 +73,7 @@ Wiki page.
 
 For guidance on whether your current environment is complex enough to justify the overhead of
 a build artifact repository see 
-[When to Use A Build Artifact Repository](https://github.com/teamfruit/defend_against_fruit/wiki/When-To-Use-A-Build-Artifact-Repository)
+[When to Use A Build Artifact Repository](https://github.com/teamfruit/defend_against_fruit/wiki/When-To-Use-A-Build-Artifact-Repository)  **JV: I'd move this section to near the top.  Users would appreciate an answer to "why do I need this project?" early in their reading.**
 
 
 # How Changes Cascade Through A Continuous Integration Environment
@@ -93,23 +93,23 @@ system can be seen as a more specialized and evolved continuous integration syst
 
 A few observations that may not be immediately obvious from the diagram:
 
-* When the build system deployed dependency B to the artifact repository it also included meta-data
-detailing B's dependencies. Therefore, the build system for C is able to work out that A will be needed. Not all dependency
-management solutions support transitive dependencies but mature solutions such as Ivy, Maven and Gradle do.
-* Dependencies X and Y represent external 3rd party libraries available via the artifact repository.
+* When the build system deployed dependency B to the artifact repository, it also included meta-data
+detailing B's dependencies. Therefore, the build system for C is able to work out that a specific version of A will also be needed. Not all dependency
+management solutions support transitive dependencies, but mature solutions such as Ivy, Maven and Gradle do.
+* Dependencies X and Y represent external third-party libraries available from the artifact repository.
 Assuming transitive dependency support, only A need specify a dependency on X and Y.
 * Each CI build configuration has a trigger for source control changes and a trigger for upstream dependency changes.
 A more evolved system will make use of transitive dependency meta-data to self-configure upstream 
 triggering details. 
 
     >Supporting an improved upstream trigger in Python would require better static dependency meta-data than currently exists.
-The build system must first be capable of generating a directed acyclic graph of dependencies, or at least a viable build order.
+The build system must first be capable of generating a directed, acyclic graph of dependencies, or at least a viable build order.
 Once that is in place, a custom plug-in to the CI tool (or similar glue code) can be built that integrates with the change 
 event notification mechanism of the artifact repository.
 
 # Artifact Promotion and Advanced Artifact Repository Features
 
-Defend Against Fruit makes use of a promotion based artifact version scheme to
+Defend Against Fruit makes use of a promotion-based artifact version scheme to
 support the needs of automated continuous deployment. If you are not already
 somewhat familiar with the difference between a SNAPSHOT and a promotion versioning scheme,
 please see the
@@ -137,7 +137,7 @@ separate "virtual" repository in Artifactory.
 * There is usually a strong correlation between a co-released set of code-bases and a group of engineers who actively collaborate. It may therefore be easier to think of a "virtual" repository as being associated with a given group of engineers.
 * The concept of promoting build artifacts to higher level repositories as they successfully pass through a gauntlet of tests slightly strains the analogy with a physical library.
 * In a 
-[continuous delivery presentation by Jez Humble and Martin Fowler](http://yow.eventer.com/events/1004/talks/1062) a release candidate is described as a hero of a greek myth that must progress through a series of tests
+[continuous delivery presentation by Jez Humble and Martin Fowler](http://yow.eventer.com/events/1004/talks/1062), a release candidate is described as a hero of a Greek myth that must progress through a series of tests
 in order to be victorious. Promotion of a finished book to a higher level shelf in the library analogy
 is equivalent to a build artifact successfully passing another round of tests on its way to production.
 
@@ -149,9 +149,9 @@ is equivalent to a build artifact successfully passing another round of tests on
 
 
 #### Additional Details
-* Virtual repository indices can be amalgamated from any set of other indices using a configurable precedence order.
-* Please respect sub-system and organizational boundaries when deciding whether to allow a given set of code to leverage build artifacts from lower promotion levels.
-* No artifact should be promoted above the promotion level of any of its dependencies.
+* Virtual repository indices can be amalgamated from any set of other indices using a configurable precedence order.  **JV: I can't tell you what this sentence means.**
+* No artifact should be promoted above the promotion level of any of its dependencies.  For example, a full build of software that otherwise appears ready for production, but is using a pre-production library. is NOT ready for production.
+* Generally, a given set of code should not leverage build artifacts from lower promotion levels.  If this is necessary, pay particular attention to sub-system and organizational boundaries.
 * Although only 3 levels of promotion are shown, every significant milestone a build artifact successfully passes will typically correspond to a separate promotion level.
 * Builds that produce multiple artifacts should ensure all artifacts are published atomically.
 
@@ -168,7 +168,7 @@ A similar pattern occurs with artifacts in an artifact repository. Developers wo
 
 ### Artifact Visibility Guidelines
 
-Artifact visibility and promotion level are closely inter-related concepts in continuous deployment. Although build tooling can be configured to consume any precedence ordered set of artifact repositories, a sensible configuration will usually follow these guidelines:
+Artifact visibility and promotion level are closely interrelated concepts in continuous deployment. Although build tooling can be configured to consume any precedence ordered set of artifact repositories, a sensible configuration will usually follow these guidelines:
 
 * Compilation of libraries within the same sub-system boundary is unaffected by the promotion of an artifact within the same boundary.
 * Compilation of libraries in a separate sub-system boundary will not have visibility to an artifact
@@ -202,8 +202,6 @@ a development team can choose who their close collaborators are. Whatever these 
 
 The diagram below shows three separate sets of three "local" repositories, for a total of nine "local" repositories. 
 
-Blah, blah, blah
-
 ![Configurable Collaboration Groups](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.png)
 
 * [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.vsd)
@@ -218,9 +216,9 @@ Blah, blah, blah
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PolyglotBuildSystem.pdf)
 
 #### When in Rome, do as the Romans do.
-Each development language/compiler choice tends to come with its own ecosystem. Rather than spend a lot of energy forcing everything into a single ecosystem it is frequently more practical to allow each tool-chain to be somewhat independent.
+Each development language/compiler choice tends to come with its own ecosystem. Rather than spend a lot of energy forcing everything into a single ecosystem, it is frequently more practical to allow each tool-chain to be somewhat independent.
 
-Having a single build system that worked perfectly in every ecosystem with zero maintenance effort would be ideal, but that is not the world we live in. In practice one must balance the benefits of a limited number of ecosystems against the benefits of leveraging the pre-existing tooling native to each respective ecosystem.
+Having a single build system that worked perfectly in every ecosystem with zero maintenance effort would be ideal, but that is not the world we live in. In practice, each project must balance the benefits of limiting the number of ecosystems against the benefits of leveraging the pre-existing tooling native to each respective ecosystem.
 
 #### Good Repository Manager Candidates
 
