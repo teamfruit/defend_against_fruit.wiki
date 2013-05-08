@@ -112,5 +112,6 @@ We looked into everything listed below. In many cases, we installed the implemen
 # Relevant Links
 
 Other related links around PyPI repos:
-http://guide.python-distribute.org/contributing.html#pypi-info
-http://brandonkonkle.com/blog/2010/mar/25/creating-personal-pypi-chishop/
+
+* [http://guide.python-distribute.org/contributing.html#pypi-info](http://guide.python-distribute.org/contributing.html#pypi-info)
+* [http://brandonkonkle.com/blog/2010/mar/25/creating-personal-pypi-chishop/](http://brandonkonkle.com/blog/2010/mar/25/creating-personal-pypi-chishop/)
