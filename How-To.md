@@ -10,9 +10,7 @@ As [part of Continuous Deployment (CD)][wiki-promotion-theory], we need a mechan
 
 It is important that [no artifacts are promoted above the level of their dependencies][wiki-library-details]. We intend to build a [proper promotion script][backlog-15] which enforces that rule, but we have not yet done so. Consequently, the only promotion related code which currently exists is in a crude [integration test tool][integration-test-tool].
 
-<!-- TODO: Add more stuff about promotion. -->
-<!-- > promote-build --name "My Build" --number 42 -->
-<!-- TODO: This isn't quite the promotion syntax, but maybe it should be? -->
+<!-- TODO: Add more stuff about promotion -->
 
 # Setup
 
@@ -101,8 +99,8 @@ Some additional setup is required to get Python working well with Artifactory.
 
     Since promotion moves artifacts across repos, it's often desirable to have a combined view of several repos. Virtual repos allow for exactly this ([see footnote][wiki-virtual-repo-example]).
 
-    Let's create a virtual repository which combines all three shelves with the repo containing external packages.
-
+    > First, let's create a virtual repository which combines all three shelves with the repo containing external packages.
+    >
     > *Admin → Configuration: Repositories → Virtual Repositories: **New***
     >
     > Fill this field:
@@ -116,15 +114,41 @@ Some additional setup is required to get Python working well with Artifactory.
     > 4. `pypi-mirror-local`
     >
     > Ensure that the order matches the above list.
+    >
+    > Next, create `pypi-teamfruit-2` in the same way, except include only shelves `2`, `3`, and the local mirror.
+    >
+    > Finally, create `pypi-teamfruit-3`; include only shelves `3` and the local mirror.
 
-<!-- TODO: Something about pypi-teamfruit-2 and 3. -->
-<!-- TODO: Something about how virtual repos are only for pulling artifacts. Use local repos to push artifacts. Consider using links to visibility/rectangles of trust diagrams. -->
+    You now have a set of virtual shelves, each of which has visibility into all shelves above it *and* into the external package mirror.
+
+    > These virtual repos are read–only. Artifacts must still be pushed into the lowest shelf of a *local* repo (e.g., `pypi-teamfruit-1-local`).
+
+    When multiple teams are involved, virtual repos become even handier.
+
+    For example: if Team B requires the bleeding–edge version of Team A's packages, they can use `pypi-team-a-1`. If they need a stable version instead, they can use `pypi-team-a-3`. This is this is illustrated [here][wiki-promotion-affects-visibility] and [here][wiki-configurable-collaboration-groups].
 
 - **Populate**
 
     Deploy any desired external packages to `pypi-mirror-local`.
 
-<!-- TODO: finish this section -->
+    > For example—to deploy Requests, first download the package externally, then deploy it to Artifactory:
+    >
+    > *Admin → Deploy → **Choose File***
+    
+    ![Artifact Deployer][screen-artif-deployer-1]
+    
+    > After clicking *Upload*, ensure that the following fields are set:
+    >
+    > - Target Repository: `pypi-mirror-local`
+    > - Target Path: `python/requests/requests/requests-1.1.0.tar.gz`
+
+    ![Artifact Deployer][screen-artif-deployer-2]
+
+    > After clicking *Deploy Artifact*, the package will be avilable at:
+    >
+    >```
+    ><artifactory-base-url>/pypi-mirror-local/python/requests/requests-1.1.0.tar.gz
+    >```
 
 # Workflow Example
 
@@ -415,6 +439,8 @@ A virtual repo combining the above would appear like so:
 [wiki-workflow-example]: https://github.com/teamfruit/defend_against_fruit/wiki/How-To#workflow-example "Workflow Example"
 [wiki-cascading-changes]: https://github.com/teamfruit/defend_against_fruit/wiki#how-changes-cascade-through-a-continuous-integration-environment "How Changes Cascade Through A Continuous Integration Environment"
 [wiki-artif-repo-role]: https://github.com/teamfruit/defend_against_fruit/wiki#role-of-build-artifact-repository-in-continuous-deployment "Role of Build Artifact Repository in Continuous Deployment"
+[wiki-promotion-affects-visibility]: https://github.com/teamfruit/defend_against_fruit/wiki#diagram-promotion-affects-visibility "Diagram: Promotion Affects Visibility"
+[wiki-configurable-collaboration-groups]: https://github.com/teamfruit/defend_against_fruit/wiki#diagram-configurable-collaboration-groups "Diagram: Configurable Collaboration Groups"
 
 <!-- Footnotes -->
 
@@ -430,6 +456,8 @@ A virtual repo combining the above would appear like so:
 
 [screen-artif-repo-layouts]: screenshots/ArtifactoryRepoLayouts.png "Artifactory Repository Layouts"
 [screen-artif-repos]: screenshots/ArtifactoryRepos.png "Artifactory Repositories"
+[screen-artif-deployer-1]: screenshots/ArtifactoryManualDeploy1.png "Artifact Deployer - Step 1"
+[screen-artif-deployer-2]: screenshots/ArtifactoryManualDeploy2.png "Artifact Deployer - Step 2"
 [screen-tc-cd-example-main]: screenshots/TeamCityCDExampleMain.png "TeamCity Continuous Deployment Example - Main"
 [screen-tc-pest-config-build-conf]: screenshots/TeamCityPestConfig7BuildParams.png "TeamCity Pest Configuration - 7: Build Parameters" 
 
