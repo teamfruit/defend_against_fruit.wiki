@@ -170,12 +170,9 @@ is equivalent to a build artifact successfully passing another round of tests on
 #### Additional Details
 * Virtual repository indices can be [amalgamated from any set of other indices](https://github.com/teamfruit/defend_against_fruit/wiki/How-To#virtual-repo-example).
 * No artifact should be promoted above the promotion level of any of its dependencies.  For example, a full build of software that otherwise appears ready for production, but is using a pre-production library. is NOT ready for production.
-* Generally, a given set of code should not leverage build artifacts from lower promotion levels.  If this is necessary, pay particular attention to sub-system and organizational boundaries.
+* Generally, a given set of code should not leverage build artifacts from lower promotion levels.  If this is necessary, pay particular attention to subsystem and organizational boundaries.
 * Although only 3 levels of promotion are shown, every significant milestone a build artifact successfully passes will typically correspond to a separate promotion level.
 * Builds that produce multiple artifacts should ensure all artifacts are published atomically.
-
------------
-# Diagrams Requiring more Narrative and Documentation Requiring Peer Review
 
 ## Promotion Level and Visibility
 
@@ -189,14 +186,15 @@ A similar pattern occurs with artifacts in an artifact repository. Developers wo
 
 Artifact visibility and promotion level are closely related concepts in continuous deployment. Although build tooling can be configured to consume any set of artifact repositories, a sensible configuration will usually follow these guidelines:
 
-* Compilation of libraries within a sub-system boundary is unaffected by the promotion of an artifact within the same boundary.
-* Compilation of libraries in a separate sub-system boundary will not have visibility to an artifact
+* Compilation of libraries within a subsystem boundary is unaffected by the promotion of an artifact within the same boundary.
+* Compilation of libraries in a separate subsystem boundary will not have visibility to an artifact
 until it reaches a sufficiently high promotion level.
 
 > Speaking specifically to "compilation" was not coincidental. Promotion of an artifact from one promotion level to the next is frequently triggered by the successful execution of an automated high-level integration test. Such an integration test may very well have different artifact visibility constraints than the build tooling responsible for compiling the code.
 
-A sub-system boundary in this case is any tightly related set of co-developed build artifacts (think immediate family members). The sub-system discussed here would likely, but not necessarily, correspond to the code-bases under an individual service of a service oriented architecture. Other names for "sub-system boundary" in this context would be "library cohesion boundary" or "collaboration group boundary".
+A subsystem boundary in this case is any tightly related set of co-developed build artifacts (think immediate family members). The subsystem discussed here would likely, but not necessarily, correspond to the code-bases under an individual service of a service oriented architecture. Other names for "subsystem boundary" in this context would be "library cohesion boundary" or "collaboration group boundary".
 
+> Strictly speaking, there is a subtle difference between these three terms. Obsessing over the distinction at this point is likely to be more confusing than enlightening.
 
 ### Simplified Visibility Diagram
 
@@ -224,7 +222,16 @@ sharp surgical scalpel, it won't be the fault of the scalpel.
 
 Even within the constraints of the 
 [artifact visibility guidelines](https://github.com/teamfruit/defend_against_fruit/wiki#artifact-visibility-guidelines) there is a great deal of useful flexibility. Just as you choose who your close friends are,
-a development team can choose who their close collaborators are. Whatever these collaboration boundaries turn out to be will usually be reflected in the virtual repository configurations. The example scenario and diagram discussed next will hopefully provide a bit more clarity.
+a development team can choose who their close collaborators are. Whatever these collaboration boundaries turn out to be is usually reflected in the virtual repository configurations. The example diagram and subsequent discussion below will provide a bit more clarity.
+
+
+### Collaboration Groups Diagram
+
+![Configurable Collaboration Groups](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.png)
+
+* [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.vsd)
+* [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.pdf)
+
 
 ### Example Scenario Modeled in Diagram
 
@@ -234,72 +241,72 @@ Let us assume we have three development teams, each working on their own subsyst
 Each development team has their own set of local repositories. As with the library analogy
 we will assume there are only three promotion levels for any artifact regardless of subsystem.
 Assuming the team is using Artifactory, each subsystem will need three separate local repositories
-in Artifactory. For example subsystem A will have repo-A1-local, repo-A2-local, and repo-A3-local;
+in Artifactory. For example subsystem A will have `repo-A1-local`, `repo-A2-local`, and `repo-A3-local`;
 one "local" repository for each promotion level.
 
-Let us further assume that sub-system A and sub-system C have monolithic builds which produce
-a single library each (represented by purple and blue balls respectively). On the other hand, sub-system B is composed of two independently built and versioned libraries (represented by the green and red balls). Although the diagram has been simplified to only show a single version of each library per promotion
+Let us further assume that subsystem A and subsystem C have monolithic builds which produce
+a single library each (represented by purple and blue balls respectively). On the other hand, subsystem B is composed of two independently built and versioned libraries (represented by the green and red balls). Although the diagram has been simplified to only show a single version of each library per promotion
 level, in practice there are usually several versions of a library stored at a given promotion level.
 
 #### Development Team Dynamics
 
 In this example, subsystem A only barely interacts with subsystem B and never directly interacts with
-subsystem C. The members of Team A barely know the members of Team B and Team C and therefore don't really trust them.
+subsystem C. The members of Team A barely know the members of the other teams, and therefore don't really trust them.
 
 In contrast, subsystem B and subsystem C are closely related. Developing a feature in subsystem B
 frequently involves first making a change in subsystem C. It is assumed the developers in
 Team A and Team B are good friends, and occasionally pair program
-with each other to make changes that cut across sub-systems B and C. The members of Teams B and C are trusted with commit access to each other's source control repositories. Committing to a sister team's source repository
+with each other to make changes that cut across subsystems B and C. The members of Teams B and C are trusted with commit access to each other's source control repositories. Committing to a sister team's source repository
 is considered culturally acceptable as long as a code review by the owning team is done first.
 
 #### Virtual Repository Implications
 
 In addition to the nine "local" repositories, three "virtual" repositories have been established. 
 The local repositories amalgamated by each virtual repository are shown as collaboration groups on the diagram.
-The virtual repository configurations for each sub-system are as follows:
+The virtual repository configurations for each subsystem are as follows:
 
----------
-Virtual Repo: **group-X**
+> Notice the virtual repository configurations are actually associated with particular code-bases, rather than the development teams themselves. Developers are migratory, code bases are not.
 
-Includes: 
-* repo-A1-local
-* repo-A2-local
-* repo-A3-local
-* repo-B3-local
+* Virtual Repo: **group-X**
 
-Used By: build tooling for sub-system A
+    Includes: 
 
----------
-Virtual Repo: **group-Y**
+    * `repo-A1-local`
+    * `repo-A2-local`
+    * `repo-A3-local`
+    * `repo-B3-local`
 
-Includes: 
-* repo-B1-local
-* repo-B2-local
-* repo-B3-local
-* repo-A3-local
-* repo-C3-local
+    Used By: Build tooling for subsystem A
 
-Used By: build tooling for sub-system B
 
----------
-Virtual Repo: **group-Z**
+* Virtual Repo: **group-Y**
 
-Includes: 
-* repo-C1-local
-* repo-C2-local
-* repo-C3-local
-* repo-B3-local
-* repo-B2-local
+    Includes:
 
-Used By: build tooling for sub-system C
+    * `repo-B1-local`
+    * `repo-B2-local`
+    * `repo-B3-local`
+    * `repo-A3-local`
+    * `repo-C3-local`
 
-### Diagram: Collaboration Groups
+    Used By: Build tooling for subsystem B
 
-![Configurable Collaboration Groups](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.png)
 
-* [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.vsd)
-* [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.pdf)
+* Virtual Repo: **group-Z**
 
+    Includes: 
+
+    * `repo-C1-local`
+    * `repo-C2-local`
+    * `repo-C3-local`
+    * `repo-B3-local`
+    * `repo-B2-local`
+
+    Used By: Build tooling for subsystem C
+
+
+-----------
+# Diagrams Requiring more Narrative and Documentation Requiring Peer Review
 
 
 ## Polyglot Build System with Build Artifact Repository Diagram
