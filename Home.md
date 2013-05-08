@@ -156,7 +156,7 @@ is equivalent to a build artifact successfully passing another round of tests on
 * Builds that produce multiple artifacts should ensure all artifacts are published atomically.
 
 -----------
-# Diagrams Requiring more Narrative
+# Diagrams Requiring more Narrative and Documentation Requiring Peer Review
 
 ## Promotion Level and Visibility
 
@@ -176,7 +176,7 @@ until it reaches a sufficiently high promotion level.
 
 A sub-system boundary in this case is any tightly related set of co-developed build artifacts (think immediate family members). The sub-system discussed here would likely, but not necessarily, correspond to the code-bases under an individual service in a service oriented architecture. Other names for how "sub-system boundary" is used here would be "library cohesion boundary" or "collaboration group boundary". 
 
-## Diagram: Promotion Affects Visibility
+### Simplified Visibility Diagram
 
 The following diagram shows multiple consumers of a build artifact repository, and how different consumers are granted different levels of visibility. The consumers in the lowest purple box are able to see any version of the artifact regardless of artifact promotion level (shelf). The consumers in the outer-most green box are only able to see versions of the artifact at promotion level 3. The consumers in the blue box can see versions of the artifact at levels 2 and 3 but not at level 1.
 
@@ -187,20 +187,91 @@ In practice, the consumers shown as stick figures correspond to the build system
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PromotionAffectsVisibility.pdf)
 
 
-## Diagram: Configurable Collaboration Groups
+## Configurable Collaboration Groups
 
 The 
 [Promotion Affects Visibility](https://github.com/teamfruit/defend_against_fruit/wiki#diagram-promotion-affects-visibility) 
 diagram shows a rather simplistic view of promotion and visibility.
-Using a sophisticated artifact repository manager such as Artifactory, it is not uncommon to create
-a separate "virtual" repository for the code-bases of each sub-system (collaboration group). 
-Each virtual repository can glue the various artifact repositories together a bit differently.
+When using a sophisticated artifact repository manager such as Artifactory, one typically creates
+a variety of "virtual" repositories. A virtual repository 
+[amalgamates other repositories](https://github.com/teamfruit/defend_against_fruit/wiki/How-To#virtual-repo-example) 
+to create a new synthetic repository. Without virtual repository support within the repository manager, similar
+functionality would need to be baked into other parts of your build tooling. Whether the virtual repositories you create follow the 
+[artifact visibility guidelines](https://github.com/teamfruit/defend_against_fruit/wiki#artifact-visibility-guidelines) detailed earlier is up to you. If you cut off your own leg using a
+sharp surgical scalpel, it won't be the fault of the scalpel.
 
-It is important to ensure the 
-[artifact visibility guidelines](https://github.com/teamfruit/defend_against_fruit/wiki#artifact-visibility-guidelines) are followed whenever a virtual repository will be used by build tooling responsible for compiling code. Within that constraint there is still a lot of flexibility. Just as you choose who your close friends are,
-a development team can choose who their close collaborators are. Whatever these collaboration boundaries turn out to be will then be reflected in the virtual repository configurations.
+Even within the constraints of the 
+[artifact visibility guidelines](https://github.com/teamfruit/defend_against_fruit/wiki#artifact-visibility-guidelines) there is a great deal of useful flexibility. Just as you choose who your close friends are,
+a development team can choose who their close collaborators are. Whatever these collaboration boundaries turn out to be will usually be reflected in the virtual repository configurations. The example scenario and diagram discussed next will hopefully provide a bit more clarity.
 
-The diagram below shows three separate sets of three "local" repositories, for a total of nine "local" repositories. 
+### Example Scenario Modeled in Diagram
+
+#### Code Structure
+
+Let us assume we have three development teams, each working on their own subsystems. 
+Each development team has their own set of local repositories. As with the library analogy
+we will assume there are only three promotion levels for any artifact regardless of subsystem.
+Assuming the team is using Artifactory, each subsystem will need three separate local repositories
+in Artifactory. For example subsystem A will have repo-A1-local, repo-A2-local, and repo-A3-local;
+one "local" repository for each promotion level.
+
+Let us further assume that sub-system A and sub-system C have monolithic builds which produce
+a single library each (represented by purple and blue balls respectively). On the other hand, sub-system B is composed of two independently built and versioned libraries (represented by the green and red balls). Although the diagram has been simplified to only show a single version of each library per promotion
+level, in practice there are usually several versions of a library stored at a given promotion level.
+
+#### Development Team Dynamics
+
+In this example, subsystem A only barely interacts with subsystem B and never directly interacts with
+subsystem C. The members of Team A barely know the members of Team B and Team C and therefore don't really trust them.
+
+In contrast, subsystem B and subsystem C are closely related. Developing a feature in subsystem B
+frequently involves first making a change in subsystem C. It is assumed the developers in
+Team A and Team B are good friends, and occasionally pair program
+with each other to make changes that cut across sub-systems B and C. The members of Teams B and C are trusted with commit access to each other's source control repositories. Committing to a sister team's source repository
+is considered culturally acceptable as long as a code review by the owning team is done first.
+
+#### Virtual Repository Implications
+
+In addition to the nine "local" repositories, three "virtual" repositories have been established. 
+The local repositories amalgamated by each virtual repository are shown as collaboration groups on the diagram.
+The virtual repository configurations for each sub-system are as follows:
+
+---------
+Virtual Repo: **group-X**
+
+Includes: 
+* repo-A1-local
+* repo-A2-local
+* repo-A3-local
+* repo-B3-local
+
+Used By: build tooling for sub-system A
+
+---------
+Virtual Repo: **group-Y**
+
+Includes: 
+* repo-B1-local
+* repo-B2-local
+* repo-B3-local
+* repo-A3-local
+* repo-C3-local
+
+Used By: build tooling for sub-system B
+
+---------
+Virtual Repo: **group-Z**
+
+Includes: 
+* repo-C1-local
+* repo-C2-local
+* repo-C3-local
+* repo-B3-local
+* repo-B2-local
+
+Used By: build tooling for sub-system C
+
+### Diagram: Collaboration Groups
 
 ![Configurable Collaboration Groups](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.png)
 
