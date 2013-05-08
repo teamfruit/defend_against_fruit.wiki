@@ -88,8 +88,7 @@ system then executes the build system, which does all the heavy lifting. At the 
 will publish any relevant build artifacts into the build artifact repository.
 
 A more detailed description of an artifact repository can be found in the 
-[Build Artifact Repository Defined](https://github.com/teamfruit/defend_against_fruit/wiki/Build-Artifact-Repository-Defined)
-Wiki page.
+[Build Artifact Repository Defined](https://github.com/teamfruit/defend_against_fruit/wiki/Build-Artifact-Repository-Defined) Wiki page.
 
 For guidance on whether your current environment is complex enough to justify the overhead of
 a build artifact repository see 
@@ -197,6 +196,7 @@ until it reaches a sufficiently high promotion level.
 > Speaking specifically to "compilation" was not coincidental. Promotion of an artifact from one promotion level to the next is frequently triggered by the successful execution of an automated high-level integration test. Such an integration test may very well have different artifact visibility constraints than the build tooling responsible for compiling the code.
 
 A sub-system boundary in this case is any tightly related set of co-developed build artifacts (think immediate family members). The sub-system discussed here would likely, but not necessarily, correspond to the code-bases under an individual service of a service oriented architecture. Other names for "sub-system boundary" in this context would be "library cohesion boundary" or "collaboration group boundary".
+
 
 ### Simplified Visibility Diagram
 
