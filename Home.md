@@ -210,8 +210,8 @@ In practice, the consumers shown as stick figures correspond to the build system
 ## Configurable Collaboration Groups
 
 The 
-[Promotion Affects Visibility](https://github.com/teamfruit/defend_against_fruit/wiki#diagram-promotion-affects-visibility) 
-diagram shows a rather simplistic view of promotion and visibility.
+[Simplified Visibility Diagram](https://github.com/teamfruit/defend_against_fruit/wiki#simplified-visibility-diagram) 
+diagram above shows a rather simplistic view of promotion and visibility.
 When using a sophisticated artifact repository manager such as Artifactory, one typically creates
 a variety of "virtual" repositories. A virtual repository 
 [amalgamates other repositories](https://github.com/teamfruit/defend_against_fruit/wiki/How-To#virtual-repo-example) 
