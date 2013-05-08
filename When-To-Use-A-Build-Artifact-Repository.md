@@ -1,8 +1,7 @@
 # When to use a Build Artifact Repository
 
-An in-house build artifact repository such as Artifactory, Nexus or CheeseShop takes effort to setup and maintain, so
-why have one? In simple circumstances you probably shouldn't bother with the overhead, but in complex
-environments an artifact repository is critical to maintaining order and agility.
+An in-house build artifact repository such as Artifactory, Nexus, or CheeseShop takes effort to setup and maintain, so
+why have one? In simple circumstances, you probably shouldn't bother with the overhead.  But, as your project and environment grow more compex, an artifact repository is critical to maintaining order and agility.
 
 ## Formal libraries strengthen the case for an artifact repository
 
@@ -14,7 +13,7 @@ mechanisms.
 
 If a related set of functionality is only used by a single code-base, something as simple 
 as namespace separation is frequently sufficient.
-As an example, a developer might place all math related Python modules into a "math" subdirectory.
+As an example, a developer might place all math-related Python modules into a "math" subdirectory.
 Usage code can then leverage the code with an import line such as:
 
 ```python
@@ -36,7 +35,7 @@ These advantages include:
 * Allowing each subsystem referencing the library to maintain an independent release cadence
 * Simplifying cross-team coordination
 
-Library based organization is typically used in conjunction with namespace based organization.
+Library-based organization is typically used in conjunction with namespace-based organization.  **JV: How?**
 
 ## Why not use source control features instead of an artifact repository?
 
@@ -51,17 +50,17 @@ Full validation requires a significant set of activities, typically including: u
 
 Another problem is this approach doesn't do anything to cut down on the time required to compile and execute
 automated tests. For a small code-base this may not be a concern, but with a large enough code-base
-you can quickly get into builds that take several hours of run-time. As has already been discussed [fast-feedback is critical][wiki-fast-feedback].
+you can quickly get into builds that take several hours to build and test. As has already been discussed, [fast-feedback is critical][wiki-fast-feedback].
 
 >Aside: Apologies to any reader who won't be able to sleep at night after seeing ClearCase mentioned.
 
 ## Why not use CI Server features to share libraries?
 
 Some continuous integration servers have the ability to pass artifacts from one build configuration
-down to dependent build configurations. As example take a look at 
+down to dependent build configurations. As an example, take a look at 
 [TeamCity's build artifact management features](http://confluence.jetbrains.com/display/TCD7/Build+Artifact).
-In simple circumstances this can be an effective low overhead approach to sharing libraries. 
-At scale it starts to break-down. Deficiencies of this approach include:
+In simple circumstances, this can be an effective, low-overhead approach to sharing libraries. 
+At scale, it starts to break down. Deficiencies of this approach include:
 
 * Lack of transitive dependency support
 * Dependency specifications are not co-managed with source code
@@ -81,7 +80,7 @@ A typical sequence for manually updating a library is as follows:
 
 3. Every developer working on code that consumes the library, manually deploys the library to their workstation.
 
-A build system which leverages an artifact repository implements the same activities. It simply does so in a fully automated fashion.
+A build system which leverages an artifact repository implements the same activities. It simply does so in a fully automated fashion, picking up the correct available library version for every build.
 
 Sharing in a fully automated fashion may seem like a trivial technical detail, but in practice the amount of time saved
 is tremendous. Sophisticated automated library management ensures it is quick to make an upstream library
