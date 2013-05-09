@@ -2,6 +2,7 @@
 
 Defend Against Fruit is focused on providing a pragmatic, continuous deployment style build system for Python. Current Python build systems [do not properly account for the needs of effective continuous deployment](https://github.com/teamfruit/defend_against_fruit/wiki/Survey-of-Existing-PyPI-Implementations). This package extends the Python tooling to add the missing pieces.
 
+
 ## Why should I care?
 
 With an eye to agile development principals, we want a build system which satisfies the following goals:
@@ -12,7 +13,7 @@ With an eye to agile development principals, we want a build system which satisf
 
 All of these goals are easily satisfied by effective continuous deployment style build tooling. Much of what is needed to accomplish this in the Python ecosystem is available using off-the-shelf tooling, but the last few pieces of the puzzle were missing.
 
-The missing pieces were:
+#### The missing pieces were:
 
 - A Python-compatible artifact repository manager [capable of managing artifacts with different levels of visibility](https://github.com/teamfruit/defend_against_fruit/wiki#promotion-level-and-visibility)
 - [An established pattern](https://github.com/teamfruit/defend_against_fruit/wiki/How-To) for configuring [Distribute](http://pythonhosted.org/distribute/) in a continuous deployment friendly way for both single and multi-module builds
@@ -23,10 +24,6 @@ Defend Against Fruit extends the Python tooling to add the missing pieces.
 ## Please make this project obsolete
 
 We hope the lessons we have learned, the code, and the design patterns described here will encourage the Python community to improve the current Python build tooling. Nothing would make us happier than to quickly move back to a standard, out-of-the-box solution.
-
-## This documentation is a work in progress
-
-The documentation here is a work in progress. There are great number of documentation-related stories high up on our backlog, so things should improve quickly. 
 
 # Big Picture First
 
@@ -305,33 +302,44 @@ The virtual repository configurations for each subsystem are as follows:
     Used By: Build tooling for subsystem C
 
 
------------
-# Diagrams Requiring more Narrative and Documentation Requiring Peer Review
+# Polyglot Continuous Deployment
 
-
-## Polyglot Build System with Build Artifact Repository Diagram
 ![Polyglot Build System with Build Artifact Repository Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PolyglotBuildSystem.png)
 
 * [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PolyglotBuildSystem.vsd)
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PolyglotBuildSystem.pdf)
 
-#### When in Rome, do as the Romans do.
-Each development language/compiler choice tends to come with its own ecosystem. Rather than spend a lot of energy forcing everything into a single ecosystem, it is frequently more practical to allow each tool-chain to be somewhat independent.
 
-Having a single build system that worked perfectly in every ecosystem with zero maintenance effort would be ideal, but that is not the world we live in. In practice, each project must balance the benefits of limiting the number of ecosystems against the benefits of leveraging the pre-existing tooling native to each respective ecosystem.
+If a release candidate involves multiple language ecosystems then the continuous deployment environment must somehow support every ecosystem involved. At scale, this means somehow providing build artifact repository support for every language ecosystem involved. It also requires a mechanism for automatically orchestrating the various builds.
 
-#### Good Repository Manager Candidates
+This is a big task, and time is precious. The challenge is to figure out how to provide an effective solution with a reasonable level of investment. The world pays us for the cool products we make, not for time spent building the tools used to make them.
 
-* Artifactory
-* Nexus
+### Avoid Black Holes
 
-#### Important Considerations
+Constructing a single all encompassing build system is a Sisyphean task. At best it is a full-time effort better left to companies like [GradleWare](http://www.gradleware.com/) who make their living selling build tools. Most of us are better off riding on the coattails of existing build system products.
+If a build solution like [Gradle](http://www.gradle.org/) has a mature solution for every language ecosystem required, then by all means use it. Unfortunately, it doesn't always work out that way.
 
-* Try to use a single repository manager for all layouts to help minimize total cost of ownership. Artifactory and Nexus have some level of support for multiple layouts.
+If using a single build tool is not an option, the best remaining choice is a thin orchestration layer above the various ecosystem specific build tools. The lowest cost of ownership is typically achieved by keeping the orchestration layer as thin as possible. A [loosely coupled](http://en.wikipedia.org/wiki/Loose_coupling) orchestration layer will also make it easier to take advantage of advances in the ecosystem specific build tools.
 
-#### Terminology Definitions
+### Choosing an Artifact Repository Manager
 
-The PDF version of this diagram has a couple pages of terminology definitions that may help you better follow this diagram. 
+Large scale continuous deployment efforts will [probably benefit from a build artifact repository](https://github.com/teamfruit/defend_against_fruit/wiki/When-To-Use-A-Build-Artifact-Repository). If you're lucky, each language ecosystem will already have a mature continuous deployment friendly artifact repository solution available. If you're very lucky, you will even be able to install a single low maintenance solution that serves the needs of every ecosystem. If you're blessed by the gods of software, or you choose your ecosystem wisely, the best solution will be mature, full-featured, and open-source. Obviously, we were 
+[not that lucky](https://github.com/teamfruit/defend_against_fruit/wiki#the-missing-pieces-were). 
+
+If you have to bolt on a build artifact repository manager, the most mature solutions currently available got their start as [Maven](http://maven.apache.org/) repository managers. That makes for the following rather short list:
+
+* [Nexus](http://www.sonatype.org/nexus)
+* [Artifactory](http://www.jfrog.com)
+* [Archiva](http://archiva.apache.org/)
+
+Applying the following criteria to Python builds:
+* build promotion support
+* "simple" PyPI layout support
+* lowest total cost of ownership
+* reasonable development time
+
+narrows the choice down to Nexus Pro and Artifactory Pro. The open-source offerings might have been made to work, but more precious development time would have been required to supplement missing functionality.
+
 
 # See Also
 * [Frequent Integration Minimizes Risk](https://github.com/teamfruit/defend_against_fruit/wiki/Frequent-Integration-Minimizes-Risk)
