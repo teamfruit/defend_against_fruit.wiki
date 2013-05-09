@@ -35,7 +35,10 @@ These advantages include:
 * Allowing each subsystem referencing the library to maintain an independent release cadence
 * Simplifying cross-team coordination
 
-Library-based organization is typically used in conjunction with namespace-based organization.  **JV: How?**
+Library-based organization is typically used in conjunction with namespace-based organization. 
+As an example, a variety of math related utilities might be grouped together in a versioned Python 
+library such as math_stuff-1.2.tgz. Internally the package might contain separate namespaces (directories)
+for math.matricies, math.complexnumbers, and math.simple.
 
 ## Why not use source control features instead of an artifact repository?
 
