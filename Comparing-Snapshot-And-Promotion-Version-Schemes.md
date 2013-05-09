@@ -77,7 +77,8 @@ Maven deserves tremendous credit for teaching the world how to manage
 large scale enterprise builds. It proved the value of 
 [convention over configuration](http://en.wikipedia.org/wiki/Convention_over_configuration)
  within a build system, the value of 
-[transitive dependency resolution](http://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html), and the value of a proper artifact repository.
+[transitive dependency resolution](http://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html), and the value of a proper 
+[artifact repository](http://maven.apache.org/guides/introduction/introduction-to-repositories.html).
 Maven did all of this in spite of the use of a SNAPSHOT version scheme.
 Even so, when it comes to versioning ... Maven simply got
 it wrong.
