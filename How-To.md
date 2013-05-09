@@ -152,7 +152,7 @@ Some additional setup is required to get Python working well with Artifactory.
 
 # Workflow Example
 
-<!-- TODO: Why is it useful to follow this example? -->
+In order to demonstrate how Defend Against Fruit works, it may be useful to follow this workflow example. Once complete, it will be easy to transition the knowledge and experience to your own project—a task which is handled in the [Custom Project][wiki-custom-project] section.
 
 ## First Time Setup
 
@@ -162,7 +162,7 @@ Several steps are required to get this example set up.
 
 - **Fork Defend Against Fruit**
 
-    In this workflow example, you'll be making a few changes to [Python Garden][demo-area]. This is both a high–fidelity example, and a happy–path integration test. Follow [this guide][fork-a-repo] for instructions on how to fork [Defend Against Fruit][code-repo].
+    In this workflow example, you'll be making a few changes to [Python Garden][demo-area]. This is both a high–fidelity example and a happy–path integration test. Follow [this guide][fork-a-repo] for instructions on how to fork [Defend Against Fruit][code-repo].
 
 - **Initialize Config Files**
 
@@ -441,6 +441,10 @@ A virtual repo combining the above would appear like so:
 [wiki-artif-repo-role]: https://github.com/teamfruit/defend_against_fruit/wiki#role-of-build-artifact-repository-in-continuous-deployment "Role of Build Artifact Repository in Continuous Deployment"
 [wiki-promotion-affects-visibility]: https://github.com/teamfruit/defend_against_fruit/wiki#diagram-promotion-affects-visibility "Diagram: Promotion Affects Visibility"
 [wiki-configurable-collaboration-groups]: https://github.com/teamfruit/defend_against_fruit/wiki#diagram-configurable-collaboration-groups "Diagram: Configurable Collaboration Groups"
+
+<!-- Same-page links -->
+
+[wiki-custom-project]: How-To#custom-project "Custom Project"
 
 <!-- Footnotes -->
 
