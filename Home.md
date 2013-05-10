@@ -13,7 +13,6 @@
 - [Polyglot Continuous Deployment](#polyglot-continuous-deployment)
 - [See Also](#see-also)
 
--
 
 # Project Overview
 
