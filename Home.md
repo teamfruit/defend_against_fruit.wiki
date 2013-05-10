@@ -5,9 +5,9 @@ Defend Against Fruit is focused on providing a pragmatic, continuous deployment 
 
 ## Why should I care?
 
-With an eye to agile development principals, we want a build system which satisfies the following goals:
+With an eye to agile development principles and [fast-feedback](https://github.com/teamfruit/defend_against_fruit/wiki#fast-feedback-is-critical), we want a build system which satisfies the following goals:
 
-- The code should always be in a shippable state.
+- Every SCM change-set committed should result in a potentially shippable release candidate.
 - When a defect is introduced, we want to immediately detect and isolate the offending SCM change-set. This is true even if the defect was introduced into a library we depend upon.
 - Library management should be so easy as to never impede refactoring, even in multi-component architectures
 
