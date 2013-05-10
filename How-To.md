@@ -111,6 +111,7 @@ Some additional setup is required to get Python working well with Artifactory.
     >
     > -
     > Repository Key: `pypi-teamfruit-1`
+    >
     > 1. `pypi-teamfruit-1-local`
     > 2. `pypi-teamfruit-2-local`
     > 3. `pypi-teamfruit-3-local`
@@ -118,12 +119,14 @@ Some additional setup is required to get Python working well with Artifactory.
     >
     > -
     > Repository Key: `pypi-teamfruit-2`
+    >
     > 1. `pypi-teamfruit-2-local`
     > 2. `pypi-teamfruit-3-local`
     > 3. `pypi-mirror-local`
     >
     > -
     > Repository Key: `pypi-teamfruit-3`
+    >
     > 1. `pypi-teamfruit-3-local`
     > 2. `pypi-mirror-local`
     > 
