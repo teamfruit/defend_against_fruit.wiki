@@ -1,5 +1,5 @@
 - [Project Overview](wiki#project-overview)
-    - [Why should I care?](wiki#why-should-i-care)
+    - [Project Goals - Why Should You Care?](wiki#project-goals-why-should-you-care)
     - [Please make this project obsolete](wiki#please-make-this-project-obsolete)
 - [Understand Theory Before Using](wiki#understand-theory-before-using)
 - [Fast Feedback is Critical](wiki#fast-feedback-is-critical)
@@ -19,7 +19,7 @@
 Defend Against Fruit is focused on providing a pragmatic, continuous deployment style build system for Python. Current Python build systems [do not properly account for the needs of effective continuous deployment](https://github.com/teamfruit/defend_against_fruit/wiki/Survey-of-Existing-PyPI-Implementations). This package extends the Python tooling to add the missing pieces.
 
 
-## Why should I care?
+## Project Goals - Why Should You Care?
 
 With an eye to agile development principles and [fast-feedback](https://github.com/teamfruit/defend_against_fruit/wiki#fast-feedback-is-critical), we want a build system which satisfies the following goals:
 
