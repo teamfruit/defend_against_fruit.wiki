@@ -1,4 +1,21 @@
-# Overview
+- [Project Overview](#project-overview)
+    - [Why should I care?](#why-should-i-care)
+    - [Please make this project obsolete](#please-make-this-project-obsolete)
+- [Understand Theory Before Using](#understand-theory-before-using)
+- [Fast Feedback is Critical](#fast-feedback-is-critical)
+- [Additional Motivations For Project](#additional-motivations-for-project)
+- [Role of Build Artifact Repository in Continuous Deployment](#role-of-build-artifact-repository-in-continuous-deployment)
+- [How Changes Cascade Through A Continuous Integration Environment](#how-changes-cascade-through-a-continuous-integration-environment)
+- [Artifact Promotion and Advanced Artifact Repository Features](#artifact-promotion-and-advanced-artifact-repository-features)
+    - [Introducing the Library Analogy Diagram](#introducing-the-library-analogy-diagram)
+    - [Promotion Level and Visibility](#promotion-level-and-visibility)
+    - [Configurable Collaboration Groups](#configurable-collaboration-groups)
+- [Polyglot Continuous Deployment](#polyglot-continuous-deployment)
+- [See Also](#see-also)
+
+-
+
+# Project Overview
 
 Defend Against Fruit is focused on providing a pragmatic, continuous deployment style build system for Python. Current Python build systems [do not properly account for the needs of effective continuous deployment](https://github.com/teamfruit/defend_against_fruit/wiki/Survey-of-Existing-PyPI-Implementations). This package extends the Python tooling to add the missing pieces.
 
@@ -25,7 +42,7 @@ Defend Against Fruit extends the Python tooling to add the missing pieces.
 
 We hope the lessons we have learned, the code, and the design patterns described here will encourage the Python community to improve the current Python build tooling. Nothing would make us happier than to quickly move back to a standard, out-of-the-box solution.
 
-# Big Picture First
+# Understand Theory Before Using
 
 A good understanding of continuous deployment will go a very long way in helping you to understand this project. Please take the time to read the theory sections below before diving into the details of our Python specific implementation.
 
@@ -38,7 +55,7 @@ and validating the change. The need for quick validation extends from first-leve
 by automated unit tests, to validating whether a new feature is as important to the consumer as predicted.
 Making fast feedback a practical reality requires a significant amount of automation, but that is a (big) implementation detail.
 
-## Fast Feedback in the Agile Literature
+### Fast Feedback in the Agile Literature
 
 Just to drive the point home, here are a couple examples from the Agile literature dealing with the need for fast feedback:
 
@@ -58,7 +75,7 @@ Donald Reinertsen puts forth his 15th principle:
     down to a matter of minutes.
 
 
-## Related Content
+# Additional Motivations For Project
 
 A bit more detail on our thoughts on continuous deployment and the motivation for building this package can be found
 on the following Wiki pages.
@@ -101,7 +118,6 @@ The diagram below explains the process far better than words alone can.
 continuous deployment and more basic continuous integration. In many ways a continuous deployment
 system can be seen as a more specialized and evolved continuous integration system.
 
-***
 ![Cascading Dependencies Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/CascadingDependencies.png)
 
 * [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/CascadingDependencies.vsd)
