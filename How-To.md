@@ -28,17 +28,19 @@ Defend Against Fruit requires minimal setup on your workstation and bit more ser
 
 ## Server
 
-As illustrated [here][wiki-artif-repo-role], three components are required to effectively automate Continuous Deployment:
+Implementation and testing of Defend Against Fruit required the following:
 
 1. A source code repository
 2. An automated build system (executed in a CI environment)
 3. A build artifact repository
 
+> These correspond to the three components illustrated in the [role of the artifact repository][wiki-artif-repo-role].
+
 Based on our needs, we have chosen a product for each of these.
 
-- The source code repository, [**Git**][git-docs]
+- The source code repository, [**Git**][dl-git]
 
-    We recommend Git, but plenty of great alternatives exist. The most popular ones are natively supported by most CI servers (including TeamCity), so there's nothing extra to install. The [Workflow Example][wiki-workflow-example] below will use Git.
+    We recommend Git, but plenty of great alternatives exist. The [Workflow Example][wiki-workflow-example] below will use Git.
 
 - The CI server, [**TeamCity**][dl-tc]
 
@@ -49,6 +51,8 @@ Based on our needs, we have chosen a product for each of these.
 - The artifact repository, [**Artifactory Pro**][dl-artif]
 
     Only the "Pro" version supports builds, promotion, attributes, and other features required by Defend Against Fruit. JFrog provides a free, 30–day trial period of the "Pro" features. Follow [this guide to install and configure Artifactory][artif-install-guide]. Poke around the public [Artifactory Demo Server][artif-demo] to get a feel for the interface.
+
+    > The design of Defend Against Fruit is indifferent to your choice of CI server and source control repository. In contrast, Defend Against Fruit contains code specific to [Artifactory Pro's REST API][artif-rest-api].
 
 ### Artifactory Pro
 
@@ -99,37 +103,41 @@ Some additional setup is required to get Python working well with Artifactory.
 
     Since promotion moves artifacts across repos, it's often desirable to have a combined view of several repos. Virtual repos allow for exactly this ([see footnote][wiki-virtual-repo-example]).
 
-    > First, let's create a virtual repository which combines all three shelves with the repo containing external packages.
+    > The interface to create a virtual repo can be found at:
     >
     > *Admin → Configuration: Repositories → Virtual Repositories: **New***
     >
-    > Fill this field:
-    > - Repository Key: `pypi-teamfruit-1`
+    > Create three virtual repos with the Repository Key and Selected Repositories as described below. **Precedence order is important;** please ensure each set of Selected Repositories is ordered the same as its list below.
     >
-    > From the list of *Available Repositories*, move the following into *Selected Repositories*:
-    >
+    > -
+    > Repository Key: `pypi-teamfruit-1`
     > 1. `pypi-teamfruit-1-local`
     > 2. `pypi-teamfruit-2-local`
     > 3. `pypi-teamfruit-3-local`
     > 4. `pypi-mirror-local`
     >
-    > Ensure that the order matches the above list.
+    > -
+    > Repository Key: `pypi-teamfruit-2`
+    > 1. `pypi-teamfruit-2-local`
+    > 2. `pypi-teamfruit-3-local`
+    > 3. `pypi-mirror-local`
     >
-    > Next, create `pypi-teamfruit-2` in the same way, except include only shelves `2`, `3`, and the local mirror.
-    >
-    > Finally, create `pypi-teamfruit-3`; include only shelves `3` and the local mirror.
+    > -
+    > Repository Key: `pypi-teamfruit-3`
+    > 1. `pypi-teamfruit-3-local`
+    > 2. `pypi-mirror-local`
+    > 
+    > -
 
     You now have a set of virtual shelves, each of which has visibility into all shelves above it *and* into the external package mirror.
 
     > These virtual repos are read–only. Artifacts must still be pushed into the lowest shelf of a *local* repo (e.g., `pypi-teamfruit-1-local`).
 
-    When multiple teams are involved, virtual repos become even handier.
-
-    For example: if Team B requires the bleeding–edge version of Team A's packages, they can use `pypi-team-a-1`. If they need a stable version instead, they can use `pypi-team-a-3`. This is this is illustrated [here][wiki-promotion-affects-visibility] and [here][wiki-configurable-collaboration-groups].
+    > When dealing with a non-trivial example, please keep the artifact visibility guidelines in mind. More details can be found in the [Artifact Visibility Guidelines][wiki-artifact-visibility-guidelines] and [Configurable Collaboration Groups][wiki-configurable-collaboration-groups] sections.
 
 - **Populate**
 
-    Deploy any desired external packages to `pypi-mirror-local`.
+    Manually deploy any desired external packages to `pypi-mirror-local`. We're [working on a way][backlog-28] to treat pypi.python.org as a remote repository in Artifactory. In the meantime, manual uploads are your friend.
 
     > For example—to deploy Requests, first download the package externally, then deploy it to Artifactory:
     >
@@ -140,7 +148,7 @@ Some additional setup is required to get Python working well with Artifactory.
     > After clicking *Upload*, ensure that the following fields are set:
     >
     > - Target Repository: `pypi-mirror-local`
-    > - Target Path: `python/requests/requests/requests-1.1.0.tar.gz`
+    > - Target Path: `python/requests/requests-1.1.0.tar.gz`
 
     ![Artifact Deployer][screen-artif-deployer-2]
 
@@ -150,6 +158,17 @@ Some additional setup is required to get Python working well with Artifactory.
     ><artifactory-base-url>/pypi-mirror-local/python/requests/requests-1.1.0.tar.gz
     >```
 
+    Defend Against Fruit requires the following packages, and is known to work with the listed versions:
+
+    - `distribute==0.6.34`
+    - `nose==1.2.1`
+    - `pkginfo==1.0b2`
+    - `requests==1.1.0`
+    - `teamcity-messages==1.6.4`
+
+    > Pip and distribute are installed into the virtual environment using virtualenv. When generating Artifactory build-info metadata, Defend Against Fruit leverages the Artifactory REST API to determine checksums for every dependency found by pip freeze. For this to work the same version of distribute used by virtualenv must be found in Artifactory. At present this is `distribute-0.6.34.tar.gz`.
+
+
 # Workflow Example
 
 In order to demonstrate how Defend Against Fruit works, it may be useful to follow this workflow example. Once complete, it will be easy to transition the knowledge and experience to your own project—a task which is handled in the [Custom Project][wiki-custom-project] section.
@@ -157,8 +176,6 @@ In order to demonstrate how Defend Against Fruit works, it may be useful to foll
 ## First Time Setup
 
 Several steps are required to get this example set up.
-
-<!-- TODO: better intro -->
 
 - **Fork Defend Against Fruit**
 
@@ -210,7 +227,83 @@ Several steps are required to get this example set up.
 
 - **Create a TeamCity Build Configuration**
 
-    TODO
+    First, you'll need a Build Agent on which a CI environment can run. (See [Setting up and Running Additional Build Agents][tc-configure-agent] for more details.)
+
+    Next, you'll need a TeamCity Project under which the Build Configuration will be placed. Create a project named "Continuous Deployment Example Project". (See [Creating and Editing Projects][tc-create-project] for more details.)
+    
+    Finally, create a Build Configuration with the values below. (See [Creating New Build Configuration][tc-create-build-conf] for more details.)
+
+    > **General Settings**
+    >
+    > - Name: "Python Garden: Pest"
+
+    ![TeamCity Pest Config 1 - General Settings][screen-tc-pest-config-1]
+
+    > **Version Control Settings**
+    >
+    > - VCS Root: *Click "Create and attach new VCS root", follow the instructions below.*
+    > - Clean all files before build: Yes
+
+    ![TeamCity Pest Config 2 - Version Control Settings][screen-tc-pest-config-2]
+
+    > **Edit VCS Root**
+    >
+    > - Type of VCS: Git
+    > - VCS Root Name: "Defend Against Fruit (Github)"
+    > - Fetch URL: *URL to your forked Defend Against Fruit*
+    > - Default Branch: master
+    > - User Name Style: UserId (jsmith)
+    > - Submodules: Checkout
+    > - Authentication Method: Anonymous
+    > - Convert line-endings to CRLF: Yes
+    > - Path to Git: *Path to installed git.exe*
+    > - Clean Policy: On Branch Change
+    > - Clean Files Policy: All untracked files
+
+    ![TeamCity Pest Config 2a - Edit VCS Root][screen-tc-pest-config-2a]
+
+    > **Build Steps**
+    >
+    > Add two Command Line build steps:
+    >
+    > ![TeamCity Pest Config 3a - Build Step 1][screen-tc-pest-config-3a]
+    >
+    > ![TeamCity Pest Config 3b - Build Step 2][screen-tc-pest-config-3b]
+
+    ![TeamCity Pest Config 3 - Build Steps][screen-tc-pest-config-3]
+
+    > **Build Failure Conditions**
+    >
+    > Description
+
+    ![TeamCity Pest Config 4 - Build Failure Conditions][screen-tc-pest-config-4]
+
+    > **Build Triggers**
+    >
+    > Description
+
+    ![TeamCity Pest Config 5 - Build Triggers][screen-tc-pest-config-5]
+
+    > **Dependencies**
+    >
+    > Description
+
+    ![TeamCity Pest Config 6 - Dependencies][screen-tc-pest-config-6]
+
+    > **Build Parameters**
+    >
+    > Description
+
+    ![TeamCity Pest Config 7 - Build Parameters][screen-tc-pest-config-7]
+
+    > **Agent Requirements**
+    >
+    > Description
+
+    ![TeamCity Pest Config 8 - Agent Requirements][screen-tc-pest-config-8]
+
+
+    ![TeamCity Fruit Config 6 - Dependencies][screen-tc-fruit-config-6]
 
 ## Let's test it out!
 
@@ -414,10 +507,14 @@ A virtual repo combining the above would appear like so:
 [artif-repo-layouts]: http://wiki.jfrog.org/confluence/display/rtf/repository+layouts "Repository Layouts"
 [artif-local-repos]: http://wiki.jfrog.org/confluence/display/RTF/Local+Repositories "Local Repositories"
 [artif-virtual-repos]: http://wiki.jfrog.org/confluence/display/RTF/Virtual+Repositories "Virtual Repositories"
+[artif-rest-api]: http://wiki.jfrog.org/confluence/display/RTF/Artifactory+REST+API "Artifactory REST API"
 [artif-rest-api-build-promotion]: http://wiki.jfrog.org/confluence/display/RTF/Artifactory+REST+API#ArtifactoryRESTAPI-BuildPromotion "Artifactory REST API - Build Promotion"
 [fork-a-repo]: https://help.github.com/articles/fork-a-repo "Fork A Repo"
 [tc-build-conf]: http://confluence.jetbrains.com/display/TCD7/Build+Configuration "TeamCity Build Configuration"
 [tc-snapshot-dependency]: http://confluence.jetbrains.com/display/TCD7/Dependent+Build#DependentBuild-SnapshotDependency "TeamCity: Snapshot Dependency"
+[tc-configure-agent]: http://confluence.jetbrains.com/display/TCD7/Setting+up+and+Running+Additional+Build+Agents "TeamCity: Setting up and Running Additional Build Agents"
+[tc-create-project]: http://confluence.jetbrains.com/display/TCD7/Creating+and+Editing+Projects "TeamCity: Creating and Editing Projects"
+[tc-create-build-conf]: http://confluence.jetbrains.com/display/TCD7/Creating+and+Editing+Build+Configurations#CreatingandEditingBuildConfigurations-creatingNewBuildConfiguration "TeamCity: Creating New Build Configuration"
 
 <!-- Related Code Repo Links -->
 
@@ -441,6 +538,7 @@ A virtual repo combining the above would appear like so:
 [wiki-artif-repo-role]: https://github.com/teamfruit/defend_against_fruit/wiki#role-of-build-artifact-repository-in-continuous-deployment "Role of Build Artifact Repository in Continuous Deployment"
 [wiki-promotion-affects-visibility]: https://github.com/teamfruit/defend_against_fruit/wiki#diagram-promotion-affects-visibility "Diagram: Promotion Affects Visibility"
 [wiki-configurable-collaboration-groups]: https://github.com/teamfruit/defend_against_fruit/wiki#diagram-configurable-collaboration-groups "Diagram: Configurable Collaboration Groups"
+[wiki-artifact-visibility-guidelines]: https://github.com/teamfruit/defend_against_fruit/wiki#artifact-visibility-guidelines "Artifact Visibility Guidelines"
 
 <!-- Same-page links -->
 
@@ -455,6 +553,7 @@ A virtual repo combining the above would appear like so:
 <!-- Backlog -->
 
 [backlog-15]: http://defendagainstfruit.myjetbrains.com/youtrack/issue/FRUIT-15 "Promotion: Build a proper promotion script"
+[backlog-28]: http://defendagainstfruit.myjetbrains.com/youtrack/issue/FRUIT-28 "Treat pypi.python.org as a remote repository within Artifactory"
 
 <!-- Screenshots -->
 
@@ -463,7 +562,18 @@ A virtual repo combining the above would appear like so:
 [screen-artif-deployer-1]: screenshots/ArtifactoryManualDeploy1.png "Artifact Deployer - Step 1"
 [screen-artif-deployer-2]: screenshots/ArtifactoryManualDeploy2.png "Artifact Deployer - Step 2"
 [screen-tc-cd-example-main]: screenshots/TeamCityCDExampleMain.png "TeamCity Continuous Deployment Example - Main"
-[screen-tc-pest-config-build-conf]: screenshots/TeamCityPestConfig7BuildParams.png "TeamCity Pest Configuration - 7: Build Parameters" 
+[screen-tc-pest-config-1]: screenshots/PestConfig1.png "TeamCity Pest Config 1 - General Settings"
+[screen-tc-pest-config-2]: screenshots/PestConfig2.png "TeamCity Pest Config 2 - Version Control Settings"
+[screen-tc-pest-config-2a]: screenshots/PestConfig2a.png "TeamCity Pest Config 2a - Edit VCS Root"
+[screen-tc-pest-config-3]: screenshots/PestConfig3.png "TeamCity Pest Config 3 - Build Steps"
+[screen-tc-pest-config-3a]: screenshots/PestConfig3a.png "TeamCity Pest Config 3a - Build Step 1"
+[screen-tc-pest-config-3b]: screenshots/PestConfig3b.png "TeamCity Pest Config 3b - Build Step 2"
+[screen-tc-pest-config-4]: screenshots/PestConfig4.png "TeamCity Pest Config 4 - Build Failure Conditions"
+[screen-tc-pest-config-5]: screenshots/PestConfig5.png "TeamCity Pest Config 5 - Build Triggers"
+[screen-tc-pest-config-6]: screenshots/PestConfig6.png "TeamCity Pest Config 6 - Dependencies"
+[screen-tc-pest-config-7]: screenshots/PestConfig7.png "TeamCity Pest Config 7 - Build Parameters"
+[screen-tc-pest-config-8]: screenshots/PestConfig8.png "TeamCity Pest Config 8 - Agent Requirements"
+[screen-tc-fruit-config-6]: screenshots/FruitConfig6.png "TeamCity Fruit Config 6 - Dependencies"
 
 <!-- Misc -->
 
