@@ -7,9 +7,9 @@ Defend Against Fruit is focused on providing a pragmatic, continuous deployment 
 
 With an eye to agile development principles and [fast-feedback](https://github.com/teamfruit/defend_against_fruit/wiki#fast-feedback-is-critical), we want a build system which satisfies the following goals:
 
-- <a id="Goal-1"></a>Every SCM change-set committed should result in a potentially shippable release candidate.
-- <a id="Goal-2"></a>When a defect is introduced, we want to immediately detect and isolate the offending SCM change-set. This is true even if the defect was introduced into a library we depend upon.
-- <a id="Goal-3"></a>Library management should be so easy as to never impede refactoring, even in multi-component architectures.
+- <a id="goal-1"></a>**Goal 1:** Every SCM change-set committed should result in a potentially shippable release candidate.
+- <a id="goal-2"></a>**Goal 2:** When a defect is introduced, we want to immediately detect and isolate the offending SCM change-set. This is true even if the defect was introduced into a library we depend upon.
+- <a id="goal-3"></a>**Goal 3:** Library management should be so easy as to never impede refactoring, even in multi-component architectures.
 
 All of these goals are easily satisfied by effective continuous deployment style build tooling. Much of what is needed to accomplish this in the Python ecosystem is available using off-the-shelf tooling, but the last few pieces of the puzzle were missing.
 
