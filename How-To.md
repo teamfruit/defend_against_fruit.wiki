@@ -64,7 +64,7 @@ Some additional setup is required to get Python working well with Artifactory.
 
     ![Artifactory Repository Layouts][screen-artif-repo-layouts]
 
-    > *Admin → Configuration: Repository Layouts → **New***
+    > *Admin → Configuration: Repository Layouts → __New__*
     > 
     > Fill these fields:
     >
@@ -88,7 +88,7 @@ Some additional setup is required to get Python working well with Artifactory.
 
     > First, create the lowest shelf.
     >
-    > *Admin → Configuration: Repositories → Local Repositories: **New***
+    > *Admin → Configuration: Repositories → Local Repositories: __New__*
     >
     > Fill these fields:
     > - Repository Key: `pypi-teamfruit-1-local`
@@ -105,7 +105,7 @@ Some additional setup is required to get Python working well with Artifactory.
 
     > The interface to create a virtual repo can be found at:
     >
-    > *Admin → Configuration: Repositories → Virtual Repositories: **New***
+    > *Admin → Configuration: Repositories → Virtual Repositories: __New__*
     >
     > Create three virtual repos with the Repository Key and Selected Repositories as described below. **Precedence order is important;** please ensure each set of Selected Repositories is ordered the same as its list below.
     >
@@ -144,7 +144,7 @@ Some additional setup is required to get Python working well with Artifactory.
 
     > For example—to deploy Requests, first download the package externally, then deploy it to Artifactory:
     >
-    > *Admin → Deploy → **Choose File***
+    > *Admin → Deploy → __Choose File__*
     
     ![Artifact Deployer][screen-artif-deployer-1]
     
