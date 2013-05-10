@@ -1,5 +1,5 @@
 - [Project Overview](wiki#project-overview)
-    - [Project Goals - Why Should You Care?](wiki#project-goals-why-should-you-care)
+    - [Project Goals - Why Should You Care?](wiki#project-goals---why-should-you-care)
     - [Please make this project obsolete](wiki#please-make-this-project-obsolete)
 - [Understand Theory Before Using](wiki#understand-theory-before-using)
 - [Fast Feedback is Critical](wiki#fast-feedback-is-critical)
