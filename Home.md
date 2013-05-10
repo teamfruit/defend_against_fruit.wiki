@@ -9,7 +9,7 @@ With an eye to agile development principles and [fast-feedback](https://github.c
 
 - Every SCM change-set committed should result in a potentially shippable release candidate.
 - When a defect is introduced, we want to immediately detect and isolate the offending SCM change-set. This is true even if the defect was introduced into a library we depend upon.
-- Library management should be so easy as to never impede refactoring, even in multi-component architectures
+- Library management should be so easy as to never impede refactoring, even in multi-component architectures.
 
 All of these goals are easily satisfied by effective continuous deployment style build tooling. Much of what is needed to accomplish this in the Python ecosystem is available using off-the-shelf tooling, but the last few pieces of the puzzle were missing.
 
