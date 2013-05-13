@@ -1,4 +1,4 @@
-The majority of Defend Against Fruit has been co-developed by James Carpenter and Matt Tardiff, but many others provided considerable assistance. The contributions of everyone involved are listed below. The names of most contributors have been changed to 
+The majority of Defend Against Fruit has been co-developed by James Carpenter and Matthew Tardiff, but many others provided considerable assistance. The contributions of everyone involved are listed below. The names of most contributors have been changed to 
 [Monty Python Flying Circus characters](http://en.wikipedia.org/wiki/List_of_recurring_Monty_Python's_Flying_Circus_characters) to protect their identities.
 
 > Proprietary details were scrubbed before publishing to GitHub, consequently early commit history has been intentionally omitted from the GitHub hosted repository.
@@ -7,13 +7,13 @@ The majority of Defend Against Fruit has been co-developed by James Carpenter an
 
 ### [James Carpenter](http://www.linkedin.com/in/jamescarpenter1)
 * Product champion
-* Pair programmed most of Defend Against Fruit with Matt Tardiff
+* Pair programmed most of Defend Against Fruit with Matthew Tardiff
 * Co-developed documentation with Matthew Tardiff
 * Provided agile process guidance for the effort
 * Introduced automated unit and integration tests
 
 ### [Matthew Tardiff](http://www.linkedin.com/in/matthewtardiff)
-* Python Language Champion. Without Matt's help, learning Python would have been more time consuming for everyone involved.
+* Python Language Champion. Without Matthew's help, learning Python would have been more time consuming for everyone involved.
 * Pair programmed most of Defend Against Fruit with James Carpenter
 * Without Matthew's earlier success building automated continuous integration tests, we wouldn't have a large enough Python code base to justify building Defend Against Fruit.
 * Independently invented an elegant PyPI proxy which allows Artifactory to treat pypi.python.org as a remote repository.
