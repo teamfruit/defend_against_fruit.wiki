@@ -13,7 +13,7 @@ The majority of Defend Against Fruit has been co-developed by James Carpenter an
 * Introduced automated unit and integration tests
 
 ### [Matthew Tardiff](http://www.linkedin.com/in/matthewtardiff)
-* Python Language Champion. Without Matthew's help, learning Python would have been more time consuming for everyone involved.
+* Python language champion. Without Matthew's help, learning Python would have been more time consuming for everyone involved.
 * Pair programmed most of Defend Against Fruit with James Carpenter
 * Without Matthew's earlier success building automated continuous integration tests, we wouldn't have a large enough Python code base to justify building Defend Against Fruit.
 * Independently invented an elegant PyPI proxy which allows Artifactory to treat pypi.python.org as a remote repository.
