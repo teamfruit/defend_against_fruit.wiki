@@ -10,6 +10,7 @@
     - [Introducing the Library Analogy Diagram](wiki#introducing-the-library-analogy-diagram)
     - [Promotion Level and Visibility](wiki#promotion-level-and-visibility)
     - [Configurable Collaboration Groups](wiki#configurable-collaboration-groups)
+    - [Artifact Promotion Related Project Goals](wiki#artifact-promotion-related-project-goals)
 - [Polyglot Continuous Deployment](wiki#polyglot-continuous-deployment)
 - [See Also](wiki#see-also)
 
@@ -25,7 +26,7 @@ With an eye to agile development principles and [fast-feedback](https://github.c
 
 - <a id="goal-1"></a>**Goal 1:** Every SCM change-set committed should result in a potentially shippable release candidate.
 - <a id="goal-2"></a>**Goal 2:** When a defect is introduced, we want to immediately detect and isolate the offending SCM change-set. This is true even if the defect was introduced into a library we depend upon.
-- <a id="goal-3"></a>**Goal 3:** Library management should be so easy as to never impede refactoring, even in multi-component architectures.
+- <a id="goal-3"></a>**Goal 3:** Library management should be so easy as to never impede code changes, even in multi-component architectures.
 
 All of these goals are easily satisfied by effective continuous deployment style build tooling. Much of what is needed to accomplish this in the Python ecosystem is available using off-the-shelf tooling, but the last few pieces of the puzzle were missing.
 
@@ -107,6 +108,13 @@ For guidance on whether your current environment is complex enough to justify th
 a build artifact repository see 
 [When to Use A Build Artifact Repository](https://github.com/teamfruit/defend_against_fruit/wiki/When-To-Use-A-Build-Artifact-Repository).
 
+#### Artifact Repository Related Project Goal
+
+The directly related project goal is:
+
+* **Goal 3:** [Library management should be so easy as to never impede code changes, even in multi-component architectures.](#wiki-goal-3)
+
+A build artifact repository makes it possible to manage a very large number of libraries with relatively low overhead.
 
 # How Changes Cascade Through A Continuous Integration Environment
 
@@ -137,6 +145,18 @@ triggering details.
 The build system must first be capable of generating a directed, acyclic graph of dependencies, or at least a viable build order.
 Once that is in place, a custom plug-in to the CI tool (or similar glue code) can be built that integrates with the change 
 event notification mechanism of the artifact repository.
+
+#### Continuous Integration Related Project Goals
+
+The continuous integration related project goals are:
+
+* **Goal 2:** [When a defect is introduced, we want to immediately detect and isolate the offending SCM change-set. This is true even if the defect was introduced into a library we depend upon.](#wiki-goal-2)
+
+* **Goal 3:** [Library management should be so easy as to never impede code changes, even in multi-component architectures.](#wiki-goal-3)
+
+Goal 2 is the defining characteristic of continuous integration. Goal 3 is addressed by making it possible to rapidly validate any code change, even when multiple libraries are involved. 
+
+Continuous integration provides tremendous value, even if every build doesn't result in a release candidate as required by [Goal 1](#wiki-goal-1).
 
 # Artifact Promotion and Advanced Artifact Repository Features
 
@@ -316,6 +336,17 @@ The virtual repository configurations for each subsystem are as follows:
 
     Used By: Build tooling for subsystem C
 
+## Artifact Promotion Related Project Goals
+
+Artifact promotion and the advanced artifact repository features described are compatible with every project goal.
+
+* **Goal 1:** [Every SCM change-set committed should result in a potentially shippable release candidate.](#wiki-goal-1)
+
+* **Goal 2:** [When a defect is introduced, we want to immediately detect and isolate the offending SCM change-set. This is true even if the defect was introduced into a library we depend upon.](#wiki-goal-2)
+
+* **Goal 3:** [Library management should be so easy as to never impede code changes, even in multi-component architectures.](#wiki-goal-3)
+
+A promotion based artifact version scheme makes Goal 1 possible while still supporting the needs of Goal 2 and Goal 3. A snapshot version scheme can't do this, nor can any other large scale solution we are aware of.
 
 # Polyglot Continuous Deployment
 
@@ -355,6 +386,9 @@ Applying the following criteria to Python builds:
 
 narrows the choice down to Nexus Pro and Artifactory Pro. The open-source offerings might have been made to work, but more precious development time would have been required to supplement missing functionality.
 
+### Polyglot Related Project Goals
+
+Defend Against Fruit does not directly address the needs of a polyglot architecture, but it doesn't get in the way either. Some of the Python modules used in creating and publishing build information into Artifactory might be useful in a Python based orchestration layer.
 
 # See Also
 * [Frequent Integration Minimizes Risk](https://github.com/teamfruit/defend_against_fruit/wiki/Frequent-Integration-Minimizes-Risk)
