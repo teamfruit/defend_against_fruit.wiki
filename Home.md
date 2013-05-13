@@ -391,6 +391,7 @@ narrows the choice down to Nexus Pro and Artifactory Pro. The open-source offeri
 Defend Against Fruit does not directly address the needs of a polyglot architecture, but it doesn't get in the way either. Some of the Python modules used in creating and publishing build information into Artifactory might be useful in a Python based orchestration layer.
 
 # See Also
+* [Authors and Contributors](https://github.com/teamfruit/defend_against_fruit/wiki/Authors-And-Contributors)
 * [Frequent Integration Minimizes Risk](https://github.com/teamfruit/defend_against_fruit/wiki/Frequent-Integration-Minimizes-Risk)
 * [Tooling Demands and Code Complexity](https://github.com/teamfruit/defend_against_fruit/wiki/Tooling-Demands-and-Code-Complexity)
 * [Issue Tracking in YouTrack](https://github.com/teamfruit/defend_against_fruit/wiki/Issue-Tracking-in-YouTrack)
