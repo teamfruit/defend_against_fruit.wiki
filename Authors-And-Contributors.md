@@ -1,4 +1,4 @@
-The majority of Defend Against Fruit has been co-developed by James Carpenter and Matthew Tardiff, but many others provided considerable assistance. The contributions of everyone involved are listed below. The names of most contributors have been changed to 
+The majority of Defend Against Fruit has been co-developed by James Carpenter (@nawkboy) and Matthew Tardiff (@themattrix), but many others provided considerable assistance. The contributions of everyone involved are listed below. The names of most contributors have been changed to 
 [Monty Python Flying Circus characters](http://en.wikipedia.org/wiki/List_of_recurring_Monty_Python's_Flying_Circus_characters) to protect their identities.
 
 > Proprietary details were scrubbed before publishing to GitHub, consequently early commit history has been intentionally omitted from the GitHub hosted repository.
