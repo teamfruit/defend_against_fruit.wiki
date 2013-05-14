@@ -12,6 +12,13 @@ It is important that [no artifacts are promoted above the level of their depende
 
 <!-- TODO: Add more stuff about promotion -->
 
+# CI Component Topology and Vendor Choices
+
+![CI Component Topology and Vendor Choices][diagrams-how-to-components-png]
+
+- [Visio Format][diagrams-how-to-components-vsd]
+- [PDF Format][diagrams-how-to-components-pdf]
+
 # Setup
 
 Defend Against Fruit requires minimal setup on your workstation and bit more server-side setup.
@@ -228,13 +235,15 @@ Several steps are required to get this example set up.
     >
     >   > By using `process_config_templates.py` in our TeamCity build configurations, we avoid placing environment specific details in our publicly available code.
 
-- **Create a TeamCity Build Configuration**
+- **Create a TeamCity Build Configuration for Pest**
 
     First, you'll need a Build Agent on which a CI environment can run. (See [Setting up and Running Additional Build Agents][tc-configure-agent] for more details.)
 
     Next, you'll need a TeamCity Project under which the Build Configuration will be placed. Create a project named "Continuous Deployment Example Project". (See [Creating and Editing Projects][tc-create-project] for more details.)
     
     Finally, create a Build Configuration with the values below. (See [Creating New Build Configuration][tc-create-build-conf] for more details.)
+
+    <!-- TODO: Add a high-level description of what to configure (as bullets) -->
 
     > **General Settings**
     >
@@ -269,6 +278,18 @@ Several steps are required to get this example set up.
     >
     > Add two Command Line build steps:
     >
+    > 1. Step Name: `process_config_templates`
+    >    - Runner Type: Command Line
+    >    - Run: Executable with parameters
+    >    - Command executable: `python`
+    >    - Command parameters: `process_config_templates.py`
+    > 2. Step Name: `run ci`
+    >    - Runner Type: Command Line
+    >    - Execute step: Only if all previous steps were successful
+    >    - Run: Executable with parameters
+    >    - Command executable: `ci.bat`
+    >    - Command parameters: `--publish`
+    >
     > ![TeamCity Pest Config 3a - Build Step 1][screen-tc-pest-config-3a]
     >
     > ![TeamCity Pest Config 3b - Build Step 2][screen-tc-pest-config-3b]
@@ -277,34 +298,55 @@ Several steps are required to get this example set up.
 
     > **Build Failure Conditions**
     >
-    > Description
+    > The default options are appropriate here.
 
     ![TeamCity Pest Config 4 - Build Failure Conditions][screen-tc-pest-config-4]
 
     > **Build Triggers**
     >
-    > Description
+    > Add the following VCS trigger rule so that this build configuration is executed when any files under `python_garden/pest` are modified:
+    >
+    >```
+    >-:.
+    >+:python_garden/pest/**
+    >```
 
     ![TeamCity Pest Config 5 - Build Triggers][screen-tc-pest-config-5]
 
     > **Dependencies**
     >
-    > Description
+    > Pest has no dependencies, although Fruit and Basket do, as we'll see later.
 
     ![TeamCity Pest Config 6 - Dependencies][screen-tc-pest-config-6]
 
     > **Build Parameters**
     >
-    > Description
+    > The following environment variables must be defined:
+    >
+    > - `env.MAJOR_VERSION`
+    > - `env.MINOR_VERSION`
+    > - `env.PYPI_PUSH_PASSWORD` (Type: Password)
+    > - `env.PYPI_PUSH_USERNAME`
+    > - `env.PYPI_SERVER_BASE`
 
     ![TeamCity Pest Config 7 - Build Parameters][screen-tc-pest-config-7]
 
     > **Agent Requirements**
     >
-    > Description
+    > By default, this build configuration can run on any agent. If you need it to run on a specific agent, add agent requirements here.
 
     ![TeamCity Pest Config 8 - Agent Requirements][screen-tc-pest-config-8]
 
+- **Create a TeamCity Build Configuration for Fruit and Basket**
+
+    Under the same project as Pest, create two new configurations: one for Fruit and one for Basket. These will demonstrate dependent builds.
+
+    These will largely be the same as Pest, but with additional snapshot dependencies defined as follows:
+
+    - Fruit depends on Pest
+    - Basket depends on Fruit
+
+    For example, here's a screenshot of Fruit's snapshot dependency on Pest.
 
     ![TeamCity Fruit Config 6 - Dependencies][screen-tc-fruit-config-6]
 
@@ -577,6 +619,12 @@ A virtual repo combining the above would appear like so:
 [screen-tc-pest-config-7]: screenshots/PestConfig7.png "TeamCity Pest Config 7 - Build Parameters"
 [screen-tc-pest-config-8]: screenshots/PestConfig8.png "TeamCity Pest Config 8 - Agent Requirements"
 [screen-tc-fruit-config-6]: screenshots/FruitConfig6.png "TeamCity Fruit Config 6 - Dependencies"
+
+<!-- Diagrams -->
+
+[diagrams-how-to-components-png]: diagrams/HowToComponents.png "CI Component Topology and Vendor Choices"
+[diagrams-how-to-components-pdf]: diagrams/HowToComponents.pdf "PDF: CI Component Topology and Vendor Choices"
+[diagrams-how-to-components-vsd]: diagrams/HowToComponents.vsd "VSD: CI Component Topology and Vendor Choices"
 
 <!-- Misc -->
 
