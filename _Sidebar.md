@@ -30,7 +30,7 @@
 * [Vendor Choices](https://github.com/teamfruit/defend_against_fruit/wiki/How-To#wiki-vendor-choices-dia)
 * [Frequent Integration Minimizes Risk](https://github.com/teamfruit/defend_against_fruit/wiki/Frequent-Integration-Minimizes-Risk)
 * [Tooling Demands and Code Complexity](https://github.com/teamfruit/defend_against_fruit/wiki/Tooling-Demands-and-Code-Complexity)
-
+* [Python Garden Dependency Graph](https://github.com/teamfruit/defend_against_fruit/wiki/How-To#wiki-python-garden-dependency-dia)
 
 
 
