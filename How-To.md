@@ -1,3 +1,9 @@
+[toc]
+
+-
+
+# Overview
+
 Defend Against Fruit aims to provide a quick and simple way to package, test, and publish a Python package from within a virtual environment ([virtualenv][virtualenv-docs]). It boils down to running the following command inside the project directory:
 
     > ci --publish
@@ -19,11 +25,11 @@ It is important that [no artifacts are promoted above the level of their depende
 - [Visio Format][diagrams-how-to-components-vsd]
 - [PDF Format][diagrams-how-to-components-pdf]
 
-# Setup
+# One-Time Setup
 
 Defend Against Fruit requires minimal setup on your workstation and bit more server-side setup.
 
-## Workstation
+## Workstation: One-Time Setup
 
 - [**Python**][dl-python]
 
@@ -33,7 +39,7 @@ Defend Against Fruit requires minimal setup on your workstation and bit more ser
     
     Only required if following the [Workflow Example][wiki-workflow-example] below.
 
-## Server
+## Server: One-Time Setup
 
 Implementation and testing of Defend Against Fruit required the following:
 
@@ -44,6 +50,8 @@ Implementation and testing of Defend Against Fruit required the following:
 > These correspond to the three components illustrated in the [role of the artifact repository][wiki-artif-repo-role].
 
 Based on our needs, we have chosen a product for each of these.
+
+### Server-Hosted Vendor Selections
 
 - The source code repository, [**Git**][dl-git]
 
@@ -61,7 +69,7 @@ Based on our needs, we have chosen a product for each of these.
 
     > The design of Defend Against Fruit is indifferent to your choice of CI server and source control repository. In contrast, Defend Against Fruit contains code specific to [Artifactory Pro's REST API][artif-rest-api].
 
-### Artifactory Pro
+### Additional Artifactory Pro Setup
 
 Some additional setup is required to get Python working well with Artifactory.
 
@@ -179,11 +187,13 @@ Some additional setup is required to get Python working well with Artifactory.
     > Pip and distribute are installed into the virtual environment using virtualenv. When generating Artifactory build-info metadata, Defend Against Fruit leverages the Artifactory REST API to determine checksums for every dependency found by pip freeze. For this to work the same version of distribute used by virtualenv must be found in Artifactory. At present this is `distribute-0.6.34.tar.gz`.
 
 
-# Workflow Example
+# Learning from Python Garden
 
 In order to demonstrate how Defend Against Fruit works, it may be useful to follow this workflow example. Once complete, it will be easy to transition the knowledge and experience to your own project—a task which is handled in the [Custom Project][wiki-custom-project] section.
 
-## First Time Setup
+> For more details on the dependency relationships between Python Garden components, see the [Experiment with a Change to Python Garden][wiki-experiment-with-garden] section.
+
+## Configuring Python Garden
 
 Several steps are required to get this example set up.
 
@@ -352,50 +362,126 @@ Several steps are required to get this example set up.
 
 ## Let's test it out!
 
-*TODO: Test it out on TeamCity.*
+At this point you should have at least these three build configurations in TeamCity:
 
-<!-- Simply run `ci.bat` and it should complete successfully:
+- `Python Garden: Pest`
+- `Python Garden: Fruit`
+- `Python Garden: Basket`
 
-    defend_against_fruit/python_garden/pest> ci
- -->
+![TeamCity Continuous Deployment Example - Main][screen-tc-cd-example-main]
 
-<!-- TODO: ![TeamCity Continuous Deployment Example - Main][screen-tc-cd-example-main] -->
+Click the **Run** button on `Python Garden: Basket`. Because Basket depends on Fruit, which depends on Pest—you will see Pest run, followed by Fruit, followed by Basket.
 
-<!-- TODO: ![TeamCity Pest Configuration - 7: Build Parameters][screen-tc-pest-config-build-conf] -->
+## Experiment with a Change to Python Garden
 
-## Modify Python Garden: Pest
+Python Garden is a collection of the following three components:
 
-<!-- TODO: Intro - what are we doing here? -->
+- Pest
+- Fruit
+- Basket
+
+Pest and Basket are single-module builds, while fruit is a multi-module build. The dependency relationships are illustrated below.
+
+![Python Garden Dependency Graph][diagrams-garden-dependency-graph-png]
+
+- [Visio Format][diagrams-garden-dependency-graph-vsd]
+
+To demonstrate how a code change can cascade to dependent build configurations, we're going to add a new feature to Pest.
 
 ### Design a New Feature
 
-*TODO: design a simple feature*
+The worm can currently only `crawl`. All that crawling makes him hungry, so we'll add an `eat` method. The method should take the name of the food to eat as a parameter.
 
 ### Add Unit Tests for Feature
 
-Since we haven't implemented the feature yet, these new tests should fail. At the top of the project directory, run the `ci` script and observe that the tests fail:
+In the spirit of test–driven development, we're going to write the test before we implement the functionality. For now, just place an `eat` method skeleton inside the Worm class (`worm.py`):
 
-    defend_against_fruit\python_garden\pest> ci
+```python
+    def eat(self, food_name):
+        pass
+```
 
-TODO: Add example unit tests
+Next, write the test. In `tests/worm_test.py`, add the following method:
+
+```python
+def eat_test():
+    my_worm = Worm()
+    did_it_eat = my_worm.eat('apple')
+    assert did_it_eat, 'Worm failed to eat'
+```
+
+Since we haven't implemented the feature yet, this new test should fail. At the top of the project directory, run the `ci` script and observe that the new test fails:
+
+```
+defend_against_fruit\python_garden\pest> ci
+(details omitted)
+
+.F
+======================================================================
+FAIL: pest.tests.worm_test.eat_test
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "pest\_python_virtualenv\lib\site-packages\nose\case.py", line 197, in runTest
+    self.test(*self.arg)
+  File "pest\pest\tests\worm_test.py", line 13, in eat_test
+    assert did_it_eat, 'Worm failed to eat'
+AssertionError: Worm failed to eat
+    <pest.worm.Worm object at 0x02E38C30> = Worm()
+    False = <pest.worm.Worm object at 0x02E38C30>.eat('apple')
+>>  assert False, 'Worm failed to eat'
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.076s
+
+FAILED (failures=1)
+```
+
+The worm failed to eat! Time to help the hungry little guy out.
 
 ### Implement Feature
 
-<!-- TODO: add feature -->
+Implement the body of the `eat` method:
+
+```python
+    def eat(self, food_name):
+        be_happy_string = os.environ.get('BE_HAPPY', 'true')
+        is_good_day = be_happy_string.lower().strip() == 'true'
+
+        if is_good_day:
+            print "Eating a delicious {}".format(food_name)
+        else:
+            print "I don't want to eat a horrible {} today".format(food_name)
+
+        return is_good_day
+```
 
 Re–run the `ci` script and observe that all of the tests now pass:
 
-    defend_against_fruit\python_garden\pest> ci
+```
+defend_against_fruit\python_garden\pest> ci
+(details omitted)
+
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.074s
+
+OK
+```
+
+With the tests passing locally, it's time to push the changes and let TeamCity handle the rest.
 
 ### Test on Server
 
-First, ensure that the most recent run of the TeamCity build configuration in question is not in a failed state. We don't want to compound any existing issues.
+1. Ensure that none of the Python Garden build configurations are in a failed state. We don't want to compound any existing issues.
+2. Push the new Pest code so that TeamCity notices it.
+3. Observe that the Pest build configuration is automatically kicked off, and that it passes.
+4. After Pest passes, observe that the Fruit build configuration is kicked off, and that it also passes.
+5. After Fruit passes, observe that the Basket build configuration is kicked off, and that it also passes.
 
-Next, push the change so that TeamCity notices it. Ensure that the kicked–off build passes.
+Take a look in Artifactory to see the newly–published builds and artifacts:
 
-Finally, take a look in Artifactory to see the newly–published build and artifacts.
-
-<!-- TODO: Add more - maybe some screenshots? -->
+![Builds: Python Garden][screen-artif-garden-builds]
 
 # Custom Project
 
@@ -588,6 +674,7 @@ A virtual repo combining the above would appear like so:
 <!-- Same-page links -->
 
 [wiki-custom-project]: How-To#custom-project "Custom Project"
+[wiki-experiment-with-garden]: How-To#experiment-with-a-change-to-python-garden "Experiment with a Change to Python Garden"
 
 <!-- Footnotes -->
 
@@ -606,6 +693,7 @@ A virtual repo combining the above would appear like so:
 [screen-artif-repos]: screenshots/ArtifactoryRepos.png "Artifactory Repositories"
 [screen-artif-deployer-1]: screenshots/ArtifactoryManualDeploy1.png "Artifact Deployer - Step 1"
 [screen-artif-deployer-2]: screenshots/ArtifactoryManualDeploy2.png "Artifact Deployer - Step 2"
+[screen-artif-garden-builds]: screenshots/ArtifactoryGardenBuilds.png "Builds: Python Garden"
 [screen-tc-cd-example-main]: screenshots/TeamCityCDExampleMain.png "TeamCity Continuous Deployment Example - Main"
 [screen-tc-pest-config-1]: screenshots/PestConfig1.png "TeamCity Pest Config 1 - General Settings"
 [screen-tc-pest-config-2]: screenshots/PestConfig2.png "TeamCity Pest Config 2 - Version Control Settings"
@@ -625,6 +713,9 @@ A virtual repo combining the above would appear like so:
 [diagrams-how-to-components-png]: diagrams/HowToComponents.png "CI Component Topology and Vendor Choices"
 [diagrams-how-to-components-pdf]: diagrams/HowToComponents.pdf "PDF: CI Component Topology and Vendor Choices"
 [diagrams-how-to-components-vsd]: diagrams/HowToComponents.vsd "VSD: CI Component Topology and Vendor Choices"
+
+[diagrams-garden-dependency-graph-png]: diagrams/PythonGardenDependencyGraph.png "Python Garden Dependency Graph"
+[diagrams-garden-dependency-graph-vsd]: diagrams/PythonGardenDependencyGraph.vsd "VSD: Python Garden Dependency Graph"
 
 <!-- Misc -->
 
