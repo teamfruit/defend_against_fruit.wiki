@@ -13,7 +13,7 @@
         - [Add Unit Tests for Feature](How-To#add-unit-tests-for-feature)
         - [Implement Feature](How-To#implement-feature)
         - [Test on Server](How-To#test-on-server)
-- [Custom Project](How-To#custom-project)
+- [Applying Defend Against Fruit to a Custom Project](How-To#applying-defend-against-fruit-to-a-custom-project)
 - [Footnotes](How-To#footnotes)
     - [Why orgPath](How-To#why-orgpath)
     - [Repository Layout Configuration File](How-To#repository-layout-configuration-file)
@@ -207,7 +207,7 @@ Some additional setup is required to get Python working well with Artifactory.
 
 # Learning from Python Garden
 
-In order to demonstrate how Defend Against Fruit works, it may be useful to follow this workflow example. Once complete, it will be easy to transition the knowledge and experience to your own project—a task which is handled in the [Custom Project][wiki-custom-project] section.
+In order to demonstrate how Defend Against Fruit works, it may be useful to follow this workflow example. Once complete, it will be easy to transition the knowledge and experience to your own project—a task which is handled in the [Applying Defend Against Fruit to a Custom Project][wiki-custom-project] section.
 
 > For more details on the dependency relationships between Python Garden components, see the [Experiment with a Change to Python Garden][wiki-experiment-with-garden] section.
 
@@ -497,7 +497,7 @@ Take a look in Artifactory to see the newly–published builds and artifacts:
 
 ![Builds: Python Garden][screen-artif-garden-builds]
 
-# Custom Project
+# Applying Defend Against Fruit to a Custom Project
 
 To gain real benefit from Defend Against Fruit, you'll need to apply it to your own project. The steps are listed below, but all we're *really* doing is duplicating pieces of [Python Garden][demo-area].
 
@@ -687,7 +687,7 @@ A virtual repo combining the above would appear like so:
 
 <!-- Same-page links -->
 
-[wiki-custom-project]: How-To#custom-project "Custom Project"
+[wiki-custom-project]: How-To#applying-defend-against-fruit-to-a-custom-project "Applying Defend Against Fruit to a Custom Project"
 [wiki-experiment-with-garden]: How-To#experiment-with-a-change-to-python-garden "Experiment with a Change to Python Garden"
 
 <!-- Footnotes -->
