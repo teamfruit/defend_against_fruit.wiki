@@ -125,7 +125,7 @@ The diagram below explains the process far better than words alone can.
 continuous deployment and more basic continuous integration. In many ways a continuous deployment
 system can be seen as a more specialized and evolved continuous integration system.
 
-![Cascading Dependencies Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/CascadingDependencies.png)
+<a id="wiki-cascading-deps-dia"></a>![Cascading Dependencies Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/CascadingDependencies.png)
 
 * [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/CascadingDependencies.vsd)
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/CascadingDependencies.pdf)
@@ -193,7 +193,7 @@ in order to be victorious. Promotion of a finished book to a higher level shelf 
 is equivalent to a build artifact successfully passing another round of tests on its way to production.
 
 
-![Library Analogy Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/LibraryAnalogy.png)
+<a id="wiki-library-analogy-dia"></a>![Library Analogy Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/LibraryAnalogy.png)
 
 * [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/LibraryAnalogy.vsd)
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/LibraryAnalogy.pdf)
@@ -234,7 +234,7 @@ The following diagram shows multiple consumers of a build artifact repository, a
 
 In practice, the consumers shown as stick figures correspond to the build systems of particular code-bases.
 
-![Promotion Affects Visibility](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PromotionAffectsVisibility.png)
+<a id="wiki-promotion-affects-visiblity-dia"></a>![Promotion Affects Visibility](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PromotionAffectsVisibility.png)
 * [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PromotionAffectsVisibility.vsd)
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PromotionAffectsVisibility.pdf)
 
@@ -259,7 +259,7 @@ a development team can choose who their close collaborators are. Whatever these 
 
 ### Collaboration Groups Diagram
 
-![Configurable Collaboration Groups](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.png)
+<a id="wiki-collaboration-group-dia"></a>![Configurable Collaboration Groups](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.png)
 
 * [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.vsd)
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/ConfigurableCollaborationGroups.pdf)
