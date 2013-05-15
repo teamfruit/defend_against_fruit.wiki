@@ -1,6 +1,6 @@
 **Main Pages**
-* [Front Page](http://teamfruit.github.io/defend_against_fruit/)
-* [Project Overview](https://github.com/teamfruit/defend_against_fruit/wiki#project-overview)
+* [Splash Page](http://teamfruit.github.io/defend_against_fruit/)
+* [Concepts](https://github.com/teamfruit/defend_against_fruit/wiki#project-overview)
 * [How-To](https://github.com/teamfruit/defend_against_fruit/wiki/How-To)
 
 ---
