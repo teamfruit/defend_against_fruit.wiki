@@ -330,7 +330,7 @@ Several steps are required to get this example set up.
 
     ![TeamCity Pest Config 4 - Build Failure Conditions][screen-tc-pest-config-4]
 
-    > **Build Triggers**
+    > <a id="wiki-tc-build-triggers"></a>**Build Triggers**
     >
     > Add the following VCS trigger rule so that this build configuration is executed when any files under `python_garden/pest` are modified:
     >
