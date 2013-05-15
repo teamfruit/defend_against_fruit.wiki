@@ -137,7 +137,7 @@ detailing B's dependencies. Therefore, the build system for C is able to work ou
 management solutions support transitive dependencies, but mature solutions such as Ivy, Maven and Gradle do.
 * Dependencies X and Y represent external third-party libraries available from the artifact repository.
 Assuming transitive dependency support, only A need specify a dependency on X and Y.
-* Each CI build configuration has a trigger for source control changes and a [trigger for upstream dependency changes](https://github.com/teamfruit/defend_against_fruit/wiki/How-To#wiki-tc-snapshot-dependencies).
+* Each CI build configuration has a [trigger for source control changes](https://github.com/teamfruit/defend_against_fruit/wiki/How-To#wiki-tc-build-triggers) and a [trigger for upstream dependency changes](https://github.com/teamfruit/defend_against_fruit/wiki/How-To#wiki-tc-snapshot-dependencies).
 A more evolved system will make use of transitive dependency meta-data to self-configure upstream 
 triggering details. 
 
