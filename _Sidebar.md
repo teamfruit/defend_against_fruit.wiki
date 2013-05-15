@@ -24,7 +24,7 @@
 * [Simplified CI Flow](https://github.com/teamfruit/defend_against_fruit/wiki#wiki-simplified-ci-flow-dia)
 * [Cascading Dependencies](https://github.com/teamfruit/defend_against_fruit/wiki#wiki-cascading-deps-dia)
 * [Library Analogy](https://github.com/teamfruit/defend_against_fruit/wiki#wiki-library-analogy-dia)
-* [Promotion Affects Visiblity](https://github.com/teamfruit/defend_against_fruit/wiki#wiki-library-analogy-diawiki-promotion-affects-visiblity-dia)
+* [Promotion Affects Visiblity](https://github.com/teamfruit/defend_against_fruit/wiki#wiki-promotion-affects-visiblity-dia)
 * [Collaboration Groups](https://github.com/teamfruit/defend_against_fruit/wiki#wiki-collaboration-group-dia)
 
 
