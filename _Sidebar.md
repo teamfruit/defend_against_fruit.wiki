@@ -6,7 +6,7 @@
 ---
 **Other Pages**
 * [FAQ](https://github.com/teamfruit/defend_against_fruit/wiki/FAQ)
-* [License](https://github.com/teamfruit/defend_against_fruit/wiki/Apache-Public-License-V2)
+* [Apache License](https://github.com/teamfruit/defend_against_fruit/wiki/Apache-Public-License-V2)
 * [Authors](https://github.com/teamfruit/defend_against_fruit/wiki/Authors-And-Contributors)
 * [Issue Tracking](https://github.com/teamfruit/defend_against_fruit/wiki/Issue-Tracking-in-YouTrack)
 * [Definition of Done](https://github.com/teamfruit/defend_against_fruit/wiki/Definition-of-Done)
