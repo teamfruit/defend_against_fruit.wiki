@@ -369,7 +369,7 @@ Several steps are required to get this example set up.
 
     Under the same project as Pest, create two new configurations: one for Fruit and one for Basket. These will demonstrate dependent builds.
 
-    These will largely be the same as Pest, but with additional snapshot dependencies defined as follows:
+    <a id="wiki-tc-snapshot-dependencies"></a>These will largely be the same as Pest, but with additional snapshot dependencies defined as follows:
 
     - Fruit depends on Pest
     - Basket depends on Fruit
