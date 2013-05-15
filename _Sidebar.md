@@ -26,6 +26,7 @@
 * [Library Analogy](https://github.com/teamfruit/defend_against_fruit/wiki#wiki-library-analogy-dia)
 * [Promotion Affects Visiblity](https://github.com/teamfruit/defend_against_fruit/wiki#wiki-promotion-affects-visiblity-dia)
 * [Collaboration Groups](https://github.com/teamfruit/defend_against_fruit/wiki#wiki-collaboration-group-dia)
+* [Vendor Choices](https://github.com/teamfruit/defend_against_fruit/wiki/How-To#wiki-vendor-choices-dia)
 
 
 
