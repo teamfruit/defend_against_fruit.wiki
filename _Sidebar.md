@@ -16,6 +16,7 @@
 * [Build Artifact Repo](https://github.com/teamfruit/defend_against_fruit/wiki/Build-Artifact-Repository-Defined)
 * [Promotion vs. Snapshots](https://github.com/teamfruit/defend_against_fruit/wiki/Comparing-Snapshot-And-Promotion-Version-Schemes)
 * [Artifact Repo Needed?](https://github.com/teamfruit/defend_against_fruit/wiki/When-To-Use-A-Build-Artifact-Repository)
+* [Continuous Deployment Defined](https://github.com/teamfruit/defend_against_fruit/wiki/Continuous-Deployment-Defined)
 * [Project Origins](https://github.com/teamfruit/defend_against_fruit/wiki/Origin-of-Defend-Against-Fruit)
 * [PyPI Survey](https://github.com/teamfruit/defend_against_fruit/wiki/Survey-of-Existing-PyPI-Implementations)
 
@@ -27,6 +28,8 @@
 * [Promotion Affects Visiblity](https://github.com/teamfruit/defend_against_fruit/wiki#wiki-promotion-affects-visiblity-dia)
 * [Collaboration Groups](https://github.com/teamfruit/defend_against_fruit/wiki#wiki-collaboration-group-dia)
 * [Vendor Choices](https://github.com/teamfruit/defend_against_fruit/wiki/How-To#wiki-vendor-choices-dia)
+* [Frequent Integration Minimizes Risk](https://github.com/teamfruit/defend_against_fruit/wiki/Frequent-Integration-Minimizes-Risk)
+* [Tooling Demands and Code Complexity](https://github.com/teamfruit/defend_against_fruit/wiki/Tooling-Demands-and-Code-Complexity)
 
 
 
