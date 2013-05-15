@@ -92,7 +92,7 @@ libraries, potential release candidates, and other related build artifacts.
 The following simplified diagram shows the relationship of a build artifact repository to the other aspects
 of your build system infrastructure:
 
-![Simplified CI Flow Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/SimplifiedCIFlow.png)
+<a id="wiki-simplified-ci-flow-dia"></a>![Simplified CI Flow Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/SimplifiedCIFlow.png)
 
 * [Visio Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/SimplifiedCIFlow.vsd)
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/SimplifiedCIFlow.pdf)
