@@ -20,7 +20,7 @@ It is important that [no artifacts are promoted above the level of their depende
 
 # CI Component Topology and Vendor Choices
 
-![CI Component Topology and Vendor Choices][diagrams-how-to-components-png]
+<a id="wiki-vendor-choices-dia"></a>![CI Component Topology and Vendor Choices][diagrams-how-to-components-png]
 
 - [Visio Format][diagrams-how-to-components-vsd]
 - [PDF Format][diagrams-how-to-components-pdf]
