@@ -404,7 +404,7 @@ Pest and Basket are single-module builds, while fruit is a multi-module build. T
 
 - [Visio Format][diagrams-garden-dependency-graph-vsd]
 
-To demonstrate how a code change can cascade to dependent build configurations, we're going to add a new feature to Pest.
+To demonstrate how a code change can [cascade to dependent build configurations][wiki-cascading-changes], we're going to add a new feature to Pest.
 
 ### Design a New Feature
 
