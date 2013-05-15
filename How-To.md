@@ -415,8 +415,8 @@ The worm can currently only `crawl`. All that crawling makes him hungry, so we'l
 In the spirit of test–driven development, we're going to write the test before we implement the functionality. For now, just place an `eat` method skeleton inside the Worm class (`worm.py`):
 
 ```python
-    def eat(self, food_name):
-        pass
+def eat(self, food_name):
+    pass
 ```
 
 Next, write the test. In `tests/worm_test.py`, add the following method:
@@ -430,30 +430,28 @@ def eat_test():
 
 Since we haven't implemented the feature yet, this new test should fail. At the top of the project directory, run the `ci` script and observe that the new test fails:
 
-```
-defend_against_fruit\python_garden\pest> ci
-(details omitted)
+    defend_against_fruit\python_garden\pest> ci
+    (details omitted)
 
-.F
-======================================================================
-FAIL: pest.tests.worm_test.eat_test
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "pest\_python_virtualenv\lib\site-packages\nose\case.py", line 197, in runTest
-    self.test(*self.arg)
-  File "pest\pest\tests\worm_test.py", line 13, in eat_test
-    assert did_it_eat, 'Worm failed to eat'
-AssertionError: Worm failed to eat
-    <pest.worm.Worm object at 0x02E38C30> = Worm()
-    False = <pest.worm.Worm object at 0x02E38C30>.eat('apple')
->>  assert False, 'Worm failed to eat'
+    .F
+    ======================================================================
+    FAIL: pest.tests.worm_test.eat_test
+    ----------------------------------------------------------------------
+    Traceback (most recent call last):
+      File "pest\_python_virtualenv\lib\site-packages\nose\case.py", line 197, in runTest
+        self.test(*self.arg)
+      File "pest\pest\tests\worm_test.py", line 13, in eat_test
+        assert did_it_eat, 'Worm failed to eat'
+    AssertionError: Worm failed to eat
+        <pest.worm.Worm object at 0x02E38C30> = Worm()
+        False = <pest.worm.Worm object at 0x02E38C30>.eat('apple')
+    >>  assert False, 'Worm failed to eat'
 
 
-----------------------------------------------------------------------
-Ran 2 tests in 0.076s
+    ----------------------------------------------------------------------
+    Ran 2 tests in 0.076s
 
-FAILED (failures=1)
-```
+    FAILED (failures=1)
 
 The worm failed to eat! Time to help the hungry little guy out.
 
@@ -462,30 +460,28 @@ The worm failed to eat! Time to help the hungry little guy out.
 Implement the body of the `eat` method:
 
 ```python
-    def eat(self, food_name):
-        be_happy_string = os.environ.get('BE_HAPPY', 'true')
-        is_good_day = be_happy_string.lower().strip() == 'true'
+def eat(self, food_name):
+    be_happy_string = os.environ.get('BE_HAPPY', 'true')
+    is_good_day = be_happy_string.lower().strip() == 'true'
 
-        if is_good_day:
-            print "Eating a delicious {}".format(food_name)
-        else:
-            print "I don't want to eat a horrible {} today".format(food_name)
+    if is_good_day:
+        print "Eating a delicious {}".format(food_name)
+    else:
+        print "I don't want to eat a horrible {} today".format(food_name)
 
-        return is_good_day
+    return is_good_day
 ```
 
 Re–run the `ci` script and observe that all of the tests now pass:
 
-```
-defend_against_fruit\python_garden\pest> ci
-(details omitted)
+    defend_against_fruit\python_garden\pest> ci
+    (details omitted)
 
-..
-----------------------------------------------------------------------
-Ran 2 tests in 0.074s
+    ..
+    ----------------------------------------------------------------------
+    Ran 2 tests in 0.074s
 
-OK
-```
+    OK
 
 With the tests passing locally, it's time to push the changes and let TeamCity handle the rest.
 
