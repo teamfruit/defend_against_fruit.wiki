@@ -55,7 +55,7 @@ Defend Against Fruit requires minimal setup on your workstation and bit more ser
 
 - [**Git**][dl-git]
     
-    Only required if following the [Workflow Example][wiki-workflow-example] below.
+    Only required if following the [Learning from Python Garden][wiki-learning-from-python-garden] below.
 
 ## Server: One-Time Setup
 
@@ -73,7 +73,7 @@ Based on our needs, we have chosen a product for each of these.
 
 - The source code repository, [**Git**][dl-git]
 
-    We recommend Git, but plenty of great alternatives exist. The [Workflow Example][wiki-workflow-example] below will use Git.
+    We recommend Git, but plenty of great alternatives exist. The [Learning from Python Garden][wiki-learning-from-python-garden] below will use Git.
 
 - The CI server, [**TeamCity**][dl-tc]
 
@@ -207,7 +207,7 @@ Some additional setup is required to get Python working well with Artifactory.
 
 # Learning from Python Garden
 
-In order to demonstrate how Defend Against Fruit works, it may be useful to follow this workflow example. Once complete, it will be easy to transition the knowledge and experience to your own project—a task which is handled in the [Applying Defend Against Fruit to a Custom Project][wiki-custom-project] section.
+In order to demonstrate how Defend Against Fruit works, it may be useful to follow this example. Once complete, it will be easy to transition the knowledge and experience to your own project—a task which is handled in the [Applying Defend Against Fruit to a Custom Project][wiki-custom-project] section.
 
 > For more details on the dependency relationships between Python Garden components, see the [Experiment with a Change to Python Garden][wiki-experiment-with-garden] section.
 
@@ -217,7 +217,7 @@ Several steps are required to get this example set up.
 
 - **Fork Defend Against Fruit**
 
-    In this workflow example, you'll be making a few changes to [Python Garden][demo-area]. This is both a high–fidelity example and a happy–path integration test. Follow [this guide][fork-a-repo] for instructions on how to fork [Defend Against Fruit][code-repo].
+    In this example, you'll be making a few changes to [Python Garden][demo-area]. This is both a high–fidelity example and a happy–path integration test. Follow [this guide][fork-a-repo] for instructions on how to fork [Defend Against Fruit][code-repo].
 
 - **Initialize Config Files**
 
@@ -521,7 +521,7 @@ To gain real benefit from Defend Against Fruit, you'll need to apply it to your 
 
 - **Run config initializer**
 
-    Follow the instructions under the [Workflow Example][wiki-workflow-example] above to generate a config file pointing to your Artifactory instance.
+    Follow the instructions under the [Learning from Python Garden][wiki-learning-from-python-garden] above to generate a config file pointing to your Artifactory instance.
 
 - **Customize scripts**
 
@@ -547,7 +547,7 @@ To gain real benefit from Defend Against Fruit, you'll need to apply it to your 
 
 - **Create a TeamCity Build Configuration**
 
-    Just like we did in the [Workflow Example][wiki-workflow-example] above, create a Build Configuration to spring into action upon changes to your project. Kick it off and watch your Python package get tested (if any tests are present), built, and pushed into Artifactory.
+    Just like we did in the [Learning from Python Garden][wiki-learning-from-python-garden] above, create a Build Configuration to spring into action upon changes to your project. Kick it off and watch your Python package get tested (if any tests are present), built, and pushed into Artifactory.
 
 - **Deal with Cascading Dependencies**
 
@@ -678,7 +678,7 @@ A virtual repo combining the above would appear like so:
 
 [wiki-promotion-theory]: https://github.com/teamfruit/defend_against_fruit/wiki#artifact-promotion-and-advanced-artifact-repository-features "Artifact Promotion and Advanced Artifact Repository Features"
 [wiki-library-details]: https://github.com/teamfruit/defend_against_fruit/wiki#additional-details "Library Analogy - Additional Details"
-[wiki-workflow-example]: https://github.com/teamfruit/defend_against_fruit/wiki/How-To#workflow-example "Workflow Example"
+[wiki-learning-from-python-garden]: https://github.com/teamfruit/defend_against_fruit/wiki/How-To#learning-from-python-garden "Learning from Python Garden"
 [wiki-cascading-changes]: https://github.com/teamfruit/defend_against_fruit/wiki#how-changes-cascade-through-a-continuous-integration-environment "How Changes Cascade Through A Continuous Integration Environment"
 [wiki-artif-repo-role]: https://github.com/teamfruit/defend_against_fruit/wiki#role-of-build-artifact-repository-in-continuous-deployment "Role of Build Artifact Repository in Continuous Deployment"
 [wiki-promotion-affects-visibility]: https://github.com/teamfruit/defend_against_fruit/wiki#diagram-promotion-affects-visibility "Diagram: Promotion Affects Visibility"
