@@ -107,7 +107,7 @@ We looked into everything listed below. In many cases, we installed the implemen
 ## BasketWeaver
 
 - Link: [https://pypi.python.org/pypi/basketweaver/](https://pypi.python.org/pypi/basketweaver/)
-- Note: Just creates a directory in simple format. Not really a repo.
+- Note: Just creates a directory in simple format. Not really a repository manager.
 
 # Relevant Links
 
