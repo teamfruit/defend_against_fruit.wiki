@@ -17,23 +17,23 @@
 
 # Project Overview
 
-Defend Against Fruit is focused on providing a pragmatic, continuous deployment style build system for Python. Current Python build systems [do not properly account for the needs of effective continuous deployment](https://github.com/teamfruit/defend_against_fruit/wiki/Survey-of-Existing-PyPI-Implementations). This package extends the Python tooling to add the missing pieces.
+Defend Against Fruit is focused on providing a pragmatic, continuous deployment-style build system for Python. Current Python build systems [do not properly account for the needs of effective continuous deployment](https://github.com/teamfruit/defend_against_fruit/wiki/Survey-of-Existing-PyPI-Implementations). This package extends the Python tooling to add the missing pieces.
 
 
 ## Project Goals - Why Should You Care?
 
-With an eye to agile development principles and [fast-feedback](https://github.com/teamfruit/defend_against_fruit/wiki#fast-feedback-is-critical), we want a build system which satisfies the following goals:
+With an eye to agile development principles and [fast feedback](https://github.com/teamfruit/defend_against_fruit/wiki#fast-feedback-is-critical), we want a build system which satisfies the following goals:
 
 - <a id="goal-1"></a>**Goal 1:** Every SCM change-set committed should result in a potentially shippable release candidate.
 - <a id="goal-2"></a>**Goal 2:** When a defect is introduced, we want to immediately detect and isolate the offending SCM change-set. This is true even if the defect was introduced into a library we depend upon.
 - <a id="goal-3"></a>**Goal 3:** Library management should be so easy as to never impede code changes, even in multi-component architectures.
 
-All of these goals are easily satisfied by effective continuous deployment style build tooling. Much of what is needed to accomplish this in the Python ecosystem is available using off-the-shelf tooling, but the last few pieces of the puzzle were missing.
+All of these goals are easily satisfied by effective continuous deployment-style build tooling. Much of what is needed to accomplish this in the Python ecosystem is available using off-the-shelf tooling, but the last few pieces of the puzzle were missing.
 
 #### The missing pieces were:
 
 - A Python-compatible artifact repository manager [capable of managing artifacts with different levels of visibility](https://github.com/teamfruit/defend_against_fruit/wiki#promotion-level-and-visibility)
-- [An established pattern](https://github.com/teamfruit/defend_against_fruit/wiki/How-To) for configuring [Distribute](http://pythonhosted.org/distribute/) in a continuous deployment friendly way for both single and multi-module builds
+- [An established pattern](https://github.com/teamfruit/defend_against_fruit/wiki/How-To) for configuring [Distribute](http://pythonhosted.org/distribute/) in a way friendy to continuous deployment for both single and multi-module builds
 - Publicly available documentation explaining how to achieve continuous deployment within the Python ecosystem
 
 Defend Against Fruit extends the Python tooling to add the missing pieces.
@@ -104,8 +104,8 @@ will publish any relevant build artifacts into the build artifact repository.
 A more detailed description of an artifact repository can be found in the 
 [Build Artifact Repository Defined](https://github.com/teamfruit/defend_against_fruit/wiki/Build-Artifact-Repository-Defined) Wiki page.
 
-For guidance on whether your current environment is complex enough to justify the overhead of
-a build artifact repository see 
+For guidance on whether your environment is complex enough to justify the overhead of
+a build artifact repository, see 
 [When to Use A Build Artifact Repository](https://github.com/teamfruit/defend_against_fruit/wiki/When-To-Use-A-Build-Artifact-Repository).
 
 #### Artifact Repository Related Project Goal
@@ -121,8 +121,8 @@ A build artifact repository makes it possible to manage a very large number of l
 It is useful to understand how changes to an upstream library are percolated to downstream systems.
 The diagram below explains the process far better than words alone can.
 
->At this level of detail there is no significant difference between the tooling needs of
-continuous deployment and more basic continuous integration. In many ways a continuous deployment
+>At this level of detail, there is no significant difference between the tooling needs of
+continuous deployment and more basic continuous integration. In many ways, a continuous deployment
 system can be seen as a more specialized and evolved continuous integration system.
 
 <a id="wiki-cascading-deps-dia"></a>![Cascading Dependencies Diagram](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/CascadingDependencies.png)
@@ -136,7 +136,7 @@ A few observations that may not be immediately obvious from the diagram:
 detailing B's dependencies. Therefore, the build system for C is able to work out that a specific version of A will also be needed. Not all dependency
 management solutions support transitive dependencies, but mature solutions such as Ivy, Maven and Gradle do.
 * Dependencies X and Y represent external third-party libraries available from the artifact repository.
-Assuming transitive dependency support, only A need specify a dependency on X and Y.
+Assuming transitive dependency support, only A needs to specify that it depends on X and Y.
 * Each CI build configuration has a [trigger for source control changes](https://github.com/teamfruit/defend_against_fruit/wiki/How-To#wiki-tc-build-triggers) and a [trigger for upstream dependency changes](https://github.com/teamfruit/defend_against_fruit/wiki/How-To#wiki-tc-snapshot-dependencies).
 A more evolved system will make use of transitive dependency meta-data to self-configure upstream 
 triggering details. 
@@ -173,7 +173,7 @@ Key features of a promotion based artifact version scheme include:
 
 ## Introducing the Library Analogy Diagram
 
-Our design for build artifact management is fairly close to library management of physical books. Processes and actors in the physical realm are labeled in black with their analogous build artifact management design pairing labeled in red.
+Our design for build artifact management is fairly close to library management of physical books. Processes and actors in the physical realm are labeled in black, with their analogous build artifact management design pairing labeled in red.
 
 
 #### Interpretation Hints
@@ -249,12 +249,11 @@ a variety of "virtual" repositories. A virtual repository
 [amalgamates other repositories](https://github.com/teamfruit/defend_against_fruit/wiki/How-To#virtual-repo-example) 
 to create a new synthetic repository. Without virtual repository support within the repository manager, similar
 functionality would need to be baked into other parts of your build tooling. Whether the virtual repositories you create follow the 
-[artifact visibility guidelines](https://github.com/teamfruit/defend_against_fruit/wiki#artifact-visibility-guidelines) detailed earlier is up to you. If you cut off your own leg using a
-sharp surgical scalpel, it won't be the fault of the scalpel.
+[artifact visibility guidelines](https://github.com/teamfruit/defend_against_fruit/wiki#artifact-visibility-guidelines) detailed earlier is up to you. 
 
 Even within the constraints of the 
 [artifact visibility guidelines](https://github.com/teamfruit/defend_against_fruit/wiki#artifact-visibility-guidelines) there is a great deal of useful flexibility. Just as you choose who your close friends are,
-a development team can choose who their close collaborators are. Whatever these collaboration boundaries turn out to be is usually reflected in the virtual repository configurations. The example diagram and subsequent discussion below will provide a bit more clarity.
+a development team can choose who their close collaborators are. What these collaboration boundaries turn out to be is usually reflected in the virtual repository configurations. The example diagram and subsequent discussion below will provide a bit more clarity.
 
 
 ### Collaboration Groups Diagram
@@ -270,7 +269,7 @@ a development team can choose who their close collaborators are. Whatever these 
 #### Code Structure
 
 Let us assume we have three development teams, each working on their own subsystems. 
-Each development team has their own set of local repositories. As with the library analogy
+Each development team has their own set of local repositories. As with the library analogy,
 we will assume there are only three promotion levels for any artifact regardless of subsystem.
 Assuming the team is using Artifactory, each subsystem will need three separate local repositories
 in Artifactory. For example subsystem A will have `repo-A1-local`, `repo-A2-local`, and `repo-A3-local`;
@@ -356,20 +355,20 @@ A promotion based artifact version scheme makes Goal 1 possible while still supp
 * [PDF Format](https://raw.github.com/wiki/teamfruit/defend_against_fruit/diagrams/PolyglotBuildSystem.pdf)
 
 
-If a release candidate involves multiple language ecosystems then the continuous deployment environment must somehow support every ecosystem involved. At scale, this means somehow providing build artifact repository support for every language ecosystem involved. It also requires a mechanism for automatically orchestrating the various builds.
+If a release candidate involves multiple language ecosystems, then the continuous deployment environment must somehow support every ecosystem involved. At scale, this means somehow providing build artifact repository support for every language ecosystem involved. It also requires a mechanism for automatically orchestrating the various builds.
 
 This is a big task, and time is precious. The challenge is to figure out how to provide an effective solution with a reasonable level of investment. The world pays us for the cool products we make, not for time spent building the tools used to make them.
 
 ### Avoid Black Holes
 
-Constructing a single all encompassing build system is a Sisyphean task. At best it is a full-time effort better left to companies like [GradleWare](http://www.gradleware.com/) who make their living selling build tools. Most of us are better off riding on the coattails of existing build system products.
+Constructing a single, all-encompassing build system is a Sisyphean task. At best, it is a full-time effort better left to companies like [GradleWare](http://www.gradleware.com/) who make their living selling build tools. Most of us are better off riding on the coattails of existing build system products.
 If a build solution like [Gradle](http://www.gradle.org/) has a mature solution for every language ecosystem required, then by all means use it. Unfortunately, it doesn't always work out that way.
 
-If using a single build tool is not an option, the best remaining choice is a thin orchestration layer above the various ecosystem specific build tools. The lowest cost of ownership is typically achieved by keeping the orchestration layer as thin as possible. A [loosely coupled](http://en.wikipedia.org/wiki/Loose_coupling) orchestration layer will also make it easier to take advantage of advances in the ecosystem specific build tools.
+If using a single build tool is not an option, the best remaining choice is a thin orchestration layer above the various ecosystem specific build tools. The lowest cost of ownership is typically achieved by keeping the orchestration layer as thin as possible. A [loosely coupled](http://en.wikipedia.org/wiki/Loose_coupling) orchestration layer will also make it easier to take advantage of advances in the ecosystem-specific build tools.
 
 ### Choosing an Artifact Repository Manager
 
-Large scale continuous deployment efforts will [probably benefit from a build artifact repository](https://github.com/teamfruit/defend_against_fruit/wiki/When-To-Use-A-Build-Artifact-Repository). If you're lucky, each language ecosystem will already have a mature continuous deployment friendly artifact repository solution available. If you're very lucky, you will even be able to install a single low maintenance solution that serves the needs of every ecosystem. If you're blessed by the gods of software, or you choose your ecosystem wisely, the best solution will be mature, full-featured, and open-source. Obviously, we were 
+Large scale continuous deployment efforts will [probably benefit from a build artifact repository](https://github.com/teamfruit/defend_against_fruit/wiki/When-To-Use-A-Build-Artifact-Repository). If you're lucky, each language ecosystem will already have a mature continuous deployment-friendly artifact repository solution available. If you're very lucky, you will even be able to install a single low-maintenance solution that serves the needs of every ecosystem. If you're blessed by the gods of software, or you choose your ecosystem wisely, the best solution will be mature, full-featured, and open-source. Obviously, we were 
 [not that lucky](https://github.com/teamfruit/defend_against_fruit/wiki#the-missing-pieces-were). 
 
 If you have to bolt on a build artifact repository manager, the most mature solutions currently available got their start as [Maven](http://maven.apache.org/) repository managers. That makes for the following rather short list:
