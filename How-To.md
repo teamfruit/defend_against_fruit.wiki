@@ -1,6 +1,24 @@
-[toc]
+- [Overview](How-To#overview)
+- [CI Component Topology and Vendor Choices](How-To#ci-component-topology-and-vendor-choices)
+- [One-Time Setup](How-To#one-time-setup)
+    - [Workstation: One-Time Setup](How-To#workstation-one-time-setup)
+    - [Server: One-Time Setup](How-To#server-one-time-setup)
+        - [Server-Hosted Vendor Selections](How-To#server-hosted-vendor-selections)
+        - [Additional Artifactory Pro Setup](How-To#additional-artifactory-pro-setup)
+- [Learning from Python Garden](How-To#learning-from-python-garden)
+    - [Configuring Python Garden](How-To#configuring-python-garden)
+    - [Let's test it out!](How-To#lets-test-it-out)
+    - [Experiment with a Change to Python Garden](How-To#experiment-with-a-change-to-python-garden)
+        - [Design a New Feature](How-To#design-a-new-feature)
+        - [Add Unit Tests for Feature](How-To#add-unit-tests-for-feature)
+        - [Implement Feature](How-To#implement-feature)
+        - [Test on Server](How-To#test-on-server)
+- [Custom Project](How-To#custom-project)
+- [Footnotes](How-To#footnotes)
+    - [Why orgPath](How-To#why-orgpath)
+    - [Repository Layout Configuration File](How-To#repository-layout-configuration-file)
+    - [Virtual Repo Example](How-To#virtual-repo-example)
 
--
 
 # Overview
 
