@@ -137,7 +137,7 @@ detailing B's dependencies. Therefore, the build system for C is able to work ou
 management solutions support transitive dependencies, but mature solutions such as Ivy, Maven and Gradle do.
 * Dependencies X and Y represent external third-party libraries available from the artifact repository.
 Assuming transitive dependency support, only A need specify a dependency on X and Y.
-* Each CI build configuration has a trigger for source control changes and a trigger for upstream dependency changes.
+* Each CI build configuration has a trigger for source control changes and a [trigger for upstream dependency changes](https://github.com/teamfruit/defend_against_fruit/wiki/How-To#wiki-tc-snapshot-dependencies).
 A more evolved system will make use of transitive dependency meta-data to self-configure upstream 
 triggering details. 
 
@@ -391,6 +391,7 @@ narrows the choice down to Nexus Pro and Artifactory Pro. The open-source offeri
 Defend Against Fruit does not directly address the needs of a polyglot architecture, but it doesn't get in the way either. Some of the Python modules used in creating and publishing build information into Artifactory might be useful in a Python based orchestration layer.
 
 # See Also
+* [How-To](https://github.com/teamfruit/defend_against_fruit/wiki/How-To)
 * [Authors and Contributors](https://github.com/teamfruit/defend_against_fruit/wiki/Authors-And-Contributors)
 * [Frequent Integration Minimizes Risk](https://github.com/teamfruit/defend_against_fruit/wiki/Frequent-Integration-Minimizes-Risk)
 * [Tooling Demands and Code Complexity](https://github.com/teamfruit/defend_against_fruit/wiki/Tooling-Demands-and-Code-Complexity)
