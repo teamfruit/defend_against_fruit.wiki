@@ -31,19 +31,19 @@ In contrast, the following are build artifacts, *not* Original Expressions of In
 Build artifact repositories make it possible for a downstream code-base to
 easily consume upstream libraries. Although this is the primary use case,
 it is not the only one. Build tooling must address the needs of developers
-as they author new code, and diagnose bugs in existing code. This is
+as they author new code and diagnose bugs in existing code. This is
 why you often see artifacts such as source file archives, debug symbol file archives,
 and the like in an artifact repository.
 
-A developer will frequently request the build tooling download not only the
+A developer will frequently request that the build tooling download not only the
 upstream binaries, but also the corresponding source files and
-documentation archives. A developer can then easily configure his debugger
+documentation archives. A developer can then easily configure his/her debugger
 to step down into, and navigate within, the source code of a referenced library.
 
 As the tooling within a language ecosystem evolves, it will likely proceed along the following path:
 
 1. The build system supports pulling down the referenced libraries and related files, and 
-dropping them in a known location. Configuring a debugger and/or IDE to be aware of the libraries, their sources, debugging symbols, and the like remains the responsibility of the developer.
+dropping them in a known location. Configuring a debugger and/or IDE to be aware of the libraries, their sources, debugging symbols, and the like remain the responsibility of the developer.
 
 2. The build system evolves to auto-generate an IDE project file with all the library 
 references pre-configured.
