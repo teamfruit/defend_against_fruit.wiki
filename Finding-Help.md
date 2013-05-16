@@ -1,5 +1,3 @@
-For additional help try one of the following resources:
-
 ### Defend Against Fruit Package Help
 
 The best place to discuss Defend Against Fruit as well as any other Python package distribution issue is the [distutils-sig](http://mail.python.org/mailman/listinfo/distutils-sig) mailing list.
