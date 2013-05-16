@@ -3,7 +3,7 @@
     >Because the current Python solutions are not even talking about many of the concepts involved. Remember our objective is to [impact the standard tooling and die](https://github.com/teamfruit/defend_against_fruit/wiki#please-make-this-project-obsolete), not replace it. 
 
 * Doesn't Defend Against Fruit duplicate functionality already in [Tox](http://testrun.org/tox/latest/)?
-    >Only somewhat. Tox and Defend Against Fruit are largely orthogonal. 
+    >Only somewhat; Tox and Defend Against Fruit are largely orthogonal. 
     
     >Tox is used to test a package using various python interpreters. The steps Tox takes are:
     >* Build the package outside of a virtualenv
