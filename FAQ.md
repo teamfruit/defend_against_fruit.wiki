@@ -12,3 +12,8 @@
     >The virtualenv usage within Defend Against Fruit is only concerned with bootstrapping the build environment. You should still use Tox for running tests in multiple virtualenvs.
 
     >Integration with a mature build artifact repository such as Artifactory, is completely outside of the scope of Tox.
+
+* What does Defend Against Fruit do that [Buildbot](http://buildbot.net/) does not?
+    >Buildbot is a highly scriptable continuous integration tool, in some ways not unlike [TeamCity](http://www.jetbrains.com/teamcity/), [Jenkins](http://jenkins-ci.org/), or [Bamboo](http://www.atlassian.com/software/bamboo/overview).
+    
+    >Defend Against Fruit is not a CI tool; it is a build tool that a CI tool will invoke. 
