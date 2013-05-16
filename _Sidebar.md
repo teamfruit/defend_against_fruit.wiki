@@ -5,6 +5,7 @@
 
 ---
 **Other Pages**
+* [Finding Help](https://github.com/teamfruit/defend_against_fruit/wiki/Finding-Help)
 * [FAQ](https://github.com/teamfruit/defend_against_fruit/wiki/FAQ)
 * [Apache License](https://github.com/teamfruit/defend_against_fruit/wiki/Apache-Public-License-V2)
 * [Authors](https://github.com/teamfruit/defend_against_fruit/wiki/Authors-And-Contributors)
