@@ -10,5 +10,5 @@ The best place to discuss Defend Against Fruit as well as any other Python packa
 For help with JFrog's Artifactory, please see the JFrog website.
 
 * [JFrog Home Page](http://www.jfrog.com)
-* [Artifactory Community Page](http://wiki.jfrog.org/confluence/display/RTF/Artifactory+User+Guide)
+* [Artifactory Community Page](http://www.jfrog.com/home/v_artifactory_opensource_community)
 * [Artifactory User Guide](http://wiki.jfrog.org/confluence/display/RTF/Artifactory+User+Guide)
