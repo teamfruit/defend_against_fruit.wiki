@@ -11,7 +11,7 @@ back to the code and the automated tests used to produce and validate it.
 
 >Aside: A web environment would benefit from a solution for hot production rolls, variant testing, operations tooling, and other complexities. None of these are relevant to mass producing widgets with embedded firmware. In contrast, the build system, continuous integration server, and build artifact repository features typical of a web-focused continuous deployment solution turn out to be just as applicable to embedded firmware development.
 
-## Continuous Deployment Absent in Python Eco-System
+## Continuous Deployment Absent in Python Ecosystem
 
 Most of the tooling necessary to automate continuous deployment in Python was available off the shelf. 
 Unfortunately, a few critical gaps remained in the Python build and package tooling. Although we had
@@ -27,7 +27,7 @@ an experienced engineer can frequently implement the build system components of 
 with a few days of configuration effort. The .NET crowd can do the same by making use of 
 MSBuild, TFS, and NuGet. 
 
-The Python tooling doesn't benefit from the same level of investment Java and .NET can claim, so
+The Python tooling doesn't benefit from the same level of investment that Java and .NET can claim, so
 it isn't fair to expect a comparable level of platform maturity. What surprised us was not so
 much the current state of affairs, as the lack of discussion on the topic. We spent a significant amount of
 time Googling, reading various Python build system documentation, and searching Python mailing lists 
