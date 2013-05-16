@@ -391,6 +391,7 @@ Defend Against Fruit does not directly address the needs of a polyglot architect
 
 # See Also
 * [How-To](https://github.com/teamfruit/defend_against_fruit/wiki/How-To)
+* [Finding Help](https://github.com/teamfruit/defend_against_fruit/wiki/Finding-Help)
 * [Authors and Contributors](https://github.com/teamfruit/defend_against_fruit/wiki/Authors-And-Contributors)
 * [Frequent Integration Minimizes Risk](https://github.com/teamfruit/defend_against_fruit/wiki/Frequent-Integration-Minimizes-Risk)
 * [Tooling Demands and Code Complexity](https://github.com/teamfruit/defend_against_fruit/wiki/Tooling-Demands-and-Code-Complexity)
