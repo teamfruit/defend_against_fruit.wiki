@@ -4,14 +4,16 @@
 
 * Doesn't Defend Against Fruit duplicate functionality already in [Tox](http://testrun.org/tox/latest/)?
     >Only somewhat; Tox and Defend Against Fruit are largely orthogonal. 
-    
-    >Tox is used to test a package using various python interpreters. The steps Tox takes are:
-    >* Build the package outside of a virtualenv
-    >* Enter each virtualenv specified and execute the tests within it
 
-    >The virtualenv usage within Defend Against Fruit is only concerned with bootstrapping the build environment. You should still use Tox for running tests in multiple virtualenvs.
+    >You can think of DaF has having three components:
 
-    >Integration with a mature build artifact repository such as Artifactory, is completely outside of the scope of Tox.
+    >1. bootstrapping of a virtualenv
+    >2. scripts to make running the CI build (ci --publish) easy
+    >3. integration with Artifactory (i.e., the ability to publish builds, promote builds, and pip install packages)
+
+    >Tox (and some additional orchestration above it) could be made to replace the first component. The second and third components would work just fine from within Tox, as integration with a mature build artifact repository (such as Artifactory), is completely outside of the scope of Tox.
+
+    >So why didn't we use Tox? Tox did not add any functionality *we needed* above and beyond the functionality provided by virtualenv. That being said, we think Tox is great!
 
 * What does Defend Against Fruit do that [Buildbot](http://buildbot.net/) does not?
     >Buildbot is a highly scriptable continuous integration tool, in some ways not unlike [TeamCity](http://www.jetbrains.com/teamcity/), [Jenkins](http://jenkins-ci.org/), or [Bamboo](http://www.atlassian.com/software/bamboo/overview).
