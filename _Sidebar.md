@@ -33,5 +33,4 @@
 * [Tooling Demands and Code Complexity](https://github.com/teamfruit/defend_against_fruit/wiki/Tooling-Demands-and-Code-Complexity)
 * [Python Garden Dependency Graph](https://github.com/teamfruit/defend_against_fruit/wiki/How-To#wiki-python-garden-dependency-dia)
 
-
-
+![GA](https://nojsstats.appspot.com/UA-40742495-1/github.com/teamfruit/defend_against_fruit/wiki)
