@@ -19,3 +19,8 @@
     >Buildbot is a highly scriptable continuous integration tool, in some ways not unlike [TeamCity](http://www.jetbrains.com/teamcity/), [Jenkins](http://jenkins-ci.org/), or [Bamboo](http://www.atlassian.com/software/bamboo/overview).
     
     >Defend Against Fruit is not a CI tool; it is a build tool that a CI tool will invoke.
+
+* What is with the weird name?
+    >We named the project after a Monty Python skit about self-defense from fruit. We knew this wasn't the best name, but we couldn't think of a better name at the time. In fact, we still don't.
+    > * [Skit on YouTube](http://www.youtube.com/watch?v=piWCBOsJr-w)
+    > * [Wikipedia entry](http://en.wikipedia.org/wiki/Self_Defence_Against_Fresh_Fruit)
