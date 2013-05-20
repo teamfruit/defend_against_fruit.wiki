@@ -32,6 +32,12 @@ We looked into everything listed below. In many cases, we installed the implemen
 - Note: Likely as mature as CheeseShop. Worth more research.
 - Note: Will need Posgres
  
+## devpi-server
+
+- Main Link: [https://pypi.python.org/pypi/devpi-server](https://pypi.python.org/pypi/devpi-server)
+- Presentation by Holger Krekel: [http://merlinux.eu/~hpk/pygrunn-keynote](http://merlinux.eu/~hpk/pygrunn-keynote)
+- Holger Krekel's blog: [http://holgerkrekel.net/](http://holgerkrekel.net/)
+- Note: Work Krekel is doing shows a lot of promise. Holger Krekel has been actively engaging with us and seems to be putting a lot of energy into making things better.
 
 ## PloneSoftwareCenter
 
