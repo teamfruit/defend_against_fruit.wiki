@@ -4,7 +4,7 @@ The vast majority of the Defend Against Fruit code base has been developed using
 
 * Code is in SCM.
 * Code is peer reviewed.
-* Python code conforms to [PEP8](http://www.python.org/dev/peps/pep-0008/).
+* Python code conforms to [PEP8](http://www.python.org/dev/peps/pep-0008/) (with the exception wrapping lines at 120 characters).
 * Code for which a failure would break traceability of production code is unit tested.
 _(The build system should never give a false sense of confidence in the production code being built.)_
 * The unit tests pass in TeamCity.
