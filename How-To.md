@@ -201,6 +201,7 @@ Some additional setup is required to get Python working well with Artifactory.
     - `pkginfo==1.0b2`
     - `requests==1.1.0`
     - `teamcity-messages==1.6.4`
+    - `CherryPy==3.2.4`
 
     > Pip and distribute are installed into the virtual environment using virtualenv. When generating Artifactory build-info metadata, Defend Against Fruit leverages the Artifactory REST API to determine checksums for every dependency found by pip freeze. For this to work the same version of distribute used by virtualenv must be found in Artifactory. At present this is `distribute-0.6.34.tar.gz`.
 
