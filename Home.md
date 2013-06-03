@@ -201,7 +201,7 @@ is equivalent to a build artifact successfully passing another round of tests on
 
 #### Additional Details
 * Virtual repository indices can be [amalgamated from any set of other indices](https://github.com/teamfruit/defend_against_fruit/wiki/How-To#virtual-repo-example).
-* No artifact should be promoted above the promotion level of any of its dependencies.  For example, a full build of software that otherwise appears ready for production, but is using a pre-production library. is NOT ready for production.
+* No artifact should be promoted above the promotion level of any of its dependencies. For example, an otherwise production-ready software build which is using pre-production libraries cannot be shipped. If we did so, we might not be able to reproduce the build a decade later.
 * Generally, a given set of code should not leverage build artifacts from lower promotion levels.  If this is necessary, pay particular attention to subsystem and organizational boundaries.
 * Although only 3 levels of promotion are shown, every significant milestone a build artifact successfully passes will typically correspond to a separate promotion level.
 * Builds that produce multiple artifacts should ensure all artifacts are published atomically.
