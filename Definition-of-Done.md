@@ -1,4 +1,4 @@
-The vast majority of the Defend Against Fruit code base has been developed using the following Definition of Done. Any outside contributions are expected to meet or exceed this Definition of Done.
+This is the current Definition of Done for Defend Against Fruit. Any outside contributions are expected to meet or exceed this Definition of Done.
 
 ### Code
 
