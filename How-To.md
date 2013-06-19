@@ -132,6 +132,27 @@ Some additional setup is required to get Python working well with Artifactory.
     >
     > Finally, create a repository for storing external Python packages: `pypi-mirror-local`.
 
+- <a id="wiki-create-a-remote-repo"></a>**Create a [Remote Repository][artif-remote-repos]**
+
+    A remote repo is one which looks local, but is actually grabbing files from an external repository.
+
+    To prevent `pip` and `easy_install` from needing to look outside of Artifactory, `pypi.python.org` can be set up as a remote repository.
+
+    > 1. Install the "PyPI Redirect" proxy. This proxy acts as an interface between Artifactory and `pypi.python.org`.
+    > 2. Create a remote repo in Artifactory:
+    >
+    >    *Admin → Configuration: Repositories → Remote Repositories: __New__*
+    >
+    >    Fill these fields:
+    >    - Repository Key: `pypi-remote`
+    >    - URL: `http://localhost:9292/`
+    >    - Checksum Policy: `Ignore and pass-through`
+    >    - Advanced Settings → Repository Layout: `artifactory-pypi-default`
+    >
+    >    > Note that 9292 is the default port for the proxy. If you are running the proxy on a different port, use that one in the URL field instead.
+
+    Artifactory should now be able to serve `pypi.python.org` packages.
+
 - **Create [Virtual Repositories][artif-virtual-repos]**
 
     Since promotion moves artifacts across repos, it's often desirable to have a combined view of several repos. Virtual repos allow for exactly this ([see footnote][wiki-virtual-repo-example]).
@@ -173,14 +194,16 @@ Some additional setup is required to get Python working well with Artifactory.
 
 - **Populate**
 
-    Manually deploy any desired external packages to `pypi-mirror-local`. We're [working on a way][backlog-28] to treat pypi.python.org as a remote repository in Artifactory. In the meantime, manual uploads are your friend.
+    Instead of [pulling in PyPI packages on-demand with a remote repo][wiki-create-a-remote-repo], it may be desirable to use a controlled set of external packages.
+
+    In this case, manually deploy any desired external packages to `pypi-mirror-local`.
 
     > For example—to deploy Requests, first download the package externally, then deploy it to Artifactory:
     >
     > *Admin → Deploy → __Choose File__*
-    
+
     ![Artifact Deployer][screen-artif-deployer-1]
-    
+
     > After clicking *Upload*, ensure that the following fields are set:
     >
     > - Target Repository: `pypi-mirror-local`
@@ -188,7 +211,7 @@ Some additional setup is required to get Python working well with Artifactory.
 
     ![Artifact Deployer][screen-artif-deployer-2]
 
-    > After clicking *Deploy Artifact*, the package will be avilable at:
+    > After clicking *Deploy Artifact*, the package will be available at:
     >
     >```
     ><artifactory-base-url>/pypi-mirror-local/python/requests/requests-1.1.0.tar.gz
@@ -205,7 +228,6 @@ Some additional setup is required to get Python working well with Artifactory.
     - `pywin32==217`
 
     > Pip and distribute are installed into the virtual environment using virtualenv. When generating Artifactory build-info metadata, Defend Against Fruit leverages the Artifactory REST API to determine checksums for every dependency found by pip freeze. For this to work the same version of distribute used by virtualenv must be found in Artifactory. At present this is `distribute-0.6.34.tar.gz`.
-
 
 # Learning from Python Garden
 
@@ -654,6 +676,7 @@ A virtual repo combining the above would appear like so:
 [artif-repo-layouts]: http://wiki.jfrog.org/confluence/display/rtf/repository+layouts "Repository Layouts"
 [artif-local-repos]: http://wiki.jfrog.org/confluence/display/RTF/Local+Repositories "Local Repositories"
 [artif-virtual-repos]: http://wiki.jfrog.org/confluence/display/RTF/Virtual+Repositories "Virtual Repositories"
+[artif-remote-repos]: http://wiki.jfrog.org/confluence/display/RTF/Remote+Repositories "Remote Repositories"
 [artif-rest-api]: http://wiki.jfrog.org/confluence/display/RTF/Artifactory+REST+API "Artifactory REST API"
 [artif-rest-api-build-promotion]: http://wiki.jfrog.org/confluence/display/RTF/Artifactory+REST+API#ArtifactoryRESTAPI-BuildPromotion "Artifactory REST API - Build Promotion"
 [fork-a-repo]: https://help.github.com/articles/fork-a-repo "Fork A Repo"
@@ -691,6 +714,7 @@ A virtual repo combining the above would appear like so:
 
 [wiki-custom-project]: How-To#applying-defend-against-fruit-to-a-custom-project "Applying Defend Against Fruit to a Custom Project"
 [wiki-experiment-with-garden]: How-To#experiment-with-a-change-to-python-garden "Experiment with a Change to Python Garden"
+[wiki-create-a-remote-repo]: How-To#create-a-remote-repo "Create a Remote Repository"
 
 <!-- Footnotes -->
 
@@ -701,7 +725,6 @@ A virtual repo combining the above would appear like so:
 <!-- Backlog -->
 
 [backlog-15]: http://defendagainstfruit.myjetbrains.com/youtrack/issue/FRUIT-15 "Promotion: Build a proper promotion script"
-[backlog-28]: http://defendagainstfruit.myjetbrains.com/youtrack/issue/FRUIT-28 "Treat pypi.python.org as a remote repository within Artifactory"
 
 <!-- Screenshots -->
 
