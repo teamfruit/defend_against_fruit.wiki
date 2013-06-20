@@ -709,13 +709,13 @@ A virtual repo combining the above would appear like so:
 [wiki-promotion-affects-visibility]: https://github.com/teamfruit/defend_against_fruit/wiki#diagram-promotion-affects-visibility "Diagram: Promotion Affects Visibility"
 [wiki-configurable-collaboration-groups]: https://github.com/teamfruit/defend_against_fruit/wiki#diagram-configurable-collaboration-groups "Diagram: Configurable Collaboration Groups"
 [wiki-artifact-visibility-guidelines]: https://github.com/teamfruit/defend_against_fruit/wiki#artifact-visibility-guidelines "Artifact Visibility Guidelines"
-[wiki-pypi-redirect]: https://github.com/teamfruit/defend_against_fruit/wiki#pypi_redirect "pypi_redirect"
+[wiki-pypi-redirect]: https://github.com/teamfruit/defend_against_fruit/wiki/pypi_redirect "pypi_redirect"
 
 <!-- Same-page links -->
 
 [wiki-custom-project]: How-To#applying-defend-against-fruit-to-a-custom-project "Applying Defend Against Fruit to a Custom Project"
 [wiki-experiment-with-garden]: How-To#experiment-with-a-change-to-python-garden "Experiment with a Change to Python Garden"
-[wiki-create-a-remote-repo]: How-To#create-a-remote-repo "Create a Remote Repository"
+[wiki-create-a-remote-repo]: How-To#wiki-create-a-remote-repo "Create a Remote Repository"
 
 <!-- Footnotes -->
 
