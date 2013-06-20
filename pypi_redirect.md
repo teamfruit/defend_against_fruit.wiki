@@ -1,4 +1,3 @@
-
 # PyPI Redirect
 
 The "[pypi_redirect][code-pypi-redirect]" package makes it possible for Artifactory to treat `pypi.python.org` as a remote repository. It has only been tested on Windows.
@@ -6,9 +5,7 @@ The "[pypi_redirect][code-pypi-redirect]" package makes it possible for Artifact
 # Installation
 
 1. This package requires some binary dependencies which are not easily installed via pip:
-
     - The first is `pywin32`; download and install the [latest build from here][pywin32-dl]. This is required so that the package can be installed as a Windows service.
-
     - The second is `lxml`, which can be installed via `easy_install`:
 
             > easy_install lxml
@@ -84,4 +81,4 @@ Once you have installed the `pypi_redirect` proxy, you'll need to tell Artifacto
 
 <!-- Links to other wiki pages -->
 
-[wiki-create-a-remote-repo]: How-To#create-a-remote-repo "Create a Remote Repository"
+[wiki-create-a-remote-repo]: How-To#wiki-create-a-remote-repo "Create a Remote Repository"
