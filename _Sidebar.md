@@ -2,6 +2,7 @@
 * [Splash Page](http://teamfruit.github.io/defend_against_fruit/)
 * [Concepts](https://github.com/teamfruit/defend_against_fruit/wiki#project-overview)
 * [How-To](https://github.com/teamfruit/defend_against_fruit/wiki/How-To)
+* [PyPI Redirect](https://github.com/teamfruit/defend_against_fruit/wiki/pypi_redirect)
 
 ---
 **Other Pages**
