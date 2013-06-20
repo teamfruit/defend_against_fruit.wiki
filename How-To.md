@@ -138,7 +138,7 @@ Some additional setup is required to get Python working well with Artifactory.
 
     To prevent `pip` and `easy_install` from needing to look outside of Artifactory, `pypi.python.org` can be set up as a remote repository.
 
-    > 1. Install the "PyPI Redirect" proxy. This proxy acts as an interface between Artifactory and `pypi.python.org`.
+    > 1. [Install the "PyPI Redirect" proxy][wiki-pypi-redirect]. This proxy acts as an interface between Artifactory and `pypi.python.org`.
     > 2. Create a remote repo in Artifactory:
     >
     >    *Admin → Configuration: Repositories → Remote Repositories: __New__*
@@ -194,7 +194,7 @@ Some additional setup is required to get Python working well with Artifactory.
 
 - **Populate**
 
-    Instead of [pulling in PyPI packages on-demand with a remote repo][wiki-create-a-remote-repo], it may be desirable to use a controlled set of external packages.
+    Instead of [pulling in PyPI packages on-demand with a remote repo][wiki-create-a-remote-repo], it may be desirable to use a manually controlled and updated set of external packages.
 
     In this case, manually deploy any desired external packages to `pypi-mirror-local`.
 
@@ -709,6 +709,7 @@ A virtual repo combining the above would appear like so:
 [wiki-promotion-affects-visibility]: https://github.com/teamfruit/defend_against_fruit/wiki#diagram-promotion-affects-visibility "Diagram: Promotion Affects Visibility"
 [wiki-configurable-collaboration-groups]: https://github.com/teamfruit/defend_against_fruit/wiki#diagram-configurable-collaboration-groups "Diagram: Configurable Collaboration Groups"
 [wiki-artifact-visibility-guidelines]: https://github.com/teamfruit/defend_against_fruit/wiki#artifact-visibility-guidelines "Artifact Visibility Guidelines"
+[wiki-pypi-redirect]: https://github.com/teamfruit/defend_against_fruit/wiki#pypi_redirect "pypi_redirect"
 
 <!-- Same-page links -->
 
