@@ -339,11 +339,11 @@ The virtual repository configurations for each subsystem are as follows:
 
 ## Artifact Visibility vs. Attributes
 
-So far we have been discussing build artifact promotion as a simple linear progression through a series of artifact repositories (shelves). It may occasionally be desirable to concurrently perform a series of validations before changing the visibility of an artifact.
+So far, we have been discussing build artifact promotion as a simple linear progression through a series of artifact repositories (shelves). It may occasionally be desirable to concurrently perform a series of validations before changing the visibility of an artifact.
 
-Artifactory allows the placement of [arbitrary properties on a build artifact](http://wiki.jfrog.org/confluence/display/RTF/Properties). A custom promotion script could easily require an artifact to have certain property values before being promoted to a higher level repository. For example a promotion script could require smoketestA=true and smoketestB=true before allowing a build artifact to be promoted to a given local repository (level of visibility).
+Artifactory allows the placement of [arbitrary properties on a build artifact](http://wiki.jfrog.org/confluence/display/RTF/Properties). A custom promotion script could easily require an artifact to have certain property values before being promoted to a higher level repository. For example, a promotion script could require "smoketestA=true" and "smoketestB=true" before allowing a build artifact to be promoted to a given local repository (level of visibility).
 
-> Artifactory's virtual repositories configurations are currently expressed as an amalgamation of other repositories. This implies a change in artifact visibility is equivalent to moving the artifact to another local repository. This view is reinforced by Artifactory's [build promotion call in the web service API](http://wiki.jfrog.org/confluence/display/RTF/Artifactory+REST+API#ArtifactoryRESTAPI-BuildPromotion).
+> Artifactory's virtual repositories configurations are currently expressed as an amalgamation of other repositories. That implies a change in artifact visibility is equivalent to moving the artifact to another local repository. This view is reinforced by Artifactory's [build promotion call in the web service API](http://wiki.jfrog.org/confluence/display/RTF/Artifactory+REST+API#ArtifactoryRESTAPI-BuildPromotion).
 
 > Supporting different levels of artifact visibility is a valuable feature for any build artifact repository. Doing so by promoting artifacts through a series of local repositories is an implementation detail of Artifactory. For a completely different perspective consider workflows in [Go](http://www.thoughtworks-studios.com/go-continuous-delivery) or a [build pipeline using Bamboo](http://blogs.atlassian.com/2012/02/artifact-sharing-build-automation-bamboo/).
 
