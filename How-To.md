@@ -241,13 +241,13 @@ Several steps are required to get this example set up.
 
 - **Fork Defend Against Fruit**
 
-    In this example, you'll be making a few changes to [Python Garden][demo-area]. This is both a high–fidelity example and a happy–path integration test. Follow [this guide][fork-a-repo] for instructions on how to fork [Defend Against Fruit][code-repo].
+    In this example, you'll be making a few changes to the [example area][demo-area] (also known as Python Garden). This is both a high–fidelity example and a happy–path integration test. Follow [this guide][fork-a-repo] for instructions on how to fork [Defend Against Fruit][code-repo].
 
 - **Initialize Config Files**
 
     Upon cloning the newly–forked repo, take note of the following files:
 
-        defend_against_fruit/python_garden/pest/
+        defend_against_fruit/examples/daf_pest/
             ci_config/
                 ci_bootstrap.py
                 ci_run.py
@@ -265,7 +265,7 @@ Several steps are required to get this example set up.
 
     > **`ci_config/ci_run.py`**
     >
-    > Called by the downloaded bootstrapper to launch the building and testing of the package (*pest*, in this case).
+    > Called by the downloaded bootstrapper to launch the building and testing of the package (*daf_pest*, in this case).
 
     > **`ci_config/virtualenv_requirements.txt`**
     >
@@ -279,10 +279,10 @@ Several steps are required to get this example set up.
     > 2. Use the `process_config_templates.py` script like so:
     >
     >   ```
-    >   python_garden> set PYPI_SERVER_BASE=<...>
-    >   python_garden> set PYPI_PUSH_USERNAME=<...>
-    >   python_garden> set PYPI_PUSH_PASSWORD=<...>
-    >   python_garden> python process_config_templates.py
+    >   examples> set PYPI_SERVER_BASE=<...>
+    >   examples> set PYPI_PUSH_USERNAME=<...>
+    >   examples> set PYPI_PUSH_PASSWORD=<...>
+    >   examples> python process_config_templates.py
     >   ```
     >
     >   > By using `process_config_templates.py` in our TeamCity build configurations, we avoid placing environment specific details in our publicly available code.
@@ -356,11 +356,11 @@ Several steps are required to get this example set up.
 
     > <a id="wiki-tc-build-triggers"></a>**Build Triggers**
     >
-    > Add the following VCS trigger rule so that this build configuration is executed when any files under `python_garden/pest` are modified:
+    > Add the following VCS trigger rule so that this build configuration is executed when any files under `examples/daf_pest` are modified:
     >
     >```
     >-:.
-    >+:python_garden/pest/**
+    >+:examples/daf_pest/**
     >```
 
     ![TeamCity Pest Config 5 - Build Triggers][screen-tc-pest-config-5]
@@ -454,21 +454,21 @@ def eat_test():
 
 Since we haven't implemented the feature yet, this new test should fail. At the top of the project directory, run the `ci` script and observe that the new test fails:
 
-    defend_against_fruit\python_garden\pest> ci
+    defend_against_fruit\examples\daf_pest> ci
     (details omitted)
 
     .F
     ======================================================================
-    FAIL: pest.tests.worm_test.eat_test
+    FAIL: daf_pest.tests.worm_test.eat_test
     ----------------------------------------------------------------------
     Traceback (most recent call last):
-      File "pest\_python_virtualenv\lib\site-packages\nose\case.py", line 197, in runTest
+      File "daf_pest\_python_virtualenv\lib\site-packages\nose\case.py", line 197, in runTest
         self.test(*self.arg)
-      File "pest\pest\tests\worm_test.py", line 13, in eat_test
+      File "daf_pest\daf_pest\tests\worm_test.py", line 13, in eat_test
         assert did_it_eat, 'Worm failed to eat'
     AssertionError: Worm failed to eat
-        <pest.worm.Worm object at 0x02E38C30> = Worm()
-        False = <pest.worm.Worm object at 0x02E38C30>.eat('apple')
+        <daf_pest.worm.Worm object at 0x02E38C30> = Worm()
+        False = <daf_pest.worm.Worm object at 0x02E38C30>.eat('apple')
     >>  assert False, 'Worm failed to eat'
 
 
@@ -498,7 +498,7 @@ def eat(self, food_name):
 
 Re–run the `ci` script and observe that all of the tests now pass:
 
-    defend_against_fruit\python_garden\pest> ci
+    defend_against_fruit\examples\daf_pest> ci
     (details omitted)
 
     ..
@@ -608,23 +608,23 @@ To illustrate the concept of virtual repos, imagine Artifactory consisting of lo
 
 > ```
 > pypi-teamfruit-1-local/python/
->     pest/
->         pest-1.0.5.tar.gz
->         pest-1.0.8.tar.gz
+>     daf_pest/
+>         daf_pest-1.0.5.tar.gz
+>         daf_pest-1.0.8.tar.gz
 > ```
 > 
 > 
 > ```
 > pypi-teamfruit-2-local/python/
->     pest/
->         pest-1.0.7.tar.gz
+>     daf_pest/
+>         daf_pest-1.0.7.tar.gz
 > ```
 > 
 > 
 > ```
 > pypi-teamfruit-3-local/python/
->     pest/
->         pest-1.0.6.tar.gz
+>     daf_pest/
+>         daf_pest-1.0.6.tar.gz
 > ```
 > 
 > 
@@ -639,11 +639,11 @@ A virtual repo combining the above would appear like so:
 
 > ```
 > pypi-teamfruit-1/python/
->     pest/
->         pest-1.0.5.tar.gz
->         pest-1.0.6.tar.gz
->         pest-1.0.7.tar.gz
->         pest-1.0.8.tar.gz
+>     daf_pest/
+>         daf_pest-1.0.5.tar.gz
+>         daf_pest-1.0.6.tar.gz
+>         daf_pest-1.0.7.tar.gz
+>         daf_pest-1.0.8.tar.gz
 >     nose/
 >         nose-1.2.1.tar.gz
 >         nose-1.3.0.tar.gz
@@ -689,8 +689,8 @@ A virtual repo combining the above would appear like so:
 <!-- Related Code Repo Links -->
 
 [code-repo]: https://github.com/teamfruit/defend_against_fruit "Defend Against Fruit"
-[demo-area]: https://github.com/teamfruit/defend_against_fruit/tree/master/python_garden "Python Garden"
-[integration-test-tool]: https://github.com/teamfruit/defend_against_fruit/blob/master/defend_against_fruit/fruit_dist/fruit_dist/integration_test_tool.py "integration_test_tool.py"
+[demo-area]: https://github.com/teamfruit/defend_against_fruit/tree/master/examples "Python Garden"
+[integration-test-tool]: https://github.com/teamfruit/defend_against_fruit/blob/master/defend_against_fruit/daf_fruit_dist/daf_fruit_dist/integration_test_tool.py "integration_test_tool.py"
 
 <!-- Documentation -->
 
