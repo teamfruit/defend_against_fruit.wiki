@@ -10,6 +10,7 @@
     - [Introducing the Library Analogy Diagram](wiki#introducing-the-library-analogy-diagram)
     - [Promotion Level and Visibility](wiki#promotion-level-and-visibility)
     - [Configurable Collaboration Groups](wiki#configurable-collaboration-groups)
+    - [Artifact Visibility vs. Attributes](wiki#artifact-visibility-vs-attributes)
     - [Artifact Promotion Related Project Goals](wiki#artifact-promotion-related-project-goals)
 - [Polyglot Continuous Deployment](wiki#polyglot-continuous-deployment)
 - [See Also](wiki#see-also)
