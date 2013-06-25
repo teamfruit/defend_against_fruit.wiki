@@ -21,7 +21,7 @@ The majority of Defend Against Fruit has been co-developed by James Carpenter an
 # Contributors
 
 ### [The Shopkeeper](http://en.wikipedia.org/wiki/List_of_recurring_Monty_Python's_Flying_Circus_characters#The_Shopkeeper)
-* Authored the [virtualenv bootstrap code](https://github.com/teamfruit/defend_against_fruit/blob/master/defend_against_fruit/fruit_orchard/fruit_orchard/virtualenv_util.py) in the fruit_orchard module.
+* Authored the [virtualenv bootstrap code](https://github.com/teamfruit/defend_against_fruit/blob/master/defend_against_fruit/daf_fruit_orchard/daf_fruit_orchard/virtualenv_util.py) in the daf_fruit_orchard module.
 * Successfully navigated our way through a maze of internal IT guidelines.
 * Helped establish the virtual server environments and many other services we depend upon daily.
 * Acted as an ambassador to organizationally distant co-dependent teams.

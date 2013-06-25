@@ -422,7 +422,7 @@ Python Garden is a collection of the following three components:
 - Fruit
 - Basket
 
-Pest and Basket are single-module builds, while fruit is a multi-module build. The dependency relationships are illustrated below.
+Pest and Basket are single-module builds, while Fruit is a multi-module build. The dependency relationships are illustrated below.
 
 <a id="wiki-python-garden-dependency-dia"></a>![Python Garden Dependency Graph][diagrams-garden-dependency-graph-png]
 
