@@ -10,6 +10,7 @@
     - [Introducing the Library Analogy Diagram](wiki#introducing-the-library-analogy-diagram)
     - [Promotion Level and Visibility](wiki#promotion-level-and-visibility)
     - [Configurable Collaboration Groups](wiki#configurable-collaboration-groups)
+    - [Accumulation of Validation Artifacts](wiki#accumulation-of-validation-artifacts)
     - [Artifact Visibility vs. Attributes](wiki#artifact-visibility-vs-attributes)
     - [Artifact Promotion Related Project Goals](wiki#artifact-promotion-related-project-goals)
 - [Polyglot Continuous Deployment](wiki#polyglot-continuous-deployment)
@@ -336,6 +337,25 @@ The virtual repository configurations for each subsystem are as follows:
 
     Used By: Build tooling for subsystem C
 
+
+## Accumulation of Validation Artifacts
+
+As already discussed, a build artifact 
+becomes worthy of promotion by successfully passing
+a series of tests at each promotion level. 
+As an artifact is promoted, it is often important
+to record the results of any tests encountered.
+One solution is to associate an archive of the 
+test results with the build artifact and co-promote 
+them going forward. 
+
+> We anticipate implementing this by
+adding additional test report artifacts to existing build-infos
+within Artifactory.
+
+Notice that although an individual build artifact is
+immutable, the meta-data about the build artifact is
+not.
 
 ## Artifact Visibility vs. Attributes
 
