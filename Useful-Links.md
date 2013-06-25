@@ -7,6 +7,7 @@
 - [Current State of Packaging](http://guide.python-distribute.org/introduction.html#current-state-of-packaging)
 - [Distribute](http://pythonhosted.org/distribute/)
 - [Future of Packaging](http://guide.python-distribute.org/future.html)
+- [Improved Binary Packages: Wheels](https://pypi.python.org/pypi/wheel)
 
 ## Monty Python
 
