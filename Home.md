@@ -344,10 +344,10 @@ As already discussed, a build artifact
 becomes worthy of promotion by successfully passing
 a series of tests at each promotion level. 
 As an artifact is promoted, it is often important
-to record the results of any tests encountered.
+to record the results of any tests performed.
 One solution is to associate an archive of the 
-test results with the build artifact and co-promote 
-them going forward. 
+test results with the build artifact and promote 
+them together going forward. 
 
 > We anticipate implementing this by
 adding additional test report artifacts to existing build-infos
