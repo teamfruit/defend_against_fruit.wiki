@@ -12,6 +12,7 @@
 * [Authors](https://github.com/teamfruit/defend_against_fruit/wiki/Authors-And-Contributors)
 * [Issue Tracking](https://github.com/teamfruit/defend_against_fruit/wiki/Issue-Tracking-in-YouTrack)
 * [Definition of Done](https://github.com/teamfruit/defend_against_fruit/wiki/Definition-of-Done)
+* [Useful Links](https://github.com/teamfruit/defend_against_fruit/wiki/Useful-Links)
 
 ---
 **Deep Dives**
