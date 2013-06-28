@@ -5,7 +5,8 @@ This is the current Definition of Done for Defend Against Fruit. Any outside con
 * Code is in SCM.
 * Code is peer reviewed.
 * In-line documentation is accurate.
-* Python code conforms to [PEP8](http://www.python.org/dev/peps/pep-0008/) (with the possible exception of wrapping lines at 120 characters).
+* Python code conforms to [PEP8](http://www.python.org/dev/peps/pep-0008/).
+* Python code passes [flake8](http://flake8.readthedocs.org/en/latest/).
 * Code for which a failure would break traceability of production code is unit tested.
 _(The build system should never give a false sense of confidence in the production code being built.)_
 * Code affecting resiliency of the continuous integration environment is unit tested.
