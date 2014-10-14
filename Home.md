@@ -1,3 +1,4 @@
+- [Artifactory Now Supports PyPI](wiki#artifactory-now-supports-pypi)
 - [Project Overview](wiki#project-overview)
     - [Project Goals - Why Should You Care?](wiki#project-goals---why-should-you-care)
     - [Please make this project obsolete](wiki#please-make-this-project-obsolete)
@@ -16,6 +17,13 @@
 - [Polyglot Continuous Deployment](wiki#polyglot-continuous-deployment)
 - [See Also](wiki#see-also)
 
+
+# Artifactory Now Supports PyPI
+
+Artifactory recently added support for PyPI repositories. 
+[http://www.jfrog.com/confluence/display/RTF/PyPI+Repositories](http://www.jfrog.com/confluence/display/RTF/PyPI+Repositories)
+
+Many of the continuous delivery detail challenges in Python build tooling are likely still true.
 
 # Project Overview
 
