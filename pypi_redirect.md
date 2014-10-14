@@ -1,3 +1,10 @@
+# Artifactory Now Supports PyPI
+
+Artifactory recently added support for PyPI repositories. 
+[http://www.jfrog.com/confluence/display/RTF/PyPI+Repositories](http://www.jfrog.com/confluence/display/RTF/PyPI+Repositories)
+
+Many of the continuous delivery challenges in Python build tooling probably still exist. PyPI Redirect might still be useful if working with the open source version of Artifactory. It may also be relevant if trying to leverage another repository manager such as Nexus.
+
 # PyPI Redirect
 
 The "[pypi_redirect][code-pypi-redirect]" package makes it possible for Artifactory to treat `pypi.python.org` as a remote repository. It has only been tested on Windows.
