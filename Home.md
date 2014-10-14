@@ -23,7 +23,7 @@
 Artifactory recently added support for PyPI repositories. 
 [http://www.jfrog.com/confluence/display/RTF/PyPI+Repositories](http://www.jfrog.com/confluence/display/RTF/PyPI+Repositories)
 
-Many of the continuous delivery detail challenges in Python build tooling are likely still true.
+Many of the continuous delivery challenges in Python build tooling probably still exist.
 
 # Project Overview
 
