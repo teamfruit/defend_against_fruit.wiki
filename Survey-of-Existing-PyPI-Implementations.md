@@ -1,5 +1,5 @@
 # Good News
-Artifactory now properly supports PyPI repositories. 
+Artifactory recently added support for PyPI repositories. 
 [http://www.jfrog.com/confluence/display/RTF/PyPI+Repositories](http://www.jfrog.com/confluence/display/RTF/PyPI+Repositories)
 
 # Overview
