@@ -1,3 +1,7 @@
+# Good News
+Artifactory now properly supports PyPI repositories. 
+[http://www.jfrog.com/confluence/display/RTF/PyPI+Repositories](http://www.jfrog.com/confluence/display/RTF/PyPI+Repositories)
+
 A big part of a continuous deployment style build system is a build artifact repository that supports build promotion in some fashion. We spent a couple weeks investigating CheeseShop and several other PyPI repository implementations, and found all of them to be inadequate to our needs. We decided to work out integration with one of the mature Maven-derived artifact repository managers instead. Considering the need for build promotion and a custom "simple" PyPI layout, our choices were [Nexus](http://www.sonatype.org/nexus) and [Artifactory](http://www.jfrog.com). In the end, Artifactory's custom layout support and better price point won the day.
 
 <!-- Add list of PyPI repos looked at. -->
