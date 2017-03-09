@@ -3,7 +3,7 @@
 ## Python Packaging
 
 - [Python Packaging: Hate, Hate, Hate Everywhere](http://lucumr.pocoo.org/2012/6/22/hate-hate-hate-everywhere/)
-- [The Hitchhiker's Guide to Packaging](http://guide.python-distribute.org/)
+- [The Hitchhiker's Guide to Packaging](http://docs.python-guide.org/en/latest/shipping/packaging/)
 - [Current State of Packaging](http://guide.python-distribute.org/introduction.html#current-state-of-packaging)
 - [Distribute](http://pythonhosted.org/distribute/)
 - [Future of Packaging](http://guide.python-distribute.org/future.html)
